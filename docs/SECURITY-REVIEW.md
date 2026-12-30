@@ -8,7 +8,7 @@ It is not a substitute for an independent third-party audit.
 
 Scope reviewed at commit-level with tests added for each fix. As of round 6
 the full suite was 316 tests; as of round 7 it is **323 tests, 0 failures**
-(Integrity 10, Core 43, Search 46, Crypto 119, Sync 43, UI 60) across crypto,
+(Integrity 10, Core 43, Search 48, Crypto 119, Sync 43, UI 60) across crypto,
 integrity, sync, search, and headless UI.
 
 ---
@@ -99,7 +99,7 @@ imported), the document-OPEN temp path is sanitized and its directory removed on
 exit (finding 4.1), clipboard secrets clear after 30 seconds, password fields
 are masked by default, and no log call includes a secret. Argon2, Salsa20 and
 ChaCha20 come from BouncyCastle (MIT); RFC 5297 SIV, RFC 9106 Argon2 and
-RFC 7539 ChaCha20 known-answer vectors are in the test suite. No GPL
+ChaCha20 is cross-checked against a reference implementation in the test suite. No GPL
 dependency; zero vulnerable packages across 15 projects.
 
 Document extraction (read in this round, since it parses hostile files):
