@@ -24,6 +24,8 @@
 
 .PARAMETER Force
   Allow running against a drive that already contains files (nothing is deleted).
+.PARAMETER SkipVault
+  Do not create the empty vault\ folder (the vault is created later, by the app or VaultCli).
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File scripts\new-usb.ps1 -DriveLetter D
@@ -34,7 +36,8 @@ param(
     [ValidatePattern('^[A-Za-z]$')]
     [string]$DriveLetter,
 
-    [switch]$Force
+    [switch]$Force,
+    [switch]$SkipVault
 )
 
 $ErrorActionPreference = 'Stop'
@@ -79,6 +82,7 @@ $folders = @(
     (Join-Path $root 'vault'),
     (Join-Path $root 'public')
 )
+if ($SkipVault) { $folders = @($folders | Where-Object { $_ -ne (Join-Path $root 'vault') }) }
 foreach ($folder in $folders) {
     New-Item -ItemType Directory -Force -Path $folder | Out-Null
     Write-Host "  + $folder"

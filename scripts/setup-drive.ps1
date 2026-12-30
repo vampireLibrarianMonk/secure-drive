@@ -31,7 +31,8 @@
   and vault are still created).
 
 .PARAMETER SkipVault
-  Prepare the layout and deploy the app, but do not create the vault yet.
+  Prepare the layout and deploy the app, but do not create the vault yet. No
+  vault\ folder is created either (the app creates it on first launch).
 
 .PARAMETER SkipApp
   Prepare the layout and create the vault, but do not deploy the app binaries.
@@ -116,6 +117,7 @@ Write-Step "Preparing drive layout on $root"
 $newUsb = Join-Path $PSScriptRoot 'new-usb.ps1'
 $newUsbArgs = @{ DriveLetter = $letter }
 if ($Force) { $newUsbArgs['Force'] = $true }
+if ($SkipVault) { $newUsbArgs['SkipVault'] = $true }
 & $newUsb @newUsbArgs
 
 # --- 2. Deploy the application (best effort) -------------------------------
