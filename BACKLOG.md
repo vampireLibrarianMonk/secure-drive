@@ -17,8 +17,9 @@ urgency · **P3** polish / nice-to-have / explicitly deferred.
       real MainWindow under Avalonia.Headless on a scratch vault with fake data
       and asserts: create archive; wrong-password rejection and unlock; add a
       document and find it by name and by content; add a credential (site,
-      username, password, extra fields), long values intact, Reveal/Hide
-      toggles, card list unclipped and scrollable; lock/unlock persistence;
+      username, password, extra fields), long values intact in the model and
+      copy value (NOT asserted on screen, see the ellipsis item below),
+      Reveal/Hide toggles, card list unclipped and scrollable; lock/unlock persistence;
       import of an in-test generated `.kdbx` (entry count and field values);
       VERIFY reports HEALTHY and the vault re-opens. Runs unattended in CI.
   - [ ] **Still needs a human eye (not automatable):** visual polish on a real
@@ -29,8 +30,12 @@ urgency · **P3** polish / nice-to-have / explicitly deferred.
         from a script, and launching it can raise SmartScreen), so no on-drive
         smoke run was done; one manual launch of the rebuilt drive remains.
         `VaultCli verify D:\vault` is scriptable and stays a drive-rebuild step.
-        Observation: password/extra values wider than the window are shown
-        with an ellipsis on screen (full value is kept and copied intact).
+- [ ] **Long credential values are ellipsized on screen** (MainWindow.axaml
+      uses `TextTrimming="CharacterEllipsis"` on value text, e.g. MaxWidth 340).
+      The full value is stored and copied intact, but a revealed value wider
+      than the column is cut visually. Decide: wrap, tooltip, or accept. The
+      walkthrough asserts the model/copy value only; add an on-screen width
+      assertion once the display is decided. (Source: walkthrough review.)
 ## Resolved (kept briefly for traceability)
 
 - [x] **setup-drive.ps1 -SkipVault created an empty ault\.** Fixed in
