@@ -65,6 +65,7 @@ documented, independently recoverable open-source format.
 | [docs/SECURITY-OVERVIEW.md](docs/SECURITY-OVERVIEW.md) | Everyone | Plain-language security explanation with sources |
 | [docs/HARDENING.md](docs/HARDENING.md) | Developers | Hardening status, test counts and the pre-release checklist |
 | [docs/SECURITY-AUDIT-LOG.md](docs/SECURITY-AUDIT-LOG.md) | Developers | Dated log of dependency, secret-scan and test runs |
+| [sbom/SBOM.md](sbom/SBOM.md) | Everyone | Plain-language summary of the CycloneDX SBOM (`sbom/bom.json`) |
 | [docs/design/](docs/design/) | Developers | Password-manager research notes |
 | [CHANGELOG.md](CHANGELOG.md), [BACKLOG.md](BACKLOG.md) | Developers | Release history; deferred work (Avalonia 12, release-trust options) |
 
@@ -92,7 +93,7 @@ the attestation cannot be forged without GitHub's signing infrastructure.)
 ├── tools/          VaultCli (owner CLI), CaptureScreens (doc screenshots), playwright (Releases-page screenshot script)
 ├── docs/           architecture, threat model, crypto, recovery, build, user guide
 ├── scripts/        setup-env.ps1, build-in-docker.ps1, test-linux.ps1, test-ui.ps1, publish.ps1, new-usb.ps1, setup-drive.ps1, assemble-release.ps1, generate-sbom.ps1, scan-secrets.ps1, install-hooks.ps1
-├── sbom/           generated CycloneDX SBOM (per release)
+├── sbom/           CycloneDX SBOM (bom.json, committed) + plain-language SBOM.md
 ├── EmergencyArchive.slnx   solution (new XML solution format, SDK 10 default)
 ├── global.json     pinned .NET SDK
 └── Directory.*.props  shared build settings / pinned package versions

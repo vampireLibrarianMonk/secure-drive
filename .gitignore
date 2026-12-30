@@ -15,8 +15,10 @@ TestResults/
 # Logs
 *.log
 
-# Generated SBOM artifacts (regenerate with scripts/generate-sbom.ps1)
+# Generated SBOM artifacts (regenerate with scripts/generate-sbom.ps1).
+# sbom/bom.json is committed on purpose for transparency; other output is not.
 sbom/*.json
+!sbom/bom.json
 sbom/*.xml
 
 # transient tool output

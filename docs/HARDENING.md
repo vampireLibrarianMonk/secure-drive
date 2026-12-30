@@ -5,7 +5,7 @@ scheduled or documented as a manual step for the archive owner.
 
 | Item | Status | Where |
 |---|---|---|
-| SBOM generation | ✅ Done — `scripts/generate-sbom.ps1` → `sbom/bom.json` (CycloneDX 1.7, 50 components), regenerated per release | sbom/ |
+| SBOM generation | ✅ Done — `scripts/generate-sbom.ps1` → `sbom/bom.json` (CycloneDX 1.7, 50 components; committed in-repo; [plain-language summary](../sbom/SBOM.md)), regenerated per release | sbom/ |
 | Cryptographic architecture review | ✅ Done — format decision + rationale + verified format summary | docs/CRYPTOGRAPHY.md |
 | Static analysis | ✅ On by default — .NET analyzers, nullable reference types, `TreatWarningsAsErrors` across all projects; `dotnet format --verify-no-changes` runs in CI on every push and PR (job `quality-gate`) | Directory.Build.props |
 | Secret scanning | ✅ Automated in CI on every push and PR (job `quality-gate`) — `scripts/scan-secrets.ps1` (private keys, hardcoded credentials, cloud tokens, hex blobs); allowlist documented in the script | scripts/scan-secrets.ps1 |
@@ -24,7 +24,7 @@ scheduled or documented as a manual step for the archive owner.
 
 ## Test counts
 
-Measured in the pinned Docker SDK image at commit 01ee448: **321 tests, 0 failures (Integrity 10, Core 43, Search 48, Crypto 119, Sync 37, UI 61, VaultCli 3)**. Audit round 7 had measured 323 (Sync 43, UI 60, VaultCli not listed); Sync is lower because 01ee448 deleted its page-builder tests. The SBOM figure above (50 components) was last regenerated in round 6; no packages changed since.
+Measured in the pinned Docker SDK image at commit 01ee448: **321 tests, 0 failures (Integrity 10, Core 43, Search 48, Crypto 119, Sync 37, UI 61, VaultCli 3)**. Audit round 7 had measured 323 (Sync 43, UI 60, VaultCli not listed); Sync is lower because 01ee448 deleted its page-builder tests. The SBOM figure above (50 components) was regenerated and re-confirmed against the current pins when `sbom/SBOM.md` was added.
 
 ## Manual pre-release checklist
 
@@ -36,7 +36,7 @@ Measured in the pinned Docker SDK image at commit 01ee448: **321 tests, 0 failur
       desktop (Docker validates the binaries; rendering needs a display).
 - [ ] Confirm the latest `quality-gate` CI run on the release commit is green
       (format, secret scan and vulnerable-package audit now run automatically
-      on every push and PR); archive the SBOM with the release artifacts.
+      on every push and PR); regenerate and commit `sbom/bom.json` (it can also be attached to the release artifacts).
       Branch protection must mark the `Quality gate` job as a required check
       (a GitHub repository setting the owner configures); until then the gate
       reports but does not block merges.
