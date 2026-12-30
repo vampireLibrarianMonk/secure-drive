@@ -10,16 +10,6 @@ urgency · **P3** polish / nice-to-have / explicitly deferred.
 
 ---
 
-## P1 — code correctness
-
-- [ ] **`setup-drive.ps1` creates an empty `vault\` even with `-SkipVault`.**
-      The script's own stated contract is "no `vault\` by design" when that
-      flag is passed. (Source: Part B report, drive-rebuild step.)
-- [ ] **`VaultCli create --password-stdin` crashes on a single-line password.**
-      Needs two lines today; one line throws an unhandled
-      `InvalidOperationException` in `PromptPassword`/`ReadKey` instead of a
-      clean error message. (Source: Part B report.)
-
 ## P1 — verification gaps (must close before calling 0.5.x "done")
 
 - [ ] **Run the 7 manual GUI checks on the rebuilt D: drive** (never executed
@@ -29,11 +19,20 @@ urgency · **P3** polish / nice-to-have / explicitly deferred.
       truncated and the list scrolls), import a throwaway `.kdbx` (check entry
       count/fields/progress bar), then `VaultCli verify D:\vault` clean.
       (Source: Part B report, "the user must verify by hand".)
-- [ ] **Root-cause the `verify` "Unexpected: 1" after a CLI `put`.** Probably
-      expected (the CLI doesn't write the index entry the app writes), but
-      not confirmed — did not check whether `update` then `verify` clears it.
-      (Source: Part B report.)
+## Resolved (kept briefly for traceability)
 
+- [x] **setup-drive.ps1 -SkipVault created an empty ault\.** Fixed in
+      004533.
+- [x] **VaultCli create --password-stdin crashed on a single-line password.**
+      Fixed in 604602; it now fails cleanly when the confirmation line is
+      missing.
+- [x] **erify reported "Unexpected: 1" after a CLI put: resolved as a bug,
+      fixed in 92449d.** Not expected behavior. put wrote only the
+      encrypted file and never added a manifest entry or search-index entry,
+      which the app's Add file(s) and SAVE LETTER flows do. erify was right
+      to flag it, and update did not repair it (it rebuilds the manifest from
+      source folders plus existing Manual entries). put now records a Manual
+      manifest entry and indexes the document. Covered by PutVerifyTests.
 ## P2 — documentation
 
 - [ ] **Re-verify the stated limits in USER-GUIDE.md**: "2 GB per file" import
