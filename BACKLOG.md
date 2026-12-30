@@ -61,18 +61,20 @@ urgency · **P3** polish / nice-to-have / explicitly deferred.
       it as an internal scaffold (and say so more prominently), or remove it.
       Currently dormant code with its own test suite but no UI entry point.
       (Source: Part A report, open question 7.)
-- [ ] **TODO.md scope**: it currently holds two deep-dive tracks (Avalonia 12,
-      release trust) — decide if that's its permanent shape or if those should
-      move to GitHub issues / a dedicated roadmap doc. (Source: Part A report,
-      open question 1.)
+- [x] **TODO.md scope — decided.** Folded the two deep-dive tracks (Avalonia 12
+      migration, release trust) into the P3 section of this backlog and deleted
+      `TODO.md`, so there is one source of truth for open work. (Source: Part A
+      report, open question 1; user direction.)
 - [ ] Capture `windows-smartscreen-run-anyway.png` for USER-GUIDE Part 4.
       **Attempted 2026 post-audit: SmartScreen did not show the dialog on the
       current network** (reputation check answered or failed open before the
       poll window closed); `tools/CaptureScreens/capture-smartscreen.ps1`
       correctly detected this, stopped the unexpectedly-launched app, and
-      cleaned up. Retry later or on a different network. (Source: Part A
-      report, reference_images/README.md checklist; retried per this backlog
-      entry's creation.)
+      cleaned up. **Retried again post-cleanup: still no dialog on this
+      network** — confirmed network-dependent, not a code issue. Capture when
+      double-clicking a fresh download on a machine/network where SmartScreen
+      actually warns. (Source: Part A report, reference_images/README.md
+      checklist.)
 - [x] **One-page-quick-card vs. long-guide structure — decided and done.**
       Chose an inline "In an emergency — read this first" 5-step quick
       reference at the very top of USER-GUIDE.md (before Part 1), linking to
@@ -83,8 +85,9 @@ urgency · **P3** polish / nice-to-have / explicitly deferred.
       zero new files and no sync burden. (Source: Part A report, open
       question 5; user direction to proceed.)
 - [ ] Real Linux-desktop first-use walkthrough has never been performed by a
-      human (only Docker + code review back it). (Source: Part A report, open
-      question 9.)
+      human (only Docker + code review back it). Owner intends to do this
+      eventually; keep open until a manual Linux run is recorded. (Source:
+      Part A report, open question 9; owner direction.)
 
 ## P2 — security residual risks (already documented, tracked here for follow-up)
 
@@ -103,13 +106,76 @@ These are recorded with full honesty in `docs/SECURITY-REVIEW.md` and
 - [ ] Consider de-duplicating repeated KDBX imports of the same entries
       (usability, not a security defect). (Source: Part C report.)
 
-## P3 — deferred by explicit decision (tracked in TODO.md, not duplicated here)
+## P3 — deferred by explicit decision
 
-- Avalonia 11 → 12 migration — deferred, full checklist in `TODO.md`.
-- Release-trust Option 2 (signed release manifest + in-app "Verified intact"
-  banner) — not started, full design analysis already in `TODO.md`.
-- Code signing — explicitly declined for now (cost vs. two-person user base),
-  revisit if the user base grows. Documented in `TODO.md`.
+*(Moved here from the former `TODO.md`, which is now deleted — this is the
+single source of truth.)*
+
+### Avalonia 11 → 12 migration (deferred, not urgent)
+
+On the stable **Avalonia 11.3.21** line: builds, full suite green, zero known
+vulnerabilities. Dependabot is set to **hold** the Avalonia major
+(`.github/dependabot.yml` ignores `Avalonia*` semver-major) because the
+automated bump cannot build. Do this deliberately, on its own branch, with a
+full test pass — not as an automated dependency bump.
+
+- **Why the automated bump fails today:** Avalonia 12 removed the
+  `Avalonia.Diagnostics` package; the project references it (Debug-only), so
+  bumping the family to 12.x leaves `Avalonia.Diagnostics` with no 12.x
+  version → unresolvable conflict (you cannot mix Avalonia majors). No code
+  calls `Avalonia.Diagnostics` / `AttachDevTools()`, so dropping it is safe.
+- **Checklist:** (1) remove the Debug-only `Avalonia.Diagnostics` reference
+  from `src/EmergencyArchive.UI/EmergencyArchive.UI.csproj` and from
+  `Directory.Packages.props`; optionally evaluate Avalonia's replacement
+  DevTools. (2) Move all remaining `Avalonia*` packages
+  (`Avalonia`, `Avalonia.Desktop`, `Avalonia.Fonts.Inter`,
+  `Avalonia.Themes.Fluent`, `Avalonia.Headless.XUnit`) to the same 12.x version
+  as one set; confirm `Avalonia.Headless.XUnit` has a matching 12.x (the UI
+  tests depend on it). (3) Work through the
+  [Avalonia 12 breaking changes](https://docs.avaloniaui.net/docs/avalonia12-breaking-changes);
+  re-check `MainWindow.axaml` and `Styles/AppStyles.axaml` (theme resource
+  keys and selector syntax are common breakage). (4) Verify: build clean
+  (warnings-as-errors on), full suite green via `scripts/build-in-docker.ps1
+  -Action test`, `dotnet format --verify-no-changes` clean, manual click-through
+  (unlock → search → setup → open/export → lock), vulnerable-package audit
+  clean. (5) Ship: CHANGELOG, re-enable the Avalonia major in dependabot, bump
+  VERSION + Directory.Build.props, tag, redeploy, re-publish.
+- **Decide first:** do we want the in-app DevTools inspector after 12? If not,
+  this is "drop Diagnostics + bump family + fix XAML" — contained. If yes, add
+  the new DiagnosticsSupport tooling in step 1.
+
+### Release trust / anti-tamper (researched 2026-11-14)
+
+Goal: a downloader can tell a release is unadulterated, and SmartScreen/Defender
+friction shrinks. `scripts/assemble-release.ps1` already ships `SHA256SUMS.txt`
++ provenance notes.
+
+- **Option 1 — GitHub artifact attestations (DONE).** `actions/attest-build-
+  provenance` on the two release ZIPs (landed in the round-6 supply-chain work
+  with `id-token: write` + `attestations: write`); verification documented in
+  the README "Verify your download" section
+  (`gh attestation verify EmergencyArchive-<ver>-windows.zip -R vampireLibrarianMonk/secure-drive`).
+  Sigstore-based; the strongest machine-checkable "unadulterated" proof.
+- **Option 2 — in-app "Verified intact" banner via a signed release manifest
+  (NOT started, still open).** Hash every released file into a manifest, sign
+  it (Ed25519, key as a GitHub Actions secret), ship `manifest.signed`, embed
+  the public key in the launcher; the launcher verifies files against the
+  manifest before unlocking (green "Verified intact" / red "Modified"). Catches
+  casual stick tampering — the realistic family-user threat. **Veracity limit
+  (analyzed):** embedded hashes prove integrity, not authenticity — an attacker
+  who rewrites the payload can also rewrite the embedded hash/key. Real trust
+  anchors live elsewhere: the user comparing the published SHA256 at download
+  over HTTPS, the OS checking an Authenticode signature (Option 3), or GitHub's
+  transparency log (Option 1). So this banner is a visible layer **on top of**
+  Option 1, never a replacement, and must stay advisory-only (offline you
+  cannot distinguish "GitHub unreachable" from "deliberately blocked").
+- **Option 3 — code signing (DECLINED for now).** Not worth ~$9.99/mo for a
+  two-person app; it is the only thing that makes the SmartScreen "unknown
+  publisher" dialog fade as reputation builds. Free/cheap OSS routes if this
+  changes: SignPath Foundation (free for accepted OSS) or Certum Open Source.
+  Revisit if the user base grows. Note: Defender has **zero** detections for
+  the exe — the observed launch stall is the SmartScreen reputation check
+  failing open, not a detection.
 
 ---
 

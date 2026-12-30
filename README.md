@@ -66,7 +66,7 @@ documented, independently recoverable open-source format.
 | [docs/HARDENING.md](docs/HARDENING.md) | Developers | Hardening status, test counts and the pre-release checklist |
 | [docs/SECURITY-AUDIT-LOG.md](docs/SECURITY-AUDIT-LOG.md) | Developers | Dated log of dependency, secret-scan and test runs |
 | [docs/design/](docs/design/) | Developers | Password-manager research and credential-page design notes |
-| [CHANGELOG.md](CHANGELOG.md), [TODO.md](TODO.md) | Developers | Release history; deferred work (Avalonia 12, release-trust options) |
+| [CHANGELOG.md](CHANGELOG.md), [BACKLOG.md](BACKLOG.md) | Developers | Release history; deferred work (Avalonia 12, release-trust options) |
 
 ## Verify your download (supply-chain provenance)
 

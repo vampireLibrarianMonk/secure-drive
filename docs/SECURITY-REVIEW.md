@@ -144,7 +144,7 @@ Being direct about the limits is part of the security posture (see also
   (recent-files, thumbnails). Prefer a computer you trust; the app warns on OPEN.
 - **Windows executables are unsigned.** Users will see a SmartScreen
   "unknown publisher" warning; a signing certificate is required to remove it
-  (declined for now for a two-user app — see `TODO.md`, "Release trust /
+  (declined for now for a two-user app — see `BACKLOG.md`, "Release trust /
   anti-tamper options"). The *download* is verifiable though: every release
   publishes `SHA256SUMS.txt` and a build-provenance attestation for each
   package (`gh attestation verify <file> -R <owner>/<repo>`).
@@ -180,7 +180,7 @@ Being direct about the limits is part of the security posture (see also
 ## Recommended next steps (not yet done)
 
 - Code-sign the Windows build (removes SmartScreen; a signing step is stubbed in
-  `release.yml`). Decision (2026-11-14): declined for now — see `TODO.md`.
+  `release.yml`). Decision (2026-11-14): declined for now — see `BACKLOG.md`.
 - ~~Add build-provenance attestation to releases so downloads are verifiable.~~
   **Done** (round 6 follow-up): releases publish `SHA256SUMS.txt` and a
   Sigstore build-provenance attestation per package.
