@@ -98,7 +98,7 @@ lives on the stick.
 1. Open the USB stick in File Explorer and **double-click `START-WINDOWS.exe`**.
 
    <!-- IMAGE: Windows SmartScreen "Windows protected your PC" dialog, with the "More info" link and then the "Run anyway" button indicated. -->
-   *(Screenshot pending — see [reference_images/README.md](../reference_images/README.md) for the capture checklist.)*
+   ![Windows SmartScreen "Windows protected your PC" dialog showing START-WINDOWS.exe, Unknown publisher, and the Run anyway button](../reference_images/windows-smartscreen-run-anyway.png)
 
    > **If Windows shows a blue "Windows protected your PC" warning:** this is
    > normal for an app downloaded from the internet. Click **More info**, then

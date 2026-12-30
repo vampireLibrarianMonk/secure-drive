@@ -55,26 +55,26 @@ urgency · **P3** polish / nice-to-have / explicitly deferred.
 
 ## P2 — documentation
 
-- [ ] **Decide the fate of the credential HTML export page**
-      (`CredentialPageBuilder`, `tools/ExportCredentialPage`,
-      `tools/playwright`): finish and expose it as a real export option, keep
-      it as an internal scaffold (and say so more prominently), or remove it.
-      Currently dormant code with its own test suite but no UI entry point.
+- [x] **Credential HTML export page — removed.** The builder,
+      its export tool, its Playwright tests and the design doc were
+      deleted (dormant, no UI entry point, superseded by the native password
+      manager + KDBX export). `tools/playwright/capture-releases.mjs` is kept.
       (Source: Part A report, open question 7.)
 - [x] **TODO.md scope — decided.** Folded the two deep-dive tracks (Avalonia 12
       migration, release trust) into the P3 section of this backlog and deleted
       `TODO.md`, so there is one source of truth for open work. (Source: Part A
       report, open question 1; user direction.)
-- [ ] Capture `windows-smartscreen-run-anyway.png` for USER-GUIDE Part 4.
-      **Attempted 2026 post-audit: SmartScreen did not show the dialog on the
-      current network** (reputation check answered or failed open before the
-      poll window closed); `tools/CaptureScreens/capture-smartscreen.ps1`
-      correctly detected this, stopped the unexpectedly-launched app, and
-      cleaned up. **Retried again post-cleanup: still no dialog on this
-      network** — confirmed network-dependent, not a code issue. Capture when
-      double-clicking a fresh download on a machine/network where SmartScreen
-      actually warns. (Source: Part A report, reference_images/README.md
-      checklist.)
+- [x] **Captured `windows-smartscreen-run-anyway.png` for USER-GUIDE Part 4.**
+      Root cause of the earlier failures: the exFAT USB stick cannot store a
+      Mark-of-the-Web (alternate data streams are unsupported), so SmartScreen
+      never fires for an exe launched *from the drive* — the automated
+      `capture-smartscreen.ps1` path could never reproduce it. The real warning
+      only appears for an internet-downloaded copy on an NTFS volume. Captured
+      by publishing a fresh Release build, applying ZoneId=3 to a copy on an
+      NTFS folder, and launching it; the dialog showed the real
+      `START-WINDOWS.exe` / "Unknown publisher" and was snipped manually. Image
+      committed; USER-GUIDE placeholder replaced; catalog box ticked. (Source:
+      Part A report, reference_images/README.md checklist.)
 - [x] **One-page-quick-card vs. long-guide structure — decided and done.**
       Chose an inline "In an emergency — read this first" 5-step quick
       reference at the very top of USER-GUIDE.md (before Part 1), linking to
