@@ -14,8 +14,27 @@ Windows computer. No internet, no accounts, nothing installed on the computer.
 > **Two kinds of people use this guide:**
 > - **The owner** sets the archive up and adds documents (Parts 1–5), then
 >   backs it up ([Part 8](#part-8--back-up-your-archive)).
-> - **Anyone in an emergency** just needs to open it and find a document
->   (jump to [Part 6](#part-6--find-a-document-emergency-use)).
+> - **Anyone in an emergency** just needs the five steps right below.
+
+---
+
+## In an emergency — read this first
+
+If someone gave you this USB stick and you just need to find a document, that
+is all five of these steps:
+
+1. **Plug the stick** into a Windows (or Linux) computer, ideally one you trust.
+2. **Open the stick** and double-click **`START-WINDOWS.exe`**
+   (on Linux, run `./START-LINUX` in a terminal in that folder).
+3. **Type the password** and click **UNLOCK**. If you do not have it, contact
+   the person who gave you the stick — there is no reset.
+4. **Search** for what you need, then **OPEN** it to view or **EXPORT / COPY**
+   to save a copy.
+5. **Click LOCK** (or close the window) when you are finished, before unplugging.
+
+That is the whole emergency flow. [Part 6](#part-6--find-a-document-emergency-use)
+has the same steps with pictures and a few tips. Everything else in this guide
+is for the **owner** setting the archive up.
 
 ---
 

@@ -73,9 +73,15 @@ urgency · **P3** polish / nice-to-have / explicitly deferred.
       cleaned up. Retry later or on a different network. (Source: Part A
       report, reference_images/README.md checklist; retried per this backlog
       entry's creation.)
-- [ ] Decide the one-page-quick-card vs. long-guide structure question for
-      USER-GUIDE.md (it's long for a first-timer). (Source: Part A report,
-      open question 5.)
+- [x] **One-page-quick-card vs. long-guide structure — decided and done.**
+      Chose an inline "In an emergency — read this first" 5-step quick
+      reference at the very top of USER-GUIDE.md (before Part 1), linking to
+      the detailed Part 6, rather than a separate file. Rationale: the on-drive
+      README.txt already gives an heir the concise steps, so a new on-drive
+      file would duplicate/need-syncing; the real gap was the long online guide
+      mixing owner-setup and emergency-use. This splits the two audiences with
+      zero new files and no sync burden. (Source: Part A report, open
+      question 5; user direction to proceed.)
 - [ ] Real Linux-desktop first-use walkthrough has never been performed by a
       human (only Docker + code review back it). (Source: Part A report, open
       question 9.)
