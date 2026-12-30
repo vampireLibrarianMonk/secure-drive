@@ -90,7 +90,8 @@ internal sealed class KdbxReader(byte[] data, int position = 0)
 
     private void Require(int count)
     {
-        if (Position + count > data.Length)
+        // Subtraction form: Position + count can overflow int for a hostile length.
+        if (count > data.Length - Position)
         {
             throw new KdbxFormatException("KDBX file is truncated or malformed.");
         }

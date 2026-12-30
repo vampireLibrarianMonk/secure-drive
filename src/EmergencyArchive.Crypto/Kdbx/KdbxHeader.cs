@@ -117,6 +117,12 @@ internal sealed class KdbxHeader
                 TransformRounds = BitConverter.ToUInt64(Require(data, 8), 0);
                 break;
             case KdbxFormat.HeaderFieldId.EncryptionIv:
+                // 16 bytes for AES-CBC, 12 for ChaCha20; anything else cannot be valid.
+                if (data.Length is not (12 or 16))
+                {
+                    throw new KdbxFormatException("KDBX encryption IV has an invalid length.");
+                }
+
                 EncryptionIv = data;
                 break;
             case KdbxFormat.HeaderFieldId.ProtectedStreamKey:

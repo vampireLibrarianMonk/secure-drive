@@ -213,8 +213,22 @@ public partial class MainWindow : Window
         credentials.BeginExport(async bytes =>
         {
             await using Stream target = await file.OpenWriteAsync();
+            TruncateIfSeekable(target);
             await target.WriteAsync(bytes);
         });
+    }
+
+    /// <summary>
+    /// Overwriting an existing, larger file must not leave its old tail behind
+    /// (a stale plaintext remnant after a document export, or trailing garbage
+    /// that corrupts a .kdbx). Not every storage provider truncates on open.
+    /// </summary>
+    private static void TruncateIfSeekable(Stream target)
+    {
+        if (target.CanSeek && target.CanWrite)
+        {
+            target.SetLength(0);
+        }
     }
 
     private void OnOpenClicked(object? sender, RoutedEventArgs e) => OpenSelectedDocument();
@@ -278,6 +292,7 @@ public partial class MainWindow : Window
         try
         {
             await using var target = await file.OpenWriteAsync();
+            TruncateIfSeekable(target);
             ViewModel.ExportDocumentTo(document.RelativePath, target);
             ViewModel.NoteExport(document.Name);
             ViewModel.StatusMessage = $"Exported '{document.Name}'. Remember where you saved it — the copy is NOT encrypted.";

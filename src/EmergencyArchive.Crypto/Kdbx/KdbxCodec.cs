@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+
 namespace EmergencyArchive.Crypto.Kdbx;
 
 /// <summary>
@@ -18,20 +20,36 @@ public static class KdbxCodec
         ArgumentNullException.ThrowIfNull(fileBytes);
         ArgumentNullException.ThrowIfNull(password);
 
-        var reader = new KdbxReader(fileBytes);
-        KdbxHeader header = KdbxHeader.Parse(reader);
-
-        if (header.IsVersion4)
+        try
         {
-            return Kdbx4Reader.Read(reader, header, password);
-        }
+            var reader = new KdbxReader(fileBytes);
+            KdbxHeader header = KdbxHeader.Parse(reader);
 
-        if (header.IsVersion3)
+            if (header.IsVersion4)
+            {
+                return Kdbx4Reader.Read(reader, header, password);
+            }
+
+            if (header.IsVersion3)
+            {
+                return Kdbx3Reader.Read(reader, header, password);
+            }
+
+            throw new KdbxFormatException($"Unsupported KDBX major version {header.MajorVersion}.");
+        }
+        catch (Exception e) when (e is ArgumentException or FormatException or InvalidDataException
+            or CryptographicException or OverflowException or IndexOutOfRangeException
+            or Org.BouncyCastle.Crypto.CryptoException)
         {
-            return Kdbx3Reader.Read(reader, header, password);
+            // Hostile or corrupt input (wrong-length IV/seed/key, bad base64,
+            // corrupt gzip) must surface as the documented exception type, not
+            // as an arbitrary framework exception the caller does not expect.
+            throw new KdbxFormatException("The KeePass file is corrupt or malformed.", e);
         }
-
-        throw new KdbxFormatException($"Unsupported KDBX major version {header.MajorVersion}.");
+        catch (OutOfMemoryException e)
+        {
+            throw new KdbxFormatException("Not enough memory to open this KeePass file (its key-derivation settings are very large).", e);
+        }
     }
 
     /// <summary>Encrypts a database as a KDBX 4 file (Argon2id + AES-256-CBC + GZip).

@@ -32,6 +32,16 @@ powershell -ExecutionPolicy Bypass -File scripts/generate-sbom.ps1
 | SBOM | `scripts/generate-sbom.ps1` | Regenerated — CycloneDX 1.7, **50 components** (`sbom/bom.json`, git-ignored; ship with the release) |
 | Notes | — | Round 6 fixes live (KDBX hardening, scanner hardening, single-instance guard, password posture); Cryptomator interop drill and power-loss drill remain manual items |
 
+## 2026-11-16 - post-0.5.0 audit (round 7) verification
+
+| Check | Tool / command | Result |
+|---|---|---|
+| Dependency audit | `dotnet list package --vulnerable --include-transitive` (nuget.org advisory DB) | **Zero vulnerable packages** across all 15 projects, incl. transitive |
+| Secret scan | `scripts/scan-secrets.ps1` | **Clean** |
+| Format | `dotnet format EmergencyArchive.slnx --verify-no-changes` | **Clean** |
+| Test suite | `dotnet test EmergencyArchive.slnx -c Release` (local SDK 10.0.400; Docker engine not running) | **321 tests, 0 failures** (Integrity 10, Core 43, Search 46, Crypto 119, Sync 43, UI 60) |
+| SBOM | not regenerated (no package changes this round) | `sbom/bom.json` figures above still apply |
+| Notes | - | Round 7 fixes live (KDBX exception mapping, reader overflow, export sanitising, export truncation); manual drills unchanged |
 ## Release record template (copy per release)
 
 ```markdown

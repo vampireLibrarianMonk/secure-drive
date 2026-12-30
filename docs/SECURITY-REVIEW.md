@@ -2,12 +2,14 @@
 
 This records an internal adversarial review pass (five focused rounds plus a
 due-diligence sweep), a **red/blue cycle over the post-0.4.0 surfaces**
-(round 6), and, importantly, an **honest statement of residual risk**.
+(round 6), a **post-0.5.0 audit of the password manager, KDBX import/export
+and UI** (round 7), and, importantly, an **honest statement of residual risk**.
 It is not a substitute for an independent third-party audit.
 
 Scope reviewed at commit-level with tests added for each fix. As of round 6
-the full suite is **316 tests, 0 failures** across crypto, integrity, sync,
-search, and headless UI.
+the full suite was 316 tests; as of round 7 it is **321 tests, 0 failures**
+(Integrity 10, Core 43, Search 46, Crypto 119, Sync 43, UI 60) across crypto,
+integrity, sync, search, and headless UI.
 
 ---
 
@@ -69,6 +71,42 @@ rejection and plaintext-never-on-disk, re-verified), `SourceScannerHardeningTest
 
 ---
 
+## Round 7 - post-0.5.0 audit (password manager, KDBX, UI)
+
+An internal re-review of everything added since round 6: the KDBX codec
+(`src/EmergencyArchive.Crypto/Kdbx/`), `KdbxCredentialMapper`, the password
+manager view models, and the file-picker code in `MainWindow.axaml.cs`. Method:
+read each source file against the classes of issue catalogued above (injection,
+traversal, decompression bombs, unsafe XML, secret handling, timing-safe
+comparison) plus the self-implemented crypto. It is a code read plus targeted
+tests, not an independent audit.
+
+Fixed, each with a test in `KdbxAuditHardeningTests` unless noted:
+
+| # | Severity | Area | Finding -> Fix |
+|---|---|---|---|
+| 7.1 | Low | KDBX parsing | `KdbxReader.Require` computed `Position + count` in `int`; a hostile length near `int.MaxValue` overflowed, skipped the bounds check and escaped as `ArgumentOutOfRangeException` instead of the documented format error -> check rewritten as `count > length - Position`. |
+| 7.2 | Medium | KDBX import | Malformed input could escape as arbitrary framework exceptions (bad base64 in a protected value, wrong-length IV, corrupt gzip, BouncyCastle cipher errors). The UI only catches `KdbxException` and I/O errors, so a hostile `.kdbx` could crash the import task -> `KdbxCodec.Read` now maps these to `KdbxFormatException`, base64 errors are mapped at the source, header IV length is validated (12 or 16 bytes), and an out-of-memory during a very large (but in-cap) Argon2 allocation becomes a clear error. |
+| 7.3 | Medium | KDBX export | A control character (for example U+0001 in a pasted note or password) made the XML writer throw, so the whole export failed with an unhandled exception -> characters XML 1.0 cannot carry are dropped, as KeePass does. **Judgment call:** this is lossy for such a character; the alternative is to fail with a message. |
+| 7.4 | Low | Export (UI) | `OpenWriteAsync` on an existing larger file is not guaranteed to truncate on every storage provider, which could leave a stale tail (a corrupt `.kdbx`, or old plaintext after a document export) -> the stream is truncated before writing. UI-only change, not covered by an automated test (the picker is not testable headless). |
+| - | - | XML / bombs | Re-verified, no change: DTDs prohibited and no resolver (new tests cover an external-entity and an entity-expansion payload), gzip output capped at 128 MiB, block stream at 1 GiB, 100k entries. |
+| - | - | Timing | Re-verified: every MAC, hash, header HMAC, SIV tag and config signature comparison uses `CryptographicOperations.FixedTimeEquals`; the only `SequenceEqual` is on public UUID constants. |
+
+Checked and found sound: the app has no CSV export (so no formula injection),
+KDBX group and attachment names never become file paths (attachments are not
+imported), the document-OPEN temp path is sanitized and its directory removed on
+exit (finding 4.1), clipboard secrets clear after 30 seconds, password fields
+are masked by default, and no log call includes a secret. Argon2, Salsa20 and
+ChaCha20 come from BouncyCastle (MIT); RFC 5297 SIV, RFC 9106 Argon2 and
+RFC 7539 ChaCha20 known-answer vectors are in the test suite. No GPL
+dependency; zero vulnerable packages across 15 projects.
+
+Not fixed, kept as residual risk (see below): .NET strings holding passwords
+cannot be zeroized; decrypted KDBX XML and parsed entries stay in managed memory
+until collected; the plaintext document export has no guard against being saved
+inside the archive folder; KDBX import is password-only (no key files).
+
+---
 ## Residual risk — what this does NOT protect against
 
 Being direct about the limits is part of the security posture (see also
@@ -90,6 +128,13 @@ Being direct about the limits is part of the security posture (see also
   anti-tamper options"). The *download* is verifiable though: every release
   publishes `SHA256SUMS.txt` and a build-provenance attestation for each
   package (`gh attestation verify <file> -R <owner>/<repo>`).
+- **Secrets in managed memory.** Passwords typed into the app, the KeePass file
+  password, and decrypted KDBX XML are .NET strings and arrays. Derived keys and
+  buffers are zeroized where the code owns them, but strings are immutable and
+  cannot be wiped, so a memory dump of a running session can contain them. The
+  KeePass export (`.kdbx`) and the document export (plaintext) both leave the
+  encrypted vault by design; nothing stops saving them inside the archive folder
+  or a synced directory.
 - **Tamper detection is after the fact.** The app detects a corrupted/tampered
   vault (authentication fails; VERIFY reports it) but cannot prevent someone
   with drive access from destroying or replacing data. Keep multiple replicas.

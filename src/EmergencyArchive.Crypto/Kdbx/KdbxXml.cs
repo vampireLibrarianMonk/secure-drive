@@ -49,9 +49,18 @@ internal static class KdbxXml
             if (IsProtected(value))
             {
                 string b64 = value.Value;
-                byte[] plain = string.IsNullOrEmpty(b64)
-                    ? []
-                    : unprotect(Convert.FromBase64String(b64));
+                byte[] plain;
+                try
+                {
+                    plain = string.IsNullOrEmpty(b64)
+                        ? []
+                        : unprotect(Convert.FromBase64String(b64));
+                }
+                catch (FormatException e)
+                {
+                    throw new KdbxFormatException("A protected KDBX value is not valid base64.", e);
+                }
+
                 value.Value = System.Text.Encoding.UTF8.GetString(plain);
             }
         }
@@ -186,16 +195,46 @@ internal static class KdbxXml
     }
 
     private static XElement PlainString(string key, string value) =>
-        new("String", new XElement("Key", key), new XElement("Value", value ?? string.Empty));
+        new("String", new XElement("Key", SafeXml(key)), new XElement("Value", SafeXml(value)));
 
     private static XElement ProtectedString(string key, string value, Func<byte[], byte[]> protect)
     {
-        byte[] plain = System.Text.Encoding.UTF8.GetBytes(value ?? string.Empty);
+        byte[] plain = System.Text.Encoding.UTF8.GetBytes(SafeXml(value));
         byte[] cipher = protect(plain);
         return new XElement("String",
-            new XElement("Key", key),
+            new XElement("Key", SafeXml(key)),
             new XElement("Value",
                 new XAttribute("Protected", "True"),
                 Convert.ToBase64String(cipher)));
+    }
+
+    /// <summary>
+    /// Drops characters that XML 1.0 cannot represent (C0 controls other than
+    /// tab/CR/LF, lone surrogates, U+FFFE/U+FFFF), as KeePass itself does.
+    /// Otherwise one such character in a pasted note or password makes the
+    /// XML writer throw and the whole export fail.
+    /// </summary>
+    internal static string SafeXml(string? value)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
+            return string.Empty;
+        }
+
+        var sb = new System.Text.StringBuilder(value.Length);
+        for (int i = 0; i < value.Length; i++)
+        {
+            char ch = value[i];
+            if (char.IsHighSurrogate(ch) && i + 1 < value.Length && char.IsLowSurrogate(value[i + 1]))
+            {
+                sb.Append(ch).Append(value[++i]);
+            }
+            else if (XmlConvert.IsXmlChar(ch))
+            {
+                sb.Append(ch);
+            }
+        }
+
+        return sb.ToString();
     }
 }
