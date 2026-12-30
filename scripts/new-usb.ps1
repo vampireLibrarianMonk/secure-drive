@@ -109,6 +109,11 @@ HOW TO USE IT
   4. Search for the document you need, open or export it.
   5. Click LOCK (or close the application) when finished.
 
+BACKUP
+  Keep more than one copy of this drive, in different places (for example
+  one at home and one with a trusted relative). Every copy opens with the
+  same single password. Store the password separately from the drives, and
+  make sure a trusted person can find it. There is no password reset.
 IMPORTANT RULES
   - Do not save, move, rename, or delete any file inside 'vault\'.
   - If the application reports an integrity problem, do not modify
