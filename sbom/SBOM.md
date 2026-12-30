@@ -25,8 +25,8 @@ Package versions below are the ones in `bom.json`.
 - Avalonia's own supporting packages: `Avalonia.Skia`, `Avalonia.Win32`, `Avalonia.X11`, `Avalonia.Native`, `Avalonia.FreeDesktop`, `Avalonia.Controls.ColorPicker`, `Avalonia.Themes.Simple`, `Avalonia.Remote.Protocol`, `Avalonia.BuildServices`, `Avalonia.Angle.Windows.Natives`, `MicroCom.Runtime`, `Tmds.DBus.Protocol`. These draw the window and talk to Windows, Linux, and macOS.
 - Rendering: `SkiaSharp` 2.88.9 and `HarfBuzzSharp` 8.3.1.1, each with native-asset packages for Windows, Linux, macOS, and WebAssembly. These are native graphics and text-shaping code.
 
-**Development and test only (not part of a release build)**
-- `Avalonia.Diagnostics` 11.3.21: a UI inspector. The UI project references it only in Debug builds.
+**Development and test only (not part of a Release build)**
+- `Avalonia.Diagnostics` 11.3.21: a UI inspector. The UI project references it only in `Debug` builds, so it is absent from the `Release` configuration that releases are published from.
 - `Avalonia.Headless` 11.3.21: used by the `tools/CaptureScreens` helper (and, through `Avalonia.Headless.XUnit`, the UI tests) to render the UI without a display.
 - Test tooling: `xunit` and its parts (`xunit.core`, `xunit.assert`, `xunit.abstractions`, `xunit.analyzers`, `xunit.extensibility.core`, `xunit.extensibility.execution`, `xunit.runner.visualstudio`), `Avalonia.Headless.XUnit`, `Microsoft.NET.Test.Sdk`, `Microsoft.TestPlatform.ObjectModel`, `Microsoft.TestPlatform.TestHost`, and `Microsoft.CodeCoverage`.
 
