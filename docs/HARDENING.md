@@ -5,7 +5,7 @@ scheduled or documented as a manual step for the archive owner.
 
 | Item | Status | Where |
 |---|---|---|
-| SBOM generation | ✅ Done — `scripts/generate-sbom.ps1` → `sbom/bom.json` (CycloneDX 1.7, 48 components), regenerated per release | sbom/ |
+| SBOM generation | ✅ Done — `scripts/generate-sbom.ps1` → `sbom/bom.json` (CycloneDX 1.7, 50 components), regenerated per release | sbom/ |
 | Cryptographic architecture review | ✅ Done — format decision + rationale + verified format summary | docs/CRYPTOGRAPHY.md |
 | Static analysis | ✅ On by default — .NET analyzers, nullable reference types, `TreatWarningsAsErrors` across all projects; `dotnet format --verify-no-changes` runs in CI on every push and PR (job `quality-gate`) | Directory.Build.props |
 | Secret scanning | ✅ Automated in CI on every push and PR (job `quality-gate`) — `scripts/scan-secrets.ps1` (private keys, hardcoded credentials, cloud tokens, hex blobs); allowlist documented in the script | scripts/scan-secrets.ps1 |
@@ -24,9 +24,7 @@ scheduled or documented as a manual step for the archive owner.
 
 ## Test counts
 
-Measured on the local SDK at audit round 7: **323 tests, 0 failures (Integrity 10, Core 43, Search 48, Crypto 119, Sync 43, UI 60), Windows only; the Linux run is by CI**. The SBOM
-figure above (48 components) was not regenerated this round; no packages
-changed.
+Measured in the pinned Docker SDK image at commit 01ee448: **321 tests, 0 failures (Integrity 10, Core 43, Search 48, Crypto 119, Sync 37, UI 61, VaultCli 3)**. Audit round 7 had measured 323 (Sync 43, UI 60, VaultCli not listed); Sync is lower because 01ee448 deleted its page-builder tests. The SBOM figure above (50 components) was last regenerated in round 6; no packages changed since.
 
 ## Manual pre-release checklist
 

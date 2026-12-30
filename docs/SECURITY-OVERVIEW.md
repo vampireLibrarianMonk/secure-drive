@@ -63,8 +63,7 @@ We deliberately turn the cost up. Cryptomator's default setting uses about 32
 megabytes of memory per attempt. We raise that to about **1 gigabyte** per
 attempt for archives the app creates [1]. That does not slow you down in normal
 use beyond a short pause when unlocking, but it multiplies an attacker's cost
-enormously. On a computer with little spare memory, Setup Mode lets you lower
-this.
+enormously. On a computer with little spare memory, unlocking can fail, and the app has no setting to lower this cost.
 
 ## Tamper Detection
 
@@ -133,7 +132,7 @@ purpose, because these are the things a new user most needs to understand [2].
 - **Metadata.** The number of files, their rough sizes, and the folder shape are
   visible to someone holding the drive, even though names and contents are not.
 - **Unsigned Windows downloads.** Windows may show an "unknown publisher"
-  warning until we add a code-signing certificate. This is a trust-on-download
+  warning until we add a code-signing certificate (the user guide shows the warning and the Run anyway step). This is a trust-on-download
   concern, not a flaw in the encryption.
 - **No independent audit yet.** The security work so far is our own careful
   review. It reduces risk and documents our assumptions, but it is not a
@@ -143,8 +142,7 @@ purpose, because these are the things a new user most needs to understand [2].
 ## How We Know It Works: Testing
 
 Claims are cheap, so the project backs them with an automated test suite that
-runs on every change. As of this writing there are **323 automated tests with
-zero failures**, covering:
+runs on every change. As of this writing there are **321 automated tests with zero failures**, covering:
 
 - **Cryptography conformance.** Our building blocks are checked against the
   official published test numbers: RFC 5297 for AES-SIV [5], RFC 9106 reference

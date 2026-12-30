@@ -40,7 +40,7 @@ are stored in the masterkey file. We deviate from Cryptomator's default
 (N = 2^15, r = 8 ≈ 32 MiB) by using **N = 2^20, r = 8, p = 1 (≈ 1 GiB)** for
 vaults we create, raising the offline-guessing cost substantially while
 remaining fully format-compatible. Unlocking therefore needs ~1 GiB of free
-RAM; Setup Mode can lower this for constrained hosts.
+RAM. The library accepts other cost parameters, but the app and VaultCli always create vaults at these values; no setting in the app lowers them.
 
 ## Format summary (as implemented)
 
@@ -81,7 +81,7 @@ RFC 7539 (ChaCha20). See SECURITY-REVIEW.md for the hardening rounds.
   and confirm the documents appear; conversely create a vault in Cryptomator
   and confirm this implementation unlocks it. The implementation follows the
   documented format and is covered by automated conformance tests, but a real
-  application round-trip should be performed before the first release.
+  application round-trip is a manual pre-release drill (HARDENING.md); SECURITY-AUDIT-LOG.md records no completed run.
 - Formal review of the SIV usage (deterministic names leak name equality
   within a directory — inherent to the format, documented in the threat model).
 - File sizes and directory fan-out leak metadata (inherent; spec §9).

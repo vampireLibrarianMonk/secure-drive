@@ -42,6 +42,14 @@ powershell -ExecutionPolicy Bypass -File scripts/generate-sbom.ps1
 | Test suite | `dotnet test EmergencyArchive.slnx -c Release` (local SDK 10.0.400; Docker engine not running) | **323 tests, 0 failures** (Integrity 10, Core 43, Search 48, Crypto 119, Sync 43, UI 60) |
 | SBOM | not regenerated (no package changes this round) | `sbom/bom.json` figures above still apply |
 | Notes | - | Round 7 fixes live (KDBX exception mapping, reader overflow, export sanitising, export truncation, HTML extraction regex timeout); manual drills unchanged |
+## 2026-12-30 - HTML credential page removed (commit 01ee448)
+
+| Check | Result |
+|---|---|
+| Attack surface removed | The dormant HTML credential-export page (`CredentialPageBuilder`, `tools/ExportCredentialPage/`, its Playwright tests and `docs/design/CREDENTIAL-PAGE.md`) was deleted. The page was never wired into the app; it would have written an on-disk HTML file. The native password manager and KDBX export are the only credential paths. |
+| Doc review | The security docs held no threat-model entry for the page. Corrections from the review are listed in `.agents/tasks/security-doc-review/report.md`. |
+| Test suite | **321 tests, 0 failures** (Integrity 10, Core 43, Search 48, Crypto 119, Sync 37, UI 61, VaultCli 3), Docker `sdk:10.0`, measured in 01ee448. Not re-run for the doc-only review commit. |
+| Format / secret scan | `dotnet format --verify-no-changes` and `scripts/scan-secrets.ps1` clean in 01ee448 |
 ## Release record template (copy per release)
 
 ```markdown

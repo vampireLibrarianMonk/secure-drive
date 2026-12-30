@@ -6,6 +6,7 @@ Status: living document. Baseline from spec §23–§25.
 
 - Document contents and sensitive filenames in the archive.
 - The archive password (the single credential).
+- Credentials stored by the password manager (`credentials/credentials.json` inside the vault) and any exported `.kdbx` copy.
 - The integrity of the archive (manifest, vault, search index).
 - The ability to recover documents years later (independent recovery).
 

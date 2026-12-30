@@ -7,9 +7,7 @@ and UI** (round 7), and, importantly, an **honest statement of residual risk**.
 It is not a substitute for an independent third-party audit.
 
 Scope reviewed at commit-level with tests added for each fix. As of round 6
-the full suite was 316 tests; as of round 7 it is **323 tests, 0 failures**
-(Integrity 10, Core 43, Search 48, Crypto 119, Sync 43, UI 60) across crypto,
-integrity, sync, search, and headless UI.
+the full suite was 316 tests; as of round 7 it was 323 tests, 0 failures (Integrity 10, Core 43, Search 48, Crypto 119, Sync 43, UI 60). After the HTML credential page and its tests were removed (commit 01ee448) the suite is **321 tests, 0 failures** (Integrity 10, Core 43, Search 48, Crypto 119, Sync 37, UI 61, VaultCli 3) across crypto, integrity, sync, search, headless UI, and the CLI.
 
 ---
 
@@ -144,7 +142,7 @@ Being direct about the limits is part of the security posture (see also
   (recent-files, thumbnails). Prefer a computer you trust; the app warns on OPEN.
 - **Windows executables are unsigned.** Users will see a SmartScreen
   "unknown publisher" warning; a signing certificate is required to remove it
-  (declined for now for a two-user app — see `BACKLOG.md`, "Release trust /
+  (shown in the user guide with a screenshot, `reference_images/windows-smartscreen-run-anyway.png`; declined for now for a two-user app — see `BACKLOG.md`, "Release trust /
   anti-tamper options"). The *download* is verifiable though: every release
   publishes `SHA256SUMS.txt` and a build-provenance attestation for each
   package (`gh attestation verify <file> -R <owner>/<repo>`).
