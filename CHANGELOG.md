@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Documentation
 - Documentation audit for new users: test counts brought to 323 (README, TODO, SECURITY-OVERVIEW); stale Phase wording removed from README, ARCHITECTURE, BUILD and the on-drive README.txt template; USER-GUIDE gains step-by-step KeePass (.kdbx) import/export instructions, a warning that exports leave the vault, and troubleshooting rows; ARCHITECTURE, CRYPTOGRAPHY, START-HERE and FIRST-USE now cover the password manager; design notes marked as partly superseded; FIRST-USE layout tree notes that ESTATE-PLAN-README.txt is written by the app; the empty password-manager screen no longer says KeePass import is coming soon.
 ### Fixed
+- `VaultCli put` now records the stored document in the archive manifest (as a manually added entry) and the search index, like the app's Add file(s). Before, it only wrote the encrypted file, so `VaultCli verify` reported "Unexpected: 1" (ISSUES FOUND) for every CLI-put document, and `update` could not clear it.
 - `scripts/scan-secrets.ps1` normalizes path separators so nested exclusions such as `tools\CaptureScreens` also match on Linux runners; `tools\CaptureScreens` (demo passphrase) is allowlisted.
 - `VaultPathHardeningTests.Vault_PlaintextNames_NeverReachTheDisk` no longer fails on Windows: it scans the vault after the session closes, because the live session holds its empty lock file with `FileShare.None`.
 - Applied `dotnet format` whitespace/import fixes.

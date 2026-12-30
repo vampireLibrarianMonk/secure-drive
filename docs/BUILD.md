@@ -80,6 +80,11 @@ docs/CRYPTOGRAPHY.md) — the owner can verify it by opening it with the
 Cryptomator application. Passwords are prompted, never passed on the command
 line (spec §19).
 
+`put` records the document in the archive manifest (as a manually added
+document, the same as the app's Add file(s)) and in the search index, so a
+later `VaultCli verify` or VERIFY ARCHIVE reports it as valid and UPDATE
+ARCHIVE keeps it.
+
 ## SBOM
 
 ```powershell

@@ -6,6 +6,8 @@ using VaultCli;
 //   VaultCli create <vault-directory>
 //   VaultCli list   <vault-directory>
 //   VaultCli put    <vault-directory> <relative-path> <source-file>
+//                   (also records the document in the manifest and search index,
+//                   like the app's Add file(s), so VERIFY does not flag it)
 //   VaultCli get    <vault-directory> <relative-path> <destination-file>
 // Passwords are prompted (never passed via command line, spec section 19).
 // Scripts/tests may use --password-stdin to supply the password(s) on stdin.
@@ -38,7 +40,7 @@ try
     {
         "create" => DoCreate(args),
         "list" => DoList(args),
-        "put" => DoPut(args),
+        "put" => OwnerCommands.Put(args, PromptPassword),
         "get" => DoGet(args),
         "sources" => OwnerCommands.Sources(args, PromptPassword),
         "sources-add" => OwnerCommands.SourcesAdd(args, PromptPassword),
@@ -126,21 +128,6 @@ int DoList(string[] args)
     }
 
     Console.WriteLine($"{session.VaultId}: listed.");
-    return 0;
-}
-
-int DoPut(string[] args)
-{
-    if (args.Length != 4)
-    {
-        Console.Error.WriteLine("Usage: VaultCli put <vault-directory> <relative-path> <source-file>");
-        return 1;
-    }
-
-    using VaultSession session = VaultStore.Unlock(args[1], PromptPassword("Archive password: "));
-    using FileStream source = File.OpenRead(args[3]);
-    session.WriteFile(args[2], source);
-    Console.WriteLine($"Stored {args[2]}.");
     return 0;
 }
 
