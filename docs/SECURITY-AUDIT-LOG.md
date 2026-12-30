@@ -39,9 +39,9 @@ powershell -ExecutionPolicy Bypass -File scripts/generate-sbom.ps1
 | Dependency audit | `dotnet list package --vulnerable --include-transitive` (nuget.org advisory DB) | **Zero vulnerable packages** across all 15 projects, incl. transitive |
 | Secret scan | `scripts/scan-secrets.ps1` | **Clean** |
 | Format | `dotnet format EmergencyArchive.slnx --verify-no-changes` | **Clean** |
-| Test suite | `dotnet test EmergencyArchive.slnx -c Release` (local SDK 10.0.400; Docker engine not running) | **321 tests, 0 failures** (Integrity 10, Core 43, Search 46, Crypto 119, Sync 43, UI 60) |
+| Test suite | `dotnet test EmergencyArchive.slnx -c Release` (local SDK 10.0.400; Docker engine not running) | **323 tests, 0 failures** (Integrity 10, Core 43, Search 48, Crypto 119, Sync 43, UI 60) |
 | SBOM | not regenerated (no package changes this round) | `sbom/bom.json` figures above still apply |
-| Notes | - | Round 7 fixes live (KDBX exception mapping, reader overflow, export sanitising, export truncation); manual drills unchanged |
+| Notes | - | Round 7 fixes live (KDBX exception mapping, reader overflow, export sanitising, export truncation, HTML extraction regex timeout); manual drills unchanged |
 ## Release record template (copy per release)
 
 ```markdown

@@ -7,7 +7,7 @@ and UI** (round 7), and, importantly, an **honest statement of residual risk**.
 It is not a substitute for an independent third-party audit.
 
 Scope reviewed at commit-level with tests added for each fix. As of round 6
-the full suite was 316 tests; as of round 7 it is **321 tests, 0 failures**
+the full suite was 316 tests; as of round 7 it is **323 tests, 0 failures**
 (Integrity 10, Core 43, Search 46, Crypto 119, Sync 43, UI 60) across crypto,
 integrity, sync, search, and headless UI.
 
@@ -89,6 +89,7 @@ Fixed, each with a test in `KdbxAuditHardeningTests` unless noted:
 | 7.2 | Medium | KDBX import | Malformed input could escape as arbitrary framework exceptions (bad base64 in a protected value, wrong-length IV, corrupt gzip, BouncyCastle cipher errors). The UI only catches `KdbxException` and I/O errors, so a hostile `.kdbx` could crash the import task -> `KdbxCodec.Read` now maps these to `KdbxFormatException`, base64 errors are mapped at the source, header IV length is validated (12 or 16 bytes), and an out-of-memory during a very large (but in-cap) Argon2 allocation becomes a clear error. |
 | 7.3 | Medium | KDBX export | A control character (for example U+0001 in a pasted note or password) made the XML writer throw, so the whole export failed with an unhandled exception -> characters XML 1.0 cannot carry are dropped, as KeePass does. **Judgment call:** this is lossy for such a character; the alternative is to fail with a message. |
 | 7.4 | Low | Export (UI) | `OpenWriteAsync` on an existing larger file is not guaranteed to truncate on every storage provider, which could leave a stale tail (a corrupt `.kdbx`, or old plaintext after a document export) -> the stream is truncated before writing. UI-only change, not covered by an automated test (the picker is not testable headless). |
+| 7.5 | Medium | Search indexing (HTML) | The tag-stripping regexes in `DocumentTextExtractor.ExtractHtml` had no match timeout. 8 MiB of unterminated `<` took about 24 s of CPU per file, so a hostile HTML document could stall indexing -> a 2 s regex timeout; the timeout falls into the existing catch-all and the file is indexed by name only. Test: `Html_PathologicalMarkup_IsBoundedInTime` in `DocumentTextExtractorTests`. |
 | - | - | XML / bombs | Re-verified, no change: DTDs prohibited and no resolver (new tests cover an external-entity and an entity-expansion payload), gzip output capped at 128 MiB, block stream at 1 GiB, 100k entries. |
 | - | - | Timing | Re-verified: every MAC, hash, header HMAC, SIV tag and config signature comparison uses `CryptographicOperations.FixedTimeEquals`; the only `SequenceEqual` is on public UUID constants. |
 
@@ -100,6 +101,25 @@ are masked by default, and no log call includes a secret. Argon2, Salsa20 and
 ChaCha20 come from BouncyCastle (MIT); RFC 5297 SIV, RFC 9106 Argon2 and
 RFC 7539 ChaCha20 known-answer vectors are in the test suite. No GPL
 dependency; zero vulnerable packages across 15 projects.
+
+Document extraction (read in this round, since it parses hostile files):
+`OoxmlTextExtractor` uses `DtdProcessing.Ignore` with no resolver (undefined
+entities are not expanded), caps decompressed bytes at 64 MiB per part and
+128 MiB in total, and stops at the character cap; reviewed, no change. HTML
+extraction: raw input is capped at 8 MiB and tags are stripped by regex (no
+HTML parser, no script execution); the regex time bound is finding 7.5. PDF
+extraction (PdfPig) caps pages at 5,000 and characters at the index cap, and
+any exception is caught and turns into name-only indexing; PdfPig internals
+(object streams, filters) were not reviewed and its memory use on a hostile PDF
+is not bounded by this code, which is listed as residual risk.
+
+Test coverage note: `KdbxCodec.Read` maps `ArgumentException`,
+`FormatException`, `InvalidDataException`, `CryptographicException`,
+`OverflowException`, `IndexOutOfRangeException`, BouncyCastle `CryptoException`
+and `OutOfMemoryException` to `KdbxFormatException`. Tests exercise overflowing
+lengths, bad base64, wrong IV length and the XML payloads. Corrupt gzip,
+BouncyCastle errors, wrong seed/key lengths and the out-of-memory mapping are
+mapped but have no dedicated test.
 
 Not fixed, kept as residual risk (see below): .NET strings holding passwords
 cannot be zeroized; decrypted KDBX XML and parsed entries stay in managed memory
@@ -135,6 +155,19 @@ Being direct about the limits is part of the security posture (see also
   KeePass export (`.kdbx`) and the document export (plaintext) both leave the
   encrypted vault by design; nothing stops saving them inside the archive folder
   or a synced directory.
+- **Clipboard.** Copied secrets are cleared after 30 seconds, unconditionally
+  (this can erase something the user copied afterwards), and clipboard history
+  (Win+V) can keep a copy that the app cannot remove.
+- **KeePass import and export limits.** The importer accepts Argon2 memory up
+  to 2 GiB before the file is authenticated, so a hostile file can make a
+  low-RAM machine run out of memory (reported as an error, not a crash). Import
+  is password-only. The exported `.kdbx` is only as strong as the password
+  chosen for it, since the file can be attacked offline. Importing the same file
+  twice creates duplicate entries (usability, not security). Export drops
+  characters that XML 1.0 cannot carry.
+- **Document parsing.** PDF text extraction uses a third-party parser whose
+  internals were not reviewed; hostile PDFs are bounded by page and character
+  caps and a catch-all, not by a memory or time limit.
 - **Tamper detection is after the fact.** The app detects a corrupted/tampered
   vault (authentication fails; VERIFY reports it) but cannot prevent someone
   with drive access from destroying or replacing data. Keep multiple replicas.

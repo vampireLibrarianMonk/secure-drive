@@ -19,6 +19,11 @@ public static class DocumentTextExtractor
     private const int MaxRawBytes = 8 * 1024 * 1024;
     private const int MaxPdfPages = 5_000;
 
+    // Unterminated tags make tag-stripping regexes quadratic (8 MiB of "<" took
+    // ~24 s). A timeout throws RegexMatchTimeoutException, which Extract turns
+    // into name-only indexing.
+    private static readonly TimeSpan RegexTimeout = TimeSpan.FromSeconds(2);
+
     public static string? Extract(string fileName, Stream content, int maxCharacters = DefaultMaxCharacters)
     {
         try
@@ -76,11 +81,11 @@ public static class DocumentTextExtractor
         }
 
         // Drop scripts/styles, strip tags, decode entities, collapse whitespace.
-        raw = Regex.Replace(raw, "<script\\b[^>]*>.*?</script>", " ", RegexOptions.IgnoreCase | RegexOptions.Singleline);
-        raw = Regex.Replace(raw, "<style\\b[^>]*>.*?</style>", " ", RegexOptions.IgnoreCase | RegexOptions.Singleline);
-        raw = Regex.Replace(raw, "<[^>]+>", " ");
+        raw = Regex.Replace(raw, "<script\\b[^>]*>.*?</script>", " ", RegexOptions.IgnoreCase | RegexOptions.Singleline, RegexTimeout);
+        raw = Regex.Replace(raw, "<style\\b[^>]*>.*?</style>", " ", RegexOptions.IgnoreCase | RegexOptions.Singleline, RegexTimeout);
+        raw = Regex.Replace(raw, "<[^>]+>", " ", RegexOptions.None, RegexTimeout);
         raw = WebUtility.HtmlDecode(raw);
-        raw = Regex.Replace(raw, "\\s+", " ").Trim();
+        raw = Regex.Replace(raw, "\\s+", " ", RegexOptions.None, RegexTimeout).Trim();
 
         return raw.Length == 0 ? null : raw[..Math.Min(raw.Length, maxCharacters)];
     }

@@ -21,6 +21,19 @@ public class DocumentTextExtractorTests
         Assert.Contains("home insurance policy", text);
     }
 
+    [Theory]
+    [InlineData("<")]
+    [InlineData("<script ")]
+    public void Html_PathologicalMarkup_IsBoundedInTime(string unit)
+    {
+        // Unterminated tags make naive tag-stripping regexes quadratic. The
+        // extractor must give up (name-only indexing) instead of hanging.
+        byte[] hostile = Encoding.ASCII.GetBytes(string.Concat(Enumerable.Repeat(unit, 8 * 1024 * 1024 / unit.Length)));
+        using var stream = new MemoryStream(hostile);
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        _ = DocumentTextExtractor.Extract("hostile.html", stream);
+        Assert.True(sw.Elapsed < TimeSpan.FromSeconds(20), $"HTML extraction took {sw.Elapsed}.");
+    }
     [Fact]
     public void PlainText_Latin1Fallback_HandlesLegacyEncoding()
     {

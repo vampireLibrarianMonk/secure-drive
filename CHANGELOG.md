@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI `quality-gate` job on every push and PR to main/master: `dotnet format --verify-no-changes`, `scripts/scan-secrets.ps1`, and a vulnerable-package audit (`--include-transitive`, fails on any finding or on NU1900). Mark it as a required check in branch protection for it to block merges.
 
 ### Security
-- Audit round 7 (post-0.5.0): hostile or malformed KeePass files now always fail with a KeePass-format error (integer-overflow bounds check, bad base64, bad IV length, corrupt gzip, out-of-memory on huge KDF settings) instead of an unexpected exception; DOCTYPE/entity payloads covered by tests; KeePass export drops characters XML cannot represent instead of failing; exports truncate the target file before writing. See `docs/SECURITY-REVIEW.md`.
+- Audit round 7 (post-0.5.0): hostile or malformed KeePass files are now mapped to a KeePass-format error instead of an unexpected exception (integer-overflow bounds check, bad base64, bad IV length, plus corrupt gzip, cipher errors and out-of-memory on huge KDF settings, which are mapped but not individually tested); DOCTYPE/entity payloads covered by tests; HTML text extraction has a 2 s regex timeout (8 MiB of unterminated tags took ~24 s); KeePass export drops characters XML cannot represent instead of failing; exports truncate the target file before writing. See `docs/SECURITY-REVIEW.md`.
 
 ### Fixed
 - `scripts/scan-secrets.ps1` normalizes path separators so nested exclusions such as `tools\CaptureScreens` also match on Linux runners; `tools\CaptureScreens` (demo passphrase) is allowlisted.

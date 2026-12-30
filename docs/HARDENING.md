@@ -14,12 +14,19 @@ scheduled or documented as a manual step for the archive owner.
 | Corruption testing | ✅ Automated — tampered headers/masterkey/config, truncated files, flipped bits in chunks, corrupted vault files detected and reported (Crypto + Search test suites) | tests/ |
 | Power-loss / interruption testing | ✅ Automated — staged per-file writes (temp + atomic move), manifest written last as commit marker, interrupted-update idempotency test | tests/EmergencyArchive.Sync.Tests |
 | KDBX import bounds | ✅ Automated — attacker-chosen KDF parameters (memory/passes/rounds/parallelism) capped before execution; header, VariantDictionary, block-stream, decompression, and entry-count bounds; hostile files fail fast (red/blue round 6) | tests/EmergencyArchive.Crypto.Tests/KdbxHardeningTests |
-| KDBX audit hardening | Automated - hostile or malformed KDBX input always surfaces as `KdbxException` (overflowing lengths, bad base64, bad IV, corrupt gzip); DOCTYPE / external-entity / entity-expansion payloads refused; export drops characters XML 1.0 cannot carry instead of failing (audit round 7) | tests/EmergencyArchive.Crypto.Tests/KdbxAuditHardeningTests |
+| KDBX audit hardening | ✅ Automated for the cases tested, mapped but untested for the rest - `KdbxCodec.Read` maps framework, BouncyCastle `CryptoException` and out-of-memory failures to `KdbxFormatException`. Tests cover overflowing lengths, bad base64, wrong IV length, DOCTYPE / external-entity / entity-expansion payloads and export of XML-forbidden characters. Corrupt gzip, BouncyCastle errors, wrong seed/key lengths and the OOM mapping are not exercised by a test (audit round 7) | tests/EmergencyArchive.Crypto.Tests/KdbxAuditHardeningTests |
+| HTML text-extraction time bound | ✅ Automated - tag-stripping regexes carry a 2 s timeout; 8 MiB of unterminated tags took ~24 s before and now falls back to name-only indexing (audit round 7) | tests/EmergencyArchive.Search.Tests/DocumentTextExtractorTests |
 | Source-scan hardening | ✅ Automated — symlinks/junctions planted in source folders are never followed; per-document size cap (2 GiB) | tests/EmergencyArchive.Sync.Tests/SourceScannerHardeningTests |
 | Vault path traversal | ✅ Automated — `..`, empty, and absolute-ish paths rejected; plaintext names/contents never reach the disk | tests/EmergencyArchive.Crypto.Tests/VaultPathHardeningTests |
 | Single-instance guard | ✅ Automated — a second application instance opening the same archive is refused (`VaultInUseException`); concurrent cross-instance writes can no longer interleave | tests/EmergencyArchive.Crypto.Tests/VaultInstanceGuardTests |
 | Release supply chain | ✅ Automated — every release publishes SHA256 checksums and a build-provenance attestation (verifiable with `gh attestation verify <file> -R <owner>/<repo>`) | .github/workflows/release.yml |
 | Recovery testing | ✅ Automated + procedure — full vault round-trips, index rebuild after corruption (spec §24), recovery instructions deployed to `public\`; manual Cryptomator-app round-trip is a pre-release checklist item | docs/RECOVERY.md |
+
+## Test counts
+
+Measured on the local SDK at audit round 7: **323 tests, 0 failures (Integrity 10, Core 43, Search 48, Crypto 119, Sync 43, UI 60), Windows only; the Linux run is by CI**. The SBOM
+figure above (48 components) was not regenerated this round; no packages
+changed.
 
 ## Manual pre-release checklist
 
@@ -73,5 +80,23 @@ Cryptomator version used in the release notes.
 - Deterministic AES-SIV name encryption leaks name equality within a
   directory (inherent to the Cryptomator format).
 - File sizes and directory fan-out are visible in ciphertext (inherent).
+- Secrets in managed memory: typed passwords, the KeePass file password and
+  decrypted KDBX XML are .NET strings and cannot be zeroized. The inner stream
+  key and decrypted payload buffers in the KDBX readers are not zeroed either.
+- Exports (`.kdbx` and plaintext documents) leave the encrypted vault by
+  design; nothing prevents saving them inside the archive folder or a synced
+  directory. The export KDF (Argon2id, 1 GiB, 4 passes) protects the `.kdbx`
+  only as well as its password.
+- The clipboard is cleared unconditionally 30 s after a copy (it can wipe
+  something the user copied later), and Windows clipboard history (Win+V) can
+  retain the secret.
+- KDBX import accepts Argon2 memory up to 2 GiB before authentication; a
+  low-RAM machine gets an out-of-memory error. Import is password-only (no key
+  files). Duplicate imports are not de-duplicated.
+- Export silently drops characters XML 1.0 cannot carry (a judgment call; the
+  alternative is to refuse the export).
+- PDF extraction relies on PdfPig (page cap 5,000, character cap) and is
+  guarded only by the catch-all in `DocumentTextExtractor`; a hostile PDF could
+  still consume CPU or memory within that cap.
 - CJK matching works per character after segmentation; trigram tokenizer is a
   possible future upgrade for longer substring semantics.
