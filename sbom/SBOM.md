@@ -13,10 +13,10 @@ A Software Bill of Materials (SBOM) is an ingredient list for software: every th
 Package versions below are the ones in `bom.json`.
 
 **Cryptography**
-- `BouncyCastle.Cryptography` 2.7.0: the primitives for the Cryptomator format 8 vault (scrypt, AES key wrap, AES/CMAC). It is the only third-party crypto library in the list.
+- `BouncyCastle.Cryptography` 2.7.0: the primitives for the Cryptomator format 8 vault (scrypt, AES key wrap, AES/CMAC) and for the project's own KeePass (KDBX) import/export code (Argon2id, AES-CBC, ChaCha20). It is the only third-party crypto library in the list.
 
 **Search and document reading**
-- `Microsoft.Data.Sqlite` 10.0.12: the local search index (SQLite with full-text search).
+- `Microsoft.Data.Sqlite` 10.0.12 (with its `Microsoft.Data.Sqlite.Core` part): the local search index (SQLite with full-text search).
 - `SQLitePCLRaw.*` (core, provider, bundle, and the `e_sqlite3` native library) 2.1.12: the SQLite engine that `Microsoft.Data.Sqlite` uses.
 - `PdfPig` 0.1.16: pulls text out of PDFs so they can be searched.
 
@@ -30,7 +30,7 @@ Package versions below are the ones in `bom.json`.
 - `Avalonia.Headless` 11.3.21: used by the `tools/CaptureScreens` helper (and, through `Avalonia.Headless.XUnit`, the UI tests) to render the UI without a display.
 - Test tooling: `xunit` and its parts (`xunit.core`, `xunit.assert`, `xunit.abstractions`, `xunit.analyzers`, `xunit.extensibility.core`, `xunit.extensibility.execution`, `xunit.runner.visualstudio`), `Avalonia.Headless.XUnit`, `Microsoft.NET.Test.Sdk`, `Microsoft.TestPlatform.ObjectModel`, `Microsoft.TestPlatform.TestHost`, and `Microsoft.CodeCoverage`.
 
-The Emergency Archive uses the Cryptomator format 8 vault. It does not use KDBX/KeePass, and no KDBX library is in the list.
+KeePass (KDBX) import/export is implemented in the project's own code on top of BouncyCastle, so no separate KDBX package appears in the list.
 
 ## Direct vs. transitive, runtime vs. test-only
 
