@@ -19,9 +19,11 @@ if (args.Length == 0)
 // --password-stdin: read the password(s) from standard input instead of the
 // masked interactive prompt. Commands needing two passwords (create) read two lines.
 string? stdinPassword = null;
+bool usingStdin = false;
 if (args.Contains("--password-stdin"))
 {
     args = args.Where(a => a != "--password-stdin").ToArray();
+    usingStdin = true;
     stdinPassword = Console.ReadLine();
     if (string.IsNullOrEmpty(stdinPassword))
     {
@@ -47,6 +49,11 @@ try
         "probe" => OwnerCommands.Probe(args),
         _ => UnknownCommand(args[0]),
     };
+}
+catch (MissingPasswordInputException e)
+{
+    Console.Error.WriteLine(e.Message);
+    return 1;
 }
 catch (VaultUnlockException)
 {
@@ -153,8 +160,15 @@ int DoGet(string[] args)
 
 string PromptPassword(string label)
 {
-    if (stdinPassword is not null)
+    if (usingStdin)
     {
+        if (stdinPassword is null)
+        {
+            throw new MissingPasswordInputException(
+                "Standard input ended before every password was read. " +
+                "With --password-stdin, create expects two lines: password and confirmation.");
+        }
+
         string value = stdinPassword;
         stdinPassword = Console.ReadLine(); // commands with a second prompt (create) read the next line
         return value;
