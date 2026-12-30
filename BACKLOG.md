@@ -120,7 +120,29 @@ urgency · **P3** polish / nice-to-have / explicitly deferred.
   - **Orchestrator note:** downloading OS images / building VMs is a host-level
     setup the owner should green-light per path; agent can script the chosen
     option (e.g. `wsl --install`, or publish + copy the linux build) once the
-    owner picks one. Not started — awaiting the owner's choice of environment.
+    owner picks one.
+  - **START HERE (decided):** the owner will run this on a **real Ubuntu
+    machine** using a Kiro instance on that box — real hardware, real desktop,
+    real USB mount, which beats any VM/WSL stand-in. The Ubuntu-side Kiro
+    should:
+    1. Clone/pull this repo on the Ubuntu box.
+    2. Build the Linux app from source (needs the .NET 10 SDK) or run the
+       self-contained `linux-x64` publish: `scripts/publish.ps1` produces
+       `artifacts/publish/linux/EmergencyArchive.UI/*` plus a `START-LINUX`
+       launcher; copy those to the exFAT stick's root/`app/` as the deploy
+       hints in that script describe. No host .NET is needed to *run* the
+       self-contained build.
+    3. Insert the EMERGENCY exFAT stick, launch via `START-LINUX` (it `chmod +x`
+       the binary first, since exFAT drops the execute bit).
+    4. Walk the first-use path on the GUI: CREATE YOUR ARCHIVE → set password →
+       add a document → search → open the password manager. Confirm the app
+       reads/writes `vault/` on the mounted stick and that text/fonts render
+       legibly.
+    5. Record distro + version and pass/fail per step, drop a screenshot or two
+       into `reference_images/` (or a note under `.agents/tasks/`), and check
+       this item off. If anything fails, capture the error and open a bug item.
+    - RHEL-family coverage (AlmaLinux/Rocky/Fedora) stays a *later, optional*
+      follow-up; the Ubuntu run is the one that closes the core gap.
 
 ## P2 — security residual risks (already documented, tracked here for follow-up)
 
