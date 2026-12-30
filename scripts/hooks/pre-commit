@@ -7,6 +7,9 @@
 #      tree consistently formatted and analyzer-clean.
 #
 # Install once with:  pwsh scripts/install-hooks.ps1   (sets core.hooksPath)
+# CI (job quality-gate in .github/workflows/ci.yml) runs the same checks plus a
+# vulnerable-package audit on every push and pull request, so a skipped local
+# hook does not skip the gate.
 # Bypass in an emergency with:  git commit --no-verify  (use sparingly).
 
 set -u
@@ -45,7 +48,7 @@ if command -v dotnet >/dev/null 2>&1 && dotnet --list-sdks >/dev/null 2>&1 && [ 
     fail=1
   fi
 else
-  echo "pre-commit: no .NET SDK on PATH; skipping format check (CI still enforces it)."
+  echo "pre-commit: no .NET SDK on PATH; skipping format check (CI job quality-gate still enforces it)."
 fi
 
 if [ $fail -ne 0 ]; then

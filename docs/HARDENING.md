@@ -7,9 +7,9 @@ scheduled or documented as a manual step for the archive owner.
 |---|---|---|
 | SBOM generation | ✅ Done — `scripts/generate-sbom.ps1` → `sbom/bom.json` (CycloneDX 1.7, 48 components), regenerated per release | sbom/ |
 | Cryptographic architecture review | ✅ Done — format decision + rationale + verified format summary | docs/CRYPTOGRAPHY.md |
-| Static analysis | ✅ On by default — .NET analyzers, nullable reference types, `TreatWarningsAsErrors` across all projects | Directory.Build.props |
-| Secret scanning | ✅ Automated — `scripts/scan-secrets.ps1` (private keys, hardcoded credentials, cloud tokens, hex blobs); allowlist documented in the script | scripts/scan-secrets.ps1 |
-| Dependency audit | ✅ Automated check — `dotnet list EmergencyArchive.slnx package --vulnerable --include-transitive` reports **zero vulnerable packages** (re-verified 2026-11-14 incl. transitive; secret scan clean) ; central package pinning keeps the graph reviewable | Directory.Packages.props |
+| Static analysis | ✅ On by default — .NET analyzers, nullable reference types, `TreatWarningsAsErrors` across all projects; `dotnet format --verify-no-changes` runs in CI on every push and PR (job `quality-gate`) | Directory.Build.props |
+| Secret scanning | ✅ Automated in CI on every push and PR (job `quality-gate`) — `scripts/scan-secrets.ps1` (private keys, hardcoded credentials, cloud tokens, hex blobs); allowlist documented in the script | scripts/scan-secrets.ps1 |
+| Dependency audit | ✅ Automated in CI on every push and PR (job `quality-gate`, fails on any vulnerable or unauditable package) — `dotnet list EmergencyArchive.slnx package --vulnerable --include-transitive` reports **zero vulnerable packages** (re-verified 2026-11-14 incl. transitive; secret scan clean) ; central package pinning keeps the graph reviewable | Directory.Packages.props |
 | Security audit log | ✅ Dated record of every verification run (dependency audit, secret scan, suite, SBOM) plus a per-release template | docs/SECURITY-AUDIT-LOG.md |
 | Corruption testing | ✅ Automated — tampered headers/masterkey/config, truncated files, flipped bits in chunks, corrupted vault files detected and reported (Crypto + Search test suites) | tests/ |
 | Power-loss / interruption testing | ✅ Automated — staged per-file writes (temp + atomic move), manifest written last as commit marker, interrupted-update idempotency test | tests/EmergencyArchive.Sync.Tests |
@@ -28,8 +28,12 @@ scheduled or documented as a manual step for the archive owner.
       next update re-commits cleanly.
 - [ ] Linux desktop smoke: run the published linux-x64 UI on a real Linux
       desktop (Docker validates the binaries; rendering needs a display).
-- [ ] Re-run `scripts/scan-secrets.ps1` and the vulnerable-package audit
-      before tagging a release; archive the SBOM with the release artifacts.
+- [ ] Confirm the latest `quality-gate` CI run on the release commit is green
+      (format, secret scan and vulnerable-package audit now run automatically
+      on every push and PR); archive the SBOM with the release artifacts.
+      Branch protection must mark the `Quality gate` job as a required check
+      (a GitHub repository setting the owner configures); until then the gate
+      reports but does not block merges.
 
 ### Cryptomator interop drill (run before every release)
 

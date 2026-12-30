@@ -172,7 +172,7 @@ This points `core.hooksPath` at the committed `scripts/hooks` directory. The
    `dotnet format EmergencyArchive.slnx` and re-stage.
 
 Each check degrades gracefully if its tool is missing (e.g. no .NET SDK on a
-Docker-only machine); CI still enforces both. Bypass once with
+Docker-only machine); CI job `quality-gate` runs the same checks on every push and PR. Bypass once with
 `git commit --no-verify` only for a confirmed false positive.
 
 ## Dependency & supply-chain currency
@@ -196,6 +196,16 @@ container (Release, warnings-as-errors) and then runs the self-contained
 `linux-x64` smoke test in a bare `ubuntu:24.04` image — the same steps as
 `scripts\build-in-docker.ps1` and `scripts\test-linux.ps1`, so local and CI
 results match.
+
+A separate `quality-gate` job runs on every push and pull request to
+`main`/`master`: `dotnet format --verify-no-changes`, `scripts/scan-secrets.ps1`,
+and a vulnerable-package audit (`dotnet list ... package --vulnerable
+--include-transitive`). That command exits 0 even when it finds
+vulnerabilities, so the job parses its output and fails on any vulnerable
+package or on `NU1900` (advisory feed unreachable; re-run). To block merges on
+it, mark **Quality gate (format, secrets, dependencies)** as a required status
+check in the GitHub branch protection rules (a repository setting, not
+something the workflow file can enforce).
 
 ## Troubleshooting
 

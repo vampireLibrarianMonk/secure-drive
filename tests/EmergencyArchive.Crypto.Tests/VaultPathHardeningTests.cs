@@ -65,17 +65,24 @@ public sealed class VaultPathHardeningTests : IDisposable
     [Fact]
     public void Vault_PlaintextNames_NeverReachTheDisk()
     {
-        using VaultSession session = VaultStore.Unlock(vaultDir, Password);
         byte[] content = "top secret plans"u8.ToArray();
-        session.WriteFile("Insurance/policy-XJ901.txt", new MemoryStream(content));
+        using (VaultSession session = VaultStore.Unlock(vaultDir, Password))
+        {
+            session.WriteFile("Insurance/policy-XJ901.txt", new MemoryStream(content));
+        }
+
+        // Scan after the session closes: the live session holds its (empty)
+        // single-instance lock file with FileShare.None, which Windows will not
+        // let any reader open. Disposing releases and deletes it, so the walk
+        // below covers every file that persists on disk.
 
         // Walk every raw file under the vault root: neither the cleartext name
         // nor the cleartext content may appear anywhere on disk.
         foreach (string file in Directory.EnumerateFiles(vaultDir, "*", new EnumerationOptions
-                 {
-                     RecurseSubdirectories = true,
-                     IgnoreInaccessible = true,
-                 }))
+        {
+            RecurseSubdirectories = true,
+            IgnoreInaccessible = true,
+        }))
         {
             byte[] bytes = File.ReadAllBytes(file);
             Assert.DoesNotContain("policy-XJ901.txt"u8, bytes);

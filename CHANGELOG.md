@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- CI `quality-gate` job on every push and PR to main/master: `dotnet format --verify-no-changes`, `scripts/scan-secrets.ps1`, and a vulnerable-package audit (`--include-transitive`, fails on any finding or on NU1900). Mark it as a required check in branch protection for it to block merges.
+
+### Fixed
+- `scripts/scan-secrets.ps1` normalizes path separators so nested exclusions such as `tools\CaptureScreens` also match on Linux runners; `tools\CaptureScreens` (demo passphrase) is allowlisted.
+- `VaultPathHardeningTests.Vault_PlaintextNames_NeverReachTheDisk` no longer fails on Windows: it scans the vault after the session closes, because the live session holds its empty lock file with `FileShare.None`.
+- Applied `dotnet format` whitespace/import fixes.
+
 ## [0.5.0] - 2026-11-15
 
 KeePass interop for the password manager — import from and export to real

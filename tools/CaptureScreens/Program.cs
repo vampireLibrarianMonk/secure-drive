@@ -248,7 +248,8 @@ internal static class Program
             session.WriteFile(relativePath, bytes);
             entries.RemoveAll(e => string.Equals(e.RelativePath, relativePath, StringComparison.OrdinalIgnoreCase));
             entries.Add(new ManifestEntry(relativePath, bytes.Length, DateTimeOffset.UtcNow,
-                Sha256.ComputeHash(new MemoryStream(bytes))) { Source = ManifestSource.Manual });
+                Sha256.ComputeHash(new MemoryStream(bytes)))
+            { Source = ManifestSource.Manual });
         }
 
         ManifestStore.Save(session, manifest with { Entries = entries });

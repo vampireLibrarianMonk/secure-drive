@@ -26,11 +26,12 @@ if ([string]::IsNullOrEmpty($RepoRoot))
 
 $ErrorActionPreference = 'Continue'
 
-$excludeDirs = @('bin', 'obj', '.git', '.idea', 'artifacts', 'node_modules', 'sbom', 'tests')
+$excludeDirs = @('bin', 'obj', '.git', '.idea', 'artifacts', 'node_modules', 'sbom', 'tests', 'tools\CaptureScreens')
 
 # Allowlist notes (documented, reviewed):
 # - sbom\: SBOM serial numbers and package hashes are hex by design.
 # - tests\: synthetic passwords and known SHA-256 vectors only.
+# - tools\CaptureScreens\: screenshot tool, demo passphrase only.
 
 $includeExtensions = @('.cs', '.axaml', '.ps1', '.md', '.json', '.yml', '.yaml', '.sh', '.txt', '.xml', '.csproj', '.props', '.slnx')
 
@@ -52,6 +53,8 @@ foreach ($file in $allFiles)
 {
     if ($file.FullName.Length -le $RepoRoot.Length) { continue }
     $relative = $file.FullName.Substring($RepoRoot.Length + 1)
+    # Normalize so the backslash exclusions below also match on Linux runners.
+    $relative = $relative -replace '/', '\'
 
     $excluded = $false
     foreach ($dir in $excludeDirs)
@@ -68,6 +71,8 @@ $findings = 0
 foreach ($file in $scanTargets)
 {
     $relative = $file.FullName.Substring($RepoRoot.Length + 1)
+    # Normalize so the backslash exclusions below also match on Linux runners.
+    $relative = $relative -replace '/', '\'
     $lineNumber = 0
     foreach ($line in [System.IO.File]::ReadLines($file.FullName))
     {

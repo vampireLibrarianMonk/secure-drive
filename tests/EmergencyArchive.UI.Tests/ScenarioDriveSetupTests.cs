@@ -1,6 +1,6 @@
+using EmergencyArchive.Core;
 using EmergencyArchive.Crypto;
 using EmergencyArchive.Crypto.Vault;
-using EmergencyArchive.Core;
 using Xunit;
 
 namespace EmergencyArchive.UI.Tests;

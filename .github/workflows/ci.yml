@@ -1,4 +1,6 @@
 name: CI
+# Jobs: quality-gate (format, secret scan, vulnerable packages), build-and-test,
+# linux-self-contained-smoke. All run on every push and PR to main/master.
 
 # Build and test in the pinned .NET SDK container (the same image and commands
 # as scripts/build-in-docker.ps1 and scripts/test-linux.ps1). This mirrors the
@@ -21,6 +23,47 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Pre-merge quality gate: code format, secret scan and dependency audit on
+  # every push and pull request. Runs on the hosted runner (not the SDK
+  # container) because the scan script needs pwsh. To make it a real gate, mark
+  # the "Quality gate" check as required in the branch protection rules.
+  quality-gate:
+    name: Quality gate (format, secrets, dependencies)
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: 1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup .NET SDK (global.json)
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Restore
+        run: dotnet restore EmergencyArchive.slnx
+      - name: Format (dotnet format --verify-no-changes)
+        run: dotnet format EmergencyArchive.slnx --verify-no-changes --no-restore --verbosity diagnostic
+      - name: Secret scan
+        shell: pwsh
+        run: ./scripts/scan-secrets.ps1
+      # "dotnet list package --vulnerable" exits 0 even when it finds
+      # vulnerabilities, so the output is checked. NU1900 means the advisory
+      # feed was unreachable; fail closed rather than skip the audit silently
+      # (re-run the job for a transient feed error).
+      - name: Vulnerable packages (including transitive)
+        shell: bash
+        run: |
+          set -o pipefail
+          dotnet list EmergencyArchive.slnx package --vulnerable --include-transitive 2>&1 | tee vuln.txt
+          if grep -q "has the following vulnerable packages" vuln.txt; then
+            echo "::error::Vulnerable NuGet packages found"
+            exit 1
+          fi
+          if grep -q "NU1900" vuln.txt; then
+            echo "::error::Could not fetch vulnerability data (NU1900); audit incomplete"
+            exit 1
+          fi
   build-and-test:
     name: Build & test (net10.0)
     runs-on: ubuntu-latest

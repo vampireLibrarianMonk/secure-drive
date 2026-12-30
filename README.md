@@ -146,7 +146,9 @@ can be run locally with `pwsh` to preview a package.
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) builds and tests every
 push and pull request inside the pinned `mcr.microsoft.com/dotnet/sdk:10.0`
-container (Release, warnings-as-errors), then publishes a self-contained
+container (Release, warnings-as-errors). A separate `quality-gate` job runs
+the format check, secret scan and vulnerable-package audit on every push and
+PR. The workflow then publishes a self-contained
 `linux-x64` VaultCli and runs it in a bare `ubuntu:24.04` image with **no .NET
 runtime** — the same run-anywhere check as `scripts\test-linux.ps1`. No host SDK
 is required; the shipped drive stays SDK-free and Docker-free.
