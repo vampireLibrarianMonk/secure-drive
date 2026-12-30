@@ -670,7 +670,7 @@
                     <Grid ColumnDefinitions="110,*,Auto">
                       <TextBlock Text="Username" Classes="fieldLabel" VerticalAlignment="Center" />
                       <TextBlock Grid.Column="1" Text="{Binding Username}"
-                                 VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                 VerticalAlignment="Center" TextWrapping="Wrap" />
                       <Button Grid.Column="2" Content="Copy" Padding="10,4"
                               Click="OnCopyUsernameClicked" Tag="{Binding Username}" />
                     </Grid>
@@ -680,7 +680,7 @@
                       <TextBlock Text="Password" Classes="fieldLabel" VerticalAlignment="Center" />
                       <TextBlock Grid.Column="1" Text="{Binding Password.Display}"
                                  FontFamily="Cascadia Mono, Consolas, monospace"
-                                 VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                 VerticalAlignment="Center" TextWrapping="Wrap" />
                       <ToggleButton Grid.Column="2" Padding="10,4"
                                     Content="{Binding Password.RevealButtonText}"
                                     IsChecked="{Binding Password.IsRevealed}" />
@@ -704,7 +704,7 @@
                                        VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                             <TextBlock Grid.Column="1" Text="{Binding Display}"
                                        FontFamily="Cascadia Mono, Consolas, monospace"
-                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                       VerticalAlignment="Center" TextWrapping="Wrap" />
                             <ToggleButton Grid.Column="2" Padding="10,4"
                                           Content="{Binding RevealButtonText}"
                                           IsChecked="{Binding IsRevealed}" />

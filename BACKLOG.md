@@ -30,12 +30,6 @@ urgency · **P3** polish / nice-to-have / explicitly deferred.
         from a script, and launching it can raise SmartScreen), so no on-drive
         smoke run was done; one manual launch of the rebuilt drive remains.
         `VaultCli verify D:\vault` is scriptable and stays a drive-rebuild step.
-- [ ] **Long credential values are ellipsized on screen** (MainWindow.axaml
-      uses `TextTrimming="CharacterEllipsis"` on value text, e.g. MaxWidth 340).
-      The full value is stored and copied intact, but a revealed value wider
-      than the column is cut visually. Decide: wrap, tooltip, or accept. The
-      walkthrough asserts the model/copy value only; add an on-screen width
-      assertion once the display is decided. (Source: walkthrough review.)
 ## Resolved (kept briefly for traceability)
 
 - [x] **setup-drive.ps1 -SkipVault created an empty ault\.** Fixed in
@@ -50,6 +44,13 @@ urgency · **P3** polish / nice-to-have / explicitly deferred.
       to flag it, and update did not repair it (it rebuilds the manifest from
       source folders plus existing Manual entries). put now records a Manual
       manifest entry and indexes the document. Covered by PutVerifyTests.
+- [x] **Long credential values were ellipsized on screen.** Fixed: the
+      username, password, and extra-field value TextBlocks in
+      `MainWindow.axaml` now use `TextWrapping="Wrap"` instead of
+      `TextTrimming="CharacterEllipsis"`, so a revealed long value shows in
+      full (it was always stored and copied intact; this was display-only).
+      Field-name labels still ellipsize, which is fine. 61/61 UI tests pass.
+
 ## P2 — documentation
 
 - [ ] **Re-verify the stated limits in USER-GUIDE.md**: "2 GB per file" import
