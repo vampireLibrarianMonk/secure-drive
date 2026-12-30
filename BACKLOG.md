@@ -53,6 +53,60 @@ urgency · **P3** polish / nice-to-have / explicitly deferred.
 
 ## P2 — documentation
 
+- [ ] **New-user backup guidance in USER-GUIDE.md (direction, not new app
+      features).** A first-timer is told to "copy documents in" but never told
+      what to back up, how to make copies, or where to keep them. The app
+      already has the backup mechanism (replica management + `VaultCli
+      replicas`); this is a documentation gap, not a missing feature. Add a
+      short "Part: Back up your archive" section to USER-GUIDE.md built on the
+      existing tooling, plus a one-paragraph echo in the on-drive README.txt /
+      the estate-plan letter so an heir sees it too.
+
+      Research basis: the standard **3-2-1 rule** (3 copies, on 2 kinds of
+      media, 1 kept offsite), adapted to this offline, single-password,
+      no-cloud tool. The project's threat model already names "failure of one
+      USB replica" and "physical destruction of every replica" as the risks
+      and "multiple independent encrypted replicas" as the mitigation
+      (`docs/THREAT-MODEL.md`), and the replica feature exists to compare them
+      (`docs/ARCHITECTURE.md`: revision + content-hash comparison;
+      `VaultCli replica/replicas`; the Setup dashboard shows the revision).
+
+      Succinct steps to write into the guide (layman wording):
+      1. **What to back up:** the whole USB stick. Because everything is one
+         encrypted vault, "backup" = a second stick with the same contents,
+         not picking individual files. (One stick is a single point of
+         failure: lose it, drop it, or it wears out, and the archive is gone.)
+      2. **How to make a copy (owner, periodically):** prepare a second stick
+         the same way (Parts 1-3), then on the computer copy the whole drive's
+         contents (`app\`, `vault\`, `public\`, the launchers, the marker
+         file) onto the second stick with File Explorer. Each copy is fully
+         usable on its own and opens with the same one password. Do this again
+         after any big round of adding documents.
+      3. **How many / where:** aim for **at least two sticks**, kept in
+         **different physical places** (e.g. home + a relative's house or a
+         safe-deposit box), so one fire/flood/theft cannot take them all.
+         Since the vault is encrypted and there are no accounts, an offsite
+         copy at a trusted relative's is safe to leave there.
+      4. **Keep copies in step:** after updating one stick, re-copy to the
+         others so they do not drift. To check which copy is newest or whether
+         two have diverged, run `VaultCli replicas <d1>\vault <d2>\vault`
+         (one password prompt), or read the **revision** number on each
+         stick's Setup dashboard — higher revision = more recent.
+      5. **The password is the other half of the backup.** A perfect stick is
+         useless without the password, and there is no reset. Store the
+         password separately from the sticks (a password manager, or paper in
+         a safe), and make sure at least one trusted person can find it in an
+         emergency — that is what the estate-plan letter is for.
+      6. **What NOT to rely on:** do not count on a single stick, do not keep
+         all copies in one drawer, and do not put the password on or with a
+         stick.
+
+      Decision for the user when writing it: how prescriptive to be about
+      offsite location and cadence (tone/scope call), and whether to add a
+      matching short note to the on-drive README.txt template in
+      `scripts/new-usb.ps1`. (Source: user request + Part A gap; builds on
+      existing replica feature, no new app functionality.)
+
 - [ ] **Re-verify the stated limits in USER-GUIDE.md**: "2 GB per file" import
       cap and "8 GB or larger" stick recommendation — confirm against the
       actual importer code rather than leaving them as unverified prose.
