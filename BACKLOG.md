@@ -88,6 +88,39 @@ urgency · **P3** polish / nice-to-have / explicitly deferred.
       human (only Docker + code review back it). Owner intends to do this
       eventually; keep open until a manual Linux run is recorded. (Source:
       Part A report, open question 9; owner direction.)
+  - **Why Docker isn't enough:** the existing Docker path runs the *test
+    suite* headless. Avalonia is a GUI app and needs a display server, so a
+    headless container cannot exercise the real first-use click-through. A
+    human needs a desktop.
+  - **Distros to cover (owner request):** one Ubuntu-family and one
+    RHEL-family. Note: Red Hat Enterprise Linux itself needs a paid
+    subscription (free only via the Developer program), so use a
+    binary-compatible RHEL stand-in — **AlmaLinux** or **Rocky Linux** (or
+    **Fedora** as the upstream) — unless a real RHEL entitlement is available.
+  - **Environment options, lightest to heaviest (pick one when doing the run):**
+    1. **WSL2 + WSLg (Windows host).** Lightest; runs real Linux GUI apps on
+       Windows with no VM. Ubuntu is one `wsl --install` away and gives a true
+       display for the app. Covers the Ubuntu side only — WSL is Debian/Ubuntu
+       flavored, not representative of RHEL.
+    2. **Desktop VM** (Hyper-V, already on Win 11 Pro, or VirtualBox). Download
+       a desktop ISO (~3-5 GB each): Ubuntu Desktop LTS, and AlmaLinux/Rocky or
+       Fedora Workstation for the RHEL side. Install, then run the
+       self-contained `linux-x64` build from `scripts/publish.ps1` (no host
+       .NET needed) via `START-LINUX`. Closest to a real user without extra
+       hardware.
+    3. **Live USB / bare metal.** Most faithful (real GPU, real udev/USB mount
+       behavior for the exFAT stick), heaviest to set up. Worth doing once
+       before 1.0 if the stick's mount/permission behavior on Linux matters.
+  - **What to actually verify in the run:** `START-LINUX` makes the binary
+    executable and launches; CREATE YOUR ARCHIVE → unlock → add a document →
+    search → password manager all work; the exFAT stick mounts and the app
+    reads/writes `vault/` on it; fonts/rendering are legible. Record the result
+    (distro, version, pass/fail per step) and attach a screenshot or two to
+    close this item.
+  - **Orchestrator note:** downloading OS images / building VMs is a host-level
+    setup the owner should green-light per path; agent can script the chosen
+    option (e.g. `wsl --install`, or publish + copy the linux build) once the
+    owner picks one. Not started — awaiting the owner's choice of environment.
 
 ## P2 — security residual risks (already documented, tracked here for follow-up)
 
