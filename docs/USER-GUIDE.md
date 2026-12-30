@@ -12,15 +12,20 @@ Windows computer. No internet, no accounts, nothing installed on the computer.
 ![The Emergency Archive main screen](../reference_images/hero-main-screen.png)
 
 > **Two kinds of people use this guide:**
-> - **The owner** sets the archive up and adds documents (Parts 1–4).
+> - **The owner** sets the archive up and adds documents (Parts 1–5), then
+>   backs it up ([Part 8](#part-8--back-up-your-archive)).
 > - **Anyone in an emergency** just needs to open it and find a document
->   (jump to [Part 5](#part-5--find-a-document-emergency-use)).
+>   (jump to [Part 6](#part-6--find-a-document-emergency-use)).
 
 ---
 
 ## Part 1 — Get a USB stick ready
 
-- Almost any USB stick of **8 GB or larger** works. A 32 GB stick is ideal.
+- Almost any USB stick works. We suggest **8 GB or larger** so there is room
+  for the app and your documents (a rule of thumb; the app does not enforce a
+  size). A 32 GB stick is ideal.
+- Plan on **two sticks** in the end: one to use and one as a backup. See
+  [Part 8](#part-8--back-up-your-archive).
 - The stick should be formatted as **exFAT** (this is the most common format and
   works on Windows, Linux, and macOS). Most new sticks already are.
 - Individual files are limited to **2 GB each** by the importer — a safety
@@ -142,6 +147,9 @@ file, or **delete** it.
 Click **LOCK**, or just close the window. The archive locks immediately and the
 password is forgotten. Always lock before unplugging the stick.
 
+**Next:** make a backup copy of the stick. See
+[Part 8](#part-8--back-up-your-archive).
+
 ---
 
 ## Part 6 — Find a document (emergency use)
@@ -188,6 +196,9 @@ guessing passwords. Enter the password carefully and wait for the countdown.
   traces on that computer.
 - **Don't rename, move, or delete files on the stick** from File Explorer, and
   remove the stick only **after locking**.
+- If this stick seems damaged or won't open, ask whether the owner kept a
+  backup copy ([Part 8](#part-8--back-up-your-archive)). A copy opens with the
+  same password.
 
 ---
 
@@ -268,6 +279,58 @@ the activity log records that an action happened, never a secret value.
 
 ---
 
+## Part 8 — Back up your archive
+
+One stick is a **single point of failure**. If it is lost, dropped, stolen, or
+simply wears out, the archive is gone. A backup is just a second stick with the
+same contents. It takes about ten minutes.
+
+### 1. What to back up: the whole stick
+Everything lives in one encrypted vault, so you do not pick individual files.
+You back up the **whole stick**.
+
+### 2. How to make a copy
+1. Get a second stick and prepare it the same way as the first
+   ([Parts 1–3](#part-1--get-a-usb-stick-ready)).
+2. Plug in **both** sticks. In **File Explorer**, open the first stick, select
+   **everything** on it (`app\`, `vault\`, `public\`, the START launchers, and
+   the small marker file), and copy it onto the second stick. Replace anything
+   that is already there.
+3. Eject both sticks.
+
+The copy works on its own and opens with the **same one password**. Do this
+again after every big round of adding documents.
+
+### 3. How many, and where
+- Keep **at least two sticks**, in **different places**. For example, one at
+  home and one at a trusted relative's house or in a safe-deposit box. Then one
+  fire, flood, or theft cannot take both.
+- The archive is encrypted and uses no accounts, so a copy left at a relative's
+  is safe. Without the password it cannot be opened.
+
+### 4. Keep the copies in step
+After you add or change documents on one stick, copy it onto the others again so
+they do not drift apart. To see which copy is newest, either:
+- open each stick and read the **revision** number on the Setup screen. A
+  higher number means a newer copy; or
+- run `VaultCli replicas <first-drive>\vault <second-drive>\vault` (a helper
+  can do this for you). It asks for the password once and tells you which copy
+  is newest, and whether the two have gone different ways.
+
+### 5. The password is the other half of the backup
+A perfect copy of the stick is useless without the password, and there is **no
+reset**. Store the password **separately** from the sticks, for example in a
+password manager or on paper in a safe. Make sure at least one trusted person
+can find it in an emergency. The family letter in
+[Part 5](#1-write-a-letter-for-your-family-estate-planning) is the right place
+to say where it is kept (write where to look, not the password itself).
+
+### 6. What not to do
+- Don't rely on a single stick.
+- Don't keep all your copies in the same drawer or the same building.
+- Don't write the password on a stick or store it with one.
+
+---
 ## Troubleshooting
 
 | What you see | What it means | What to do |
@@ -276,7 +339,7 @@ the activity log records that an action happened, never a secret value.
 | The app opens to **CREATE YOUR ARCHIVE** | The stick has no archive yet (first use). | Set a password and click CREATE ARCHIVE. This is expected. |
 | *Unable to unlock archive. Check the password…* | Wrong password. | Try again carefully after the 5-second wait. There is **no** password recovery. |
 | *This archive is already open on this computer. Close the other Emergency Archive window first.* | The archive is already unlocked in another Emergency Archive window on this PC — a built-in guard stops two copies from writing at the same time. | Close the other Emergency Archive window, then unlock again. This never appears when the stick is used on a different computer. |
-| *Archive integrity problem detected. Do not modify this USB.* | The archive on the stick may be damaged. | Don't write to the stick. Use another copy of the stick if you have one, or see `public\RECOVERY-INSTRUCTIONS.txt` on the drive. |
+| *Archive integrity problem detected. Do not modify this USB.* | The archive on the stick may be damaged. | Don't write to the stick. Use your backup copy of the stick ([Part 8](#part-8--back-up-your-archive)) if you have one, or see `public\RECOVERY-INSTRUCTIONS.txt` on the drive. |
 | *Wrong password for the KeePass file.* | The password you typed is not the KeePass file's own password (it is not your archive password). | Try again. Nothing was changed. See [Part 7](#part-7--bonus-the-built-in-password-manager). |
 | A search finds nothing you expected | The search index may need rebuilding. | In **Setup → Maintenance**, click **REBUILD SEARCH INDEX**. Your documents are safe. |
 
