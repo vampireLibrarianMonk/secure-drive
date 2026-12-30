@@ -140,8 +140,8 @@ kept in sync with `<Version>` in `Directory.Build.props` and the top
 ```powershell
 # 1. bump VERSION (first line) + <Version> in Directory.Build.props
 # 2. move CHANGELOG [Unreleased] into a new [x.y.z] section
-git tag v0.2.0
-git push origin v0.2.0     # triggers the build-and-release workflow
+git tag vX.Y.Z
+git push origin vX.Y.Z     # triggers the build-and-release workflow
 ```
 
 Enable it once per repo: **Settings → Actions → General → Workflow permissions →
