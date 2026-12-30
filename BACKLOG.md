@@ -106,6 +106,36 @@ These are recorded with full honesty in `docs/SECURITY-REVIEW.md` and
 - [ ] Consider de-duplicating repeated KDBX imports of the same entries
       (usability, not a security defect). (Source: Part C report.)
 
+## Phase 2 — "What to gather" app follow-up (docs lead, app follows)
+Source: USER-GUIDE section "Before you add anything — what to gather" and the
+notes in `.agents/tasks/what-to-gather/` (research and wargame). The guide
+covers all of this today; the app does not yet. Category source of truth is
+`DocumentCategories.Default` (`src/EmergencyArchive.Core/DocumentCategories.cs`).
+- [ ] **Add in any order, with an amicable "done / still open" view.** Direction,
+      not a spec. Let the owner add documents in whatever order they like, and
+      show a calm progress view keyed to the same categories as the walkthrough
+      (Emergency, Legal, Medical, Identity, Insurance, Financial, Property,
+      Family, Education, Other). Wording should encourage ("3 of 10 started"),
+      never nag. Rationale: the guide tells owners a partial archive beats none
+      and to start with Emergency; the app should say the same thing.
+- [ ] **Gap: final wishes and funeral plans have no category.** The guide says
+      to file them under Legal or Emergency, where a survivor may not look.
+      Recommend a "Final wishes" category.
+- [ ] **Gap: digital accounts and devices have no category.** Device passcodes,
+      email, two-step recovery codes and subscriptions. The password manager
+      (Part 7) covers site logins only. Recommend a "Digital life" category with
+      a prompt for recovery codes and device passcodes.
+- [ ] **Gap: where things are kept** (safe, safe-deposit box, originals, spare
+      keys). Recommend a "Where to find things" category or a guided note.
+- [ ] **Gap: key contacts.** Today only a free-text note under Emergency.
+      Recommend a structured "People to call" entry (name, role, phone).
+- [ ] **Gap: pets and dependents.** Recommend a "Pets and dependents" category,
+      or a prompt under Family.
+- [ ] **Prompt only: subscriptions and automatic payments** (fits under
+      Financial; no new category).
+- [ ] **Tidy: category lists disagree.** `SetupViewModel.RecommendedFolders`
+      lists 7 of the 10 categories (no Education, Emergency, Other). Align it
+      with `DocumentCategories.Default` when the progress view is built.
 ## P3 — deferred by explicit decision
 
 *(Moved here from the former `TODO.md`, which is now deleted — this is the

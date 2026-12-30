@@ -120,6 +120,159 @@ lives on the stick.
 
 ---
 
+## Before you add anything — what to gather
+
+> **A note from the owner, to the person who opens this one day:**
+>
+> If you are reading this, something has happened, and I am sorry. I made this
+> archive so that you would not have to search through drawers, mail and old
+> phones while you are grieving. I put the important things in one place,
+> behind one password, and I did it ahead of time. I did it while I was well,
+> while I still knew where everything was, and while I could still choose the
+> words. Later, no one would have been able to ask me. Take your time. You do
+> not have to do everything today. Start at the top of the list, and go only
+> as far as you need.
+
+If you are the owner, that note is the reason for this section. The best time
+to gather these things is **now**, before anyone needs them. You know where the
+papers are, and you can still make a phone call to find a number. A few quiet
+hours this week can spare someone you love weeks of searching.
+
+You do not need to finish in one sitting, and you do not need everything. Add
+what you can. A partial archive is far better than none.
+
+The list below follows the same **categories** you will see in the app's
+category drop-down in Part 5. It starts with what your family will need
+first. Under each one is a short reason it matters.
+
+### 1. Emergency
+
+*Why it matters: when you do not know who to call first, a short list of names
+and numbers is the kindest thing waiting for you.*
+
+- People to call first: close family, a close friend, a neighbor.
+- Your lawyer, accountant, financial adviser, doctor, and clergy or
+  celebrant, if you have them.
+- Your employer or business partner, if someone needs to tell them.
+- Who should care for pets or anyone who depends on you, and what they need
+  (food, medicine, vet).
+- Where things are kept: a home safe, a safe-deposit box, original papers,
+  spare keys. Say where, and say where the key or code is.
+
+### 2. Legal
+
+*Why it matters: a will or trust is far easier to act on when you can see it
+and know where the signed original is kept.*
+
+- Your will or trust, and a note of where the signed original is.
+- Powers of attorney.
+- Your wishes for a funeral or memorial, and whether you want burial or
+  cremation. Add any plans you have already paid for.
+- Any divorce papers, prenuptial agreements or court orders.
+
+### 3. Medical
+
+*Why it matters: doctors and care teams ask about wishes and medicines early,
+and you should not have to guess.*
+
+- Your health care directive or living will, and who speaks for you.
+- A list of your medicines, allergies and conditions.
+- Names and numbers of your doctors.
+- Any organ donation wishes.
+
+### 4. Identity
+
+*Why it matters: almost every first call, from the funeral home to the bank,
+asks for identity details you may not have at hand.*
+
+- Birth certificate and Social Security number (or the equivalent where you
+  live).
+- Passport and driver's license details.
+- Marriage certificate, and military discharge papers if they apply.
+
+### 5. Insurance
+
+*Why it matters: a policy you do not know exists can go unclaimed, so the
+company name and policy number are worth writing down.*
+
+- Life insurance, with the company, policy number and who benefits.
+- Health, home, car and long-term care policies.
+- Pension, annuity and employer benefit papers.
+
+### 6. Financial
+
+*Why it matters: knowing which accounts exist lets you pay what is due and stop
+what is not needed, without searching through mail.*
+
+- Bank accounts, retirement accounts and investments, with the institution
+  name.
+- Loans, mortgages and credit cards.
+- Recent tax returns.
+- Bills that come out automatically, and subscriptions you would want
+  stopped.
+
+### 7. Property
+
+*Why it matters: deeds, titles and the place where spare keys and originals
+are kept spare you a long search later.*
+
+- Deed or lease for your home.
+- Car titles and registration.
+- Papers for anything else of value: land, a boat, a storage unit, valuables.
+- Keys, and where the spares are.
+
+### 8. Family
+
+*Why it matters: personal notes, family records and the names of people to tell
+are what no office can give you.*
+
+- A personal letter, in your own words. The letter in
+  [Part 5](#1-write-a-letter-for-your-family-estate-planning) is a good home
+  for it.
+- People who should be told, and how to reach them.
+- Family records, and anything you want passed on.
+
+### 9. Education
+
+*Why it matters: diplomas, licenses and student-loan papers are seldom urgent,
+but they can matter for benefits and loan questions later.*
+
+- Diplomas, professional licenses and certificates.
+- Student-loan papers.
+
+### 10. Other
+
+*Why it matters: if something matters but fits nowhere else, put it here so
+it is not lost.*
+
+- Anything you want your family to have that does not belong above.
+
+### Things the app has no folder for yet
+
+Your family will probably need a few more things. The app has no category for
+them today, so put each one in the closest folder and say so in your letter:
+
+- **Phone, computer and email access.** Include the passcodes that unlock your
+  devices, and the backup codes for two-step sign-in. Without them, a family
+  may be locked out of the phone that receives the codes. Put them in the
+  built-in password manager ([Part 7](#part-7--bonus-the-built-in-password-manager))
+  or in a note under **Emergency**.
+- **Funeral and final wishes.** File them under **Legal** or **Emergency**.
+- **Pets and dependents.** File them under **Family** or **Emergency**.
+- **Who to call.** A plain list under **Emergency** works well.
+
+### A gentle way to begin
+
+1. Open **Emergency** first. Add the names and numbers.
+2. Add your will, directive and insurance. These are the ones most often
+   missed.
+3. Come back over the next weeks and add the rest, in any order.
+4. Tell one trusted person that the archive exists and where the password is
+   kept. Do not store the password with the stick.
+
+When you are ready to add things, go on to [Part 5](#part-5--add-your-documents-and-write-a-family-letter).
+
+---
 ## Part 5 — Add your documents and write a family letter
 
 After creating the archive, the app opens in **Setup**. (You can always get
@@ -142,7 +295,7 @@ is already filled in; edit it however you like, then click **SAVE LETTER**.
 In the **Your documents** card you have two easy options:
 
 - **Add individual files** — pick a category (Identity, Financial, Insurance,
-  Property, Legal, Medical, Family), click **ADD FILE(S)…**, and choose one or
+  Property, Legal, Medical, Education, Emergency, Family, Other), click **ADD FILE(S)…**, and choose one or
   more files. They are added right away.
 - **Import whole folders** — click **ADD FOLDER…** to point at a folder on your
   computer, then **IMPORT / UPDATE ARCHIVE** to bring everything in.

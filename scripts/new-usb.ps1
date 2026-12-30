@@ -114,6 +114,11 @@ BACKUP
   one at home and one with a trusted relative). Every copy opens with the
   same single password. Store the password separately from the drives, and
   make sure a trusted person can find it. There is no password reset.
+WHAT TO PUT IN IT
+  Do this while you are well, not later. Start with the Emergency folder:
+  names and numbers to call, and where originals and keys are kept. Then add
+  your will, health care directive, insurance, accounts and ID details.
+  A partial archive is far better than none.
 IMPORTANT RULES
   - Do not save, move, rename, or delete any file inside 'vault\'.
   - If the application reports an integrity problem, do not modify
