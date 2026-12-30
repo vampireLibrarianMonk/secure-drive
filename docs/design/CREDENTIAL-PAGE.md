@@ -101,5 +101,10 @@ Recommendation: **store as KDBX (A), render the page as a disposable view.**
 
 ## Status
 
-Design only. No code written. This does not change the current build. Requires
-sign-off on the security model (esp. #1 and #2) before implementation.
+Design note, partly superseded. The shipped password manager (v0.5.0) is a native
+Avalonia viewer over our own encrypted JSON credential store (option B above),
+with KeePass (KDBX) import/export as the interchange format. A pure HTML page
+generator (`CredentialPageBuilder` in `EmergencyArchive.Sync`) and the
+`tools\ExportCredentialPage` / `tools\playwright` scaffold exist and are tested,
+but the app does not expose the HTML page, and the open decisions above were
+not signed off.

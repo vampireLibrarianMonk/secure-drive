@@ -6,15 +6,15 @@
 .DESCRIPTION
   Creates the standard on-drive layout:
 
-      START-WINDOWS.exe   (added by the Phase 1 build; not created here)
-      START-LINUX         (added by the Phase 5 build; not created here)
+      START-WINDOWS.exe   (copied by setup-drive.ps1 from the published build; not created here)
+      START-LINUX         (written by setup-drive.ps1; not created here)
       README.txt          (created)
       app\windows\        (created)
       app\linux-x64\      (created)
       app\resources\      (created; USER-GUIDE.md copied here if present)
       vault\              (created; encrypted archive lives here - NEVER put plaintext here)
       public\             (created)
-      public\RECOVERY-INSTRUCTIONS.txt  (created draft until Phase 0 decision)
+      public\RECOVERY-INSTRUCTIONS.txt  (created)
 
   The script only ADDS files; it never deletes existing content. It refuses to
   touch a non-empty drive without -Force, and never touches the system drive.
@@ -94,12 +94,13 @@ This USB drive contains an encrypted emergency document archive.
 
 WHAT IS ON THIS DRIVE
   app\        the Emergency Archive application
-  vault\      the encrypted archive (one file; do not modify or move it)
+  vault\      the encrypted archive (many encrypted files; do not modify or move them)
   public\     recovery instructions readable without any password
 
 HOW TO USE IT
-  1. Plug this drive into a Windows (or, later, Linux) computer.
-  2. Run START-WINDOWS.exe.
+  1. Plug this drive into a Windows or Linux computer.
+  2. Windows: run START-WINDOWS.exe. Linux: open a terminal here and run
+     ./START-LINUX (run "chmod +x START-LINUX" first if needed).
   3. Enter the archive password.
   4. Search for the document you need, open or export it.
   5. Click LOCK (or close the application) when finished.
@@ -113,8 +114,6 @@ IMPORTANT RULES
   - If you are not the archive owner, contact the person who gave you
     this drive for the password.
 
-(Placeholder notice: START-WINDOWS.exe is produced by the Phase 1 build.
-Until then this drive holds the prepared layout only.)
 "@
 Set-Content -Path $readmePath -Value $readme -Encoding ASCII
 Write-Host "  + $readmePath"
@@ -202,4 +201,4 @@ Write-Host "  + $markerPath"
 
 Write-Host ''
 Write-Host "Drive $root prepared." -ForegroundColor Green
-Write-Host 'Note: START-WINDOWS.exe / START-LINUX appear after the Phase 1 build (docs\BUILD.md).'
+Write-Host 'Note: this script creates the layout only. Run scripts\setup-drive.ps1 (or see docs\FIRST-USE.md) to add START-WINDOWS.exe / START-LINUX.'

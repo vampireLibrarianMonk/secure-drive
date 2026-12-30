@@ -66,6 +66,14 @@ RAM; Setup Mode can lower this for constrained hosts.
   chunks: 12-byte random nonce ‖ ciphertext ‖ 16-byte tag with
   AAD = chunk index (64-bit BE) ‖ header nonce.
 
+## KeePass (KDBX) interchange
+The password manager imports and exports KeePass files with a self-implemented
+codec (`src\EmergencyArchive.Crypto\Kdbx`) on BouncyCastle (MIT): KDBX 3.1/4.x
+read, KDBX 4 write (Argon2id, AES-256-CBC, GZip, ChaCha20 inner stream),
+password only. It is an interchange format; credentials live in the vault as
+`credentials/credentials.json`. Known-answer tests: RFC 9106 (Argon2) and
+RFC 7539 (ChaCha20). See SECURITY-REVIEW.md for the hardening rounds.
+
 ## Residual risks / follow-ups
 
 - Interoperability test (manual, on the owner's machine): create a vault with

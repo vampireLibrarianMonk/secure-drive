@@ -11,6 +11,12 @@ recommended design that stays true to this project's core principle
 (*independently recoverable decades from now with maintained open-source
 software* — the same reason we chose the Cryptomator vault format).
 
+> **Status (v0.5.0):** this is the original research. What shipped differs: the
+> in-app password manager stores credentials in our own encrypted JSON file
+> inside the vault, and KeePass (KDBX) is used for import/export only, not as
+> the store. CXF and passkey handling were not built. See
+> [docs/ARCHITECTURE.md](../ARCHITECTURE.md) and the CHANGELOG.
+
 ---
 
 ## Separate the two problems

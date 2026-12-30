@@ -28,8 +28,9 @@ updates, Verify Archive), Setup Mode administration, Linux x64
 self-contained deployment (Docker-validated), replica management, the
 in-app password manager with KeePass (KDBX) import/export, and the
 hardening pass (secret scanning, dependency audit, hardening checklist) are
-in place — **315 tests green** on both Windows and Linux (verified in the
-pinned `mcr.microsoft.com/dotnet/sdk:10.0` container). Remaining manual
+in place — **323 tests, 0 failures** (last full run on Windows with the local SDK;
+CI runs the suite in the pinned `mcr.microsoft.com/dotnet/sdk:10.0` Linux
+container on every push). Remaining manual
 items: Cryptomator interop drill and the pre-release checklist in
 [docs/HARDENING.md](docs/HARDENING.md). See [CHANGELOG.md](CHANGELOG.md).
 
@@ -45,7 +46,7 @@ The full design specification lives in
 5. Offline operation
 6. Cross-platform portability
 
-No custom cryptography is ever designed here (spec §5) — the vault will be a
+No custom cryptography is ever designed here (spec §5) — the vault is a
 documented, independently recoverable open-source format.
 
 ## Documentation
@@ -57,10 +58,15 @@ documented, independently recoverable open-source format.
 | [docs/FIRST-USE.md](docs/FIRST-USE.md) | Helpers/IT | Command-line drive setup (e.g. D:), where things live, and reset |
 | [docs/BUILD.md](docs/BUILD.md) | Developers | Environment, build, test, container build, publish, SBOM |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Developers | Components, data flows, key design decisions |
-| [docs/CRYPTOGRAPHY.md](docs/CRYPTOGRAPHY.md) | Developers | Vault format evaluation (Phase 0 draft) |
+| [docs/CRYPTOGRAPHY.md](docs/CRYPTOGRAPHY.md) | Developers | Vault format decision (Cryptomator format 8) and format summary |
 | [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md) | Developers | What is protected — and what is not |
 | [docs/SECURITY-REVIEW.md](docs/SECURITY-REVIEW.md) | Developers | Adversarial review findings/fixes and honest residual risk |
 | [docs/RECOVERY.md](docs/RECOVERY.md) | Developers | Independent long-term recovery requirement |
+| [docs/SECURITY-OVERVIEW.md](docs/SECURITY-OVERVIEW.md) | Everyone | Plain-language security explanation with sources |
+| [docs/HARDENING.md](docs/HARDENING.md) | Developers | Hardening status, test counts and the pre-release checklist |
+| [docs/SECURITY-AUDIT-LOG.md](docs/SECURITY-AUDIT-LOG.md) | Developers | Dated log of dependency, secret-scan and test runs |
+| [docs/design/](docs/design/) | Developers | Password-manager research and credential-page design notes |
+| [CHANGELOG.md](CHANGELOG.md), [TODO.md](TODO.md) | Developers | Release history; deferred work (Avalonia 12, release-trust options) |
 
 ## Verify your download (supply-chain provenance)
 
@@ -82,7 +88,8 @@ the attestation cannot be forged without GitHub's signing infrastructure.)
 
 ```text
 ├── src/            EmergencyArchive.{UI,Core,Crypto,Search,Sync,Integrity}
-├── tests/          matching xUnit test projects
+├── tests/          matching xUnit test projects (Core, Crypto, Search, Sync, Integrity, UI)
+├── tools/          VaultCli (owner CLI), CaptureScreens (doc screenshots), ExportCredentialPage (+ playwright scaffold)
 ├── docs/           architecture, threat model, crypto, recovery, build, user guide
 ├── scripts/        setup-env.ps1, build-in-docker.ps1, test-linux.ps1, test-ui.ps1, publish.ps1, new-usb.ps1, setup-drive.ps1, assemble-release.ps1, generate-sbom.ps1, scan-secrets.ps1, install-hooks.ps1
 ├── sbom/           generated CycloneDX SBOM (per release)

@@ -1,12 +1,12 @@
 # Architecture
 
-Status: living document for the Phase 0 scaffold. Update with each phase.
+Status: living document, current as of v0.5.0 (Phases 0-7 and the password manager are implemented). Update it with each change.
 
 ## Stack
 
 - .NET 10 (LTS), C# — self-contained executables so target computers need no
   preinstalled runtime (spec §4).
-- Avalonia UI — one codebase for Windows 11 (Phase 1) and Linux x64 (Phase 5).
+- Avalonia UI — one codebase for Windows 11 and Linux x64.
 - SQLite + FTS5 — embedded full-text search; no server of any kind (spec §8).
 - The encrypted vault is an established open-source format (evaluation in
   [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md)); no custom cryptography, ever (spec §5).
@@ -17,10 +17,14 @@ Status: living document for the Phase 0 scaffold. Update with each phase.
 |---|---|
 | `EmergencyArchive.UI` | Avalonia front-end: Emergency Mode (read-only search) and Setup Mode |
 | `EmergencyArchive.Core` | Domain model: archive identity/versioning, categories, shared abstractions |
-| `EmergencyArchive.Crypto` | Vault integration + password policy; delegates to established formats |
+| `EmergencyArchive.Crypto` | Vault integration + password policy; delegates to established formats. Also the KeePass (KDBX) codec in `Kdbx\` (self-implemented on BouncyCastle, MIT) |
 | `EmergencyArchive.Search` | FTS5 index (in-memory SQLite while unlocked, persisted encrypted inside the vault), document text extraction (PDF/TXT/MD/DOCX/XLSX/PPTX/HTML), safe query building. Composes Crypto (index persistence) and Integrity (hashing). |
-| `EmergencyArchive.Sync` | Source scanning, change detection, transactional update staging (spec §14) |
+| `EmergencyArchive.Sync` | Source scanning, change detection, transactional update staging (spec §14). Also the credential model and store, and the KDBX mapper |
 | `EmergencyArchive.Integrity` | SHA-256, manifest, and archive verification (spec §15–16) |
+
+Tools (not shipped on the drive except VaultCli): `tools\VaultCli` (owner CLI),
+`tools\CaptureScreens` (documentation screenshots), `tools\ExportCredentialPage`
+and `tools\playwright` (credential HTML page scaffold).
 
 Dependencies point inward: UI → Core; feature projects → Core; Core depends on
 nothing in the solution.
@@ -61,6 +65,21 @@ The SETUP button (owner only, after unlock) opens the administration screen:
 - Change password: re-encrypts the masterkey file (policy-validated, atomic
   write). Applies to this replica — repeat on every replica (spec §17).
 - Export recovery instructions: refreshes `public\RECOVERY-INSTRUCTIONS.txt`.
+
+### Password manager (implemented)
+```text
+Setup card 6 → OPEN PASSWORD MANAGER → CredentialViewModel (search, add/edit/delete, clear all)
+   → CredentialStore → credentials/credentials.json (encrypted inside the vault)
+IMPORT: pick .kdbx → KeePass password → KdbxCodec.Read (KDF off the UI thread) → KdbxCredentialMapper.Import → merge
+EXPORT: pick save path → new .kdbx password → KdbxCredentialMapper.Export → KdbxCodec (KDBX 4) → file
+```
+- Credentials use our own small JSON model, stored as one encrypted vault file
+  and excluded from document browse and search. KeePass (KDBX 3.1/4.x read,
+  KDBX 4 write, password only) is the interchange format, not the store.
+- Secret values are masked by default; copied values are cleared from the
+  clipboard after 30 s. The activity log records actions and counts, never
+  values.
+- An exported `.kdbx` leaves the vault by design (see THREAT-MODEL.md).
 
 ### Replica management (Phase 6 — implemented)
 

@@ -143,7 +143,7 @@ purpose, because these are the things a new user most needs to understand [2].
 ## How We Know It Works: Testing
 
 Claims are cheap, so the project backs them with an automated test suite that
-runs on every change. As of this writing there are **264 automated tests with
+runs on every change. As of this writing there are **323 automated tests with
 zero failures**, covering:
 
 - **Cryptography conformance.** Our building blocks are checked against the

@@ -633,7 +633,7 @@
         <!-- Empty state (hidden while the editor is open) -->
         <TextBlock DockPanel.Dock="Top" Margin="20,16"
                    IsVisible="{Binding IsEmpty}" TextWrapping="Wrap" Opacity="0.75"
-                   Text="No credentials are stored yet. Click ADD to create one. Importing a KeePass (.kdbx) file is coming soon." />
+                   Text="No credentials are stored yet. Click ADD to create one, or IMPORT a KeePass (.kdbx) file." />
 
         <!-- Credential cards. Vertical scroll only, so the content width is
              constrained to the viewport; the ItemsControl and each card stretch

@@ -23,6 +23,8 @@ It walks you through, step by step and with pictures:
 4. Setting your password.
 5. Adding your documents and writing a letter for your family.
 6. Finding a document later (including in an emergency).
+7. Optional: keeping logins in the built-in password manager, including moving
+   them to or from KeePass.
 
 ---
 

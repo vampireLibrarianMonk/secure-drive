@@ -46,7 +46,7 @@ Formatting **erases the stick**, so use an empty one or copy anything off first.
    - **Linux:** `EmergencyArchive-<version>-linux.zip`
 
 <!-- IMAGE: GitHub Releases page with the latest release's downloadable .zip assets (windows and linux) highlighted. -->
-![The GitHub Releases page for v0.4.0 with the Assets list expanded](../reference_images/github-download-release.png)
+![The GitHub Releases page with the Assets list expanded](../reference_images/github-download-release.png)
 
 > If you are not sure where the Releases page is, look on the project's main
 > page for a link that says **Releases** on the right-hand side. Nothing gets
@@ -206,12 +206,58 @@ Click **OPEN PASSWORD MANAGER** to:
   clipboard **history** (Win+V) may still keep the earlier entry, so on a
   shared computer, disable clipboard history or paste-then-delete instead.
 - **Add, edit, or delete** entries with the buttons on each card.
-- **IMPORT / EXPORT** a KeePass `.kdbx` file, so credentials can move to or
-  from KeePass, KeePassXC, and other KeePass-compatible apps. The import and
-  export ask for the **KeePass file's own password**, which can be different
-  from your archive password.
+- **IMPORT** or **EXPORT** a KeePass `.kdbx` file, so credentials can move to
+  or from KeePass, KeePassXC, and other KeePass-compatible apps (step by step
+  below). The KeePass file has its **own password**, separate from your archive
+  password.
 - **CLEAR ALL** — removes every stored credential in one step (it asks first).
   Your archived **documents are not affected**. There is no undo.
+
+### Move credentials from or to KeePass (.kdbx)
+
+The buttons **IMPORT** and **EXPORT** are in the top-right of the password
+manager, next to **ADD**.
+
+**Import from KeePass or KeePassXC**
+
+1. Click **IMPORT** and choose your `.kdbx` file (KeePass 2.x files, formats
+   3.1 and 4.x, are supported).
+2. Type the **KeePass file's own password** (the one you use to open it in
+   KeePass) and click **CONTINUE** or press **Enter**. A thin progress bar
+   shows while the file is opened; it can take a few seconds because KeePass
+   files are deliberately slow to unlock.
+3. The entries are added to your credentials and the summary line shows how
+   many were imported. Importing the same file twice adds the entries twice, so
+   delete duplicates by hand if that happens.
+
+What carries over: title (as the site), user name, password, URL, notes, and
+any custom fields. KeePass folders are flattened into one list, and file
+attachments and key files are **not** imported. Only
+password-protected files are supported.
+
+**Export to a KeePass file**
+
+1. Click **EXPORT**, choose where to save, and keep the suggested name
+   `credentials.kdbx` or pick your own.
+2. Type a **new password for the exported file** and click **CONTINUE** or press
+   **Enter**. There is no second box to confirm it, so type it carefully, and
+   write it down: the file cannot be opened without it.
+3. Open the saved `.kdbx` in KeePass or KeePassXC with that password.
+
+> **Important:** an exported `.kdbx` file leaves the encrypted archive. Anyone
+> who gets the file and its password can read every credential in it. Save it
+> only where you mean to (for example straight onto a different encrypted
+> drive), use a long, unique password, and delete it when you are done. The
+> app asks for the password to protect the file, but it cannot protect the
+> file after it has been saved.
+
+If a message appears instead:
+
+- *Wrong password for the KeePass file.* Try again. Nothing was changed.
+- *That file is not a supported KeePass database.* The file is damaged, is not
+  a `.kdbx`, or uses a newer or unusual KeePass feature.
+- *That KeePass file is too large to import (512 MB limit).* Choose a smaller
+  file.
 
 Close the password manager to return to Setup. Everything it stores lives
 inside the encrypted vault — nothing is written in the clear on the stick, and
@@ -231,6 +277,7 @@ the activity log records that an action happened, never a secret value.
 | *Unable to unlock archive. Check the password…* | Wrong password. | Try again carefully after the 5-second wait. There is **no** password recovery. |
 | *This archive is already open on this computer. Close the other Emergency Archive window first.* | The archive is already unlocked in another Emergency Archive window on this PC — a built-in guard stops two copies from writing at the same time. | Close the other Emergency Archive window, then unlock again. This never appears when the stick is used on a different computer. |
 | *Archive integrity problem detected. Do not modify this USB.* | The archive on the stick may be damaged. | Don't write to the stick. Use another copy of the stick if you have one, or see `public\RECOVERY-INSTRUCTIONS.txt` on the drive. |
+| *Wrong password for the KeePass file.* | The password you typed is not the KeePass file's own password (it is not your archive password). | Try again. Nothing was changed. See [Part 7](#part-7--bonus-the-built-in-password-manager). |
 | A search finds nothing you expected | The search index may need rebuilding. | In **Setup → Maintenance**, click **REBUILD SEARCH INDEX**. Your documents are safe. |
 
 ---

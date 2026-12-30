@@ -15,8 +15,8 @@
     3. Creates the encrypted vault            (VaultCli create <drive>\vault)
 
   After this, plug the drive into any Windows computer, run START-WINDOWS.exe,
-  enter the password, and (as the owner) open SETUP -> ESTATE PLANNING to seed
-  the recommended folders and add your documents.
+  enter the password, and (as the owner) open SETUP -> ESTATE PLANNING to write the letter
+  to your family and add your documents.
 
   The script only ADDS files; it never deletes existing content, refuses the
   system drive, and never writes the password anywhere. Creating the vault is
@@ -229,5 +229,5 @@ if ($vaultCreatedHere) {
 } else {
     Write-Host '  2. On the CREATE YOUR ARCHIVE screen, choose a password to create the vault.'
 }
-Write-Host '  3. Click SETUP, then WRITE ESTATE-PLANNING LETTER, then add your documents.'
+Write-Host '  3. Click SETUP, then edit the family letter and click SAVE LETTER, then add your documents.'
 Write-Host '  See docs\FIRST-USE.md for the full walkthrough.'

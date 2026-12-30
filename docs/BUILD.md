@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Windows 11 x64 (Phase 1 target; Linux x64 arrives in Phase 5).
+- Windows 11 x64 (development host). Linux x64 is built and tested through Docker and CI.
 - git.
 - .NET SDK 10.0 — pinned in `global.json`.
 
@@ -64,10 +64,10 @@ still run `scripts\publish.ps1` on Windows. For the dedicated Linux validation
 drill (staged copy + bare-Ubuntu self-contained smoke), use
 `scripts\test-linux.ps1`.
 
-## Creating the actual archive vault (interim, until Setup Mode)
+## Creating the archive vault from the command line (optional)
 
-Until Setup Mode ships in Phase 4, the archive owner creates the vault with
-the command-line tool:
+Normally the app creates the vault on first launch (CREATE YOUR ARCHIVE). The
+owner can instead create and fill it with the command-line tool:
 
 ```powershell
 dotnet run --project tools\VaultCli -- create D:\vault     # prompts for the password twice

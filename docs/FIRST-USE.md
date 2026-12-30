@@ -30,7 +30,9 @@ D:\
 │   └── d\                     the encrypted documents and folders
 └── public\
     ├── RECOVERY-INSTRUCTIONS.txt   how to recover without this app (no secrets)
-    └── ESTATE-PLAN-README.txt      what the drive is + who to call (no secrets)
+    └── ESTATE-PLAN-README.txt      what the drive is + who to call (no secrets);
+                                    written by the app on SAVE LETTER (section 3),
+                                    so it does not exist on a freshly prepared drive
 ```
 
 Key idea: **the application finds the vault by looking for `vault\` next to
@@ -168,6 +170,9 @@ password, and click **SETUP**. The first card is **ESTATE PLANNING**:
      your documents, then click **IMPORT / UPDATE ARCHIVE**. Re-run IMPORT
      whenever those folders change.
 
+Optionally, the **6 · PASSWORD MANAGER** card keeps logins inside the archive and
+can import from or export to KeePass (`.kdbx`); see
+[USER-GUIDE.md, Part 7](USER-GUIDE.md#part-7--bonus-the-built-in-password-manager).
 That is the whole "pass it on" flow: your family gets a drive, a password, a
 letter that explains everything, and folders that make sense.
 
