@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Removed
+- The dormant HTML credential-export page: `CredentialPageBuilder` (EmergencyArchive.Sync) and its tests, `tools/ExportCredentialPage`, the credential-page Playwright tests/config/README, and `docs/design/CREDENTIAL-PAGE.md`. It had no UI entry point and was superseded by the native password manager plus KDBX export (v0.5.0); removed to reduce on-disk attack surface. `tools/playwright/capture-releases.mjs` is kept.
 
 ### Added
 - CI `quality-gate` job on every push and PR to main/master: `dotnet format --verify-no-changes`, `scripts/scan-secrets.ps1`, and a vulnerable-package audit (`--include-transitive`, fails on any finding or on NU1900). Mark it as a required check in branch protection for it to block merges.

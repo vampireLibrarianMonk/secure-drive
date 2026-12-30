@@ -6,7 +6,6 @@
   <Project Path="src/EmergencyArchive.Integrity/EmergencyArchive.Integrity.csproj" />
   <Project Path="src/EmergencyArchive.UI/EmergencyArchive.UI.csproj" />
   <Project Path="tools/VaultCli/VaultCli.csproj" />
-  <Project Path="tools/ExportCredentialPage/ExportCredentialPage.csproj" />
   <Project Path="tools/CaptureScreens/CaptureScreens.csproj" />
   <Project Path="tests/EmergencyArchive.Core.Tests/EmergencyArchive.Core.Tests.csproj" />
   <Project Path="tests/EmergencyArchive.Crypto.Tests/EmergencyArchive.Crypto.Tests.csproj" />

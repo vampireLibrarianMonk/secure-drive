@@ -23,8 +23,8 @@ Status: living document, current as of v0.5.0 (Phases 0-7 and the password manag
 | `EmergencyArchive.Integrity` | SHA-256, manifest, and archive verification (spec §15–16) |
 
 Tools (not shipped on the drive except VaultCli): `tools\VaultCli` (owner CLI),
-`tools\CaptureScreens` (documentation screenshots), `tools\ExportCredentialPage`
-and `tools\playwright` (credential HTML page scaffold).
+`tools\CaptureScreens` (documentation screenshots), and `tools\playwright`
+(GitHub Releases page screenshot script).
 
 Dependencies point inward: UI → Core; feature projects → Core; Core depends on
 nothing in the solution.

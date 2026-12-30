@@ -65,7 +65,7 @@ documented, independently recoverable open-source format.
 | [docs/SECURITY-OVERVIEW.md](docs/SECURITY-OVERVIEW.md) | Everyone | Plain-language security explanation with sources |
 | [docs/HARDENING.md](docs/HARDENING.md) | Developers | Hardening status, test counts and the pre-release checklist |
 | [docs/SECURITY-AUDIT-LOG.md](docs/SECURITY-AUDIT-LOG.md) | Developers | Dated log of dependency, secret-scan and test runs |
-| [docs/design/](docs/design/) | Developers | Password-manager research and credential-page design notes |
+| [docs/design/](docs/design/) | Developers | Password-manager research notes |
 | [CHANGELOG.md](CHANGELOG.md), [BACKLOG.md](BACKLOG.md) | Developers | Release history; deferred work (Avalonia 12, release-trust options) |
 
 ## Verify your download (supply-chain provenance)
@@ -89,7 +89,7 @@ the attestation cannot be forged without GitHub's signing infrastructure.)
 ```text
 ├── src/            EmergencyArchive.{UI,Core,Crypto,Search,Sync,Integrity}
 ├── tests/          matching xUnit test projects (Core, Crypto, Search, Sync, Integrity, UI)
-├── tools/          VaultCli (owner CLI), CaptureScreens (doc screenshots), ExportCredentialPage (+ playwright scaffold)
+├── tools/          VaultCli (owner CLI), CaptureScreens (doc screenshots), playwright (Releases-page screenshot script)
 ├── docs/           architecture, threat model, crypto, recovery, build, user guide
 ├── scripts/        setup-env.ps1, build-in-docker.ps1, test-linux.ps1, test-ui.ps1, publish.ps1, new-usb.ps1, setup-drive.ps1, assemble-release.ps1, generate-sbom.ps1, scan-secrets.ps1, install-hooks.ps1
 ├── sbom/           generated CycloneDX SBOM (per release)
