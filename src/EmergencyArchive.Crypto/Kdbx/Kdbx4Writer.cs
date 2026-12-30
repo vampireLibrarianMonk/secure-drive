@@ -3,9 +3,10 @@ using System.Security.Cryptography;
 namespace EmergencyArchive.Crypto.Kdbx;
 
 /// <summary>
-/// Argon2 cost parameters for KDBX 4 files (public: the credential exporter
-/// pins a documented posture and tests assert it). Defaults match a modern
-/// KeePassXC database; the exporter raises them to the archive's own posture.
+/// Argon2 cost parameters for KDBX 4 files (public: the KDBX credential export
+/// path in <c>KdbxCredentialMapper.ExportArgon2Cost</c> pins a documented
+/// posture and tests assert it). Defaults match a modern KeePassXC database;
+/// the export path raises them to the archive's own posture.
 /// </summary>
 public sealed record Argon2Cost(ulong MemoryBytes = 64UL * 1024 * 1024, ulong Iterations = 2, uint Parallelism = 1);
 
