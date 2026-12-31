@@ -31,3 +31,7 @@ node_modules/
 tools/playwright/test-results/
 tools/playwright/playwright-report/
 tools/playwright/output/
+
+# Local-only: contains real personal file paths (surname, address, account refs).
+# Read by the document-loader; must NEVER be pushed to the public repo.
+SECURE_DRIVE_BACKLOG.md
