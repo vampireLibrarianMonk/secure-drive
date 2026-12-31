@@ -35,3 +35,6 @@ tools/playwright/output/
 # Local-only: contains real personal file paths (surname, address, account refs).
 # Read by the document-loader; must NEVER be pushed to the public repo.
 SECURE_DRIVE_BACKLOG.md
+
+# Local-only PII terms (salted hashes) and approvals for tools/pii_scan.py. Never commit.
+.pii/

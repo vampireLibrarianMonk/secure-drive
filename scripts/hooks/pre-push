@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Emergency Archive pre-push hook.
+#
+# Last gate before commits leave this machine for the public repo:
+#   PII scan (tools/pii_scan.py --pre-push) - scans every commit about to be
+#   pushed (file changes and commit messages) for personal data. See
+#   docs/PII-SCANNING.md. Skipped with a warning when Python is missing.
+#
+# Install once with:  pwsh scripts/install-hooks.ps1   (sets core.hooksPath)
+# Git feeds the pushed refs on stdin; pii_scan.py reads them.
+# Bypass for a confirmed false positive only:  git push --no-verify
+set -u
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root" || exit 1
+# Resolve a Python interpreter: python, then py (Windows launcher), then python3.
+# Skips a candidate that is the Windows Store stub (it exits non-zero on --version).
+PY=""
+for cand in python py python3; do
+  if command -v "$cand" >/dev/null 2>&1 && "$cand" --version >/dev/null 2>&1; then
+    PY="$cand"
+    break
+  fi
+done
+if [ -z "$PY" ]; then
+  echo "pre-push: WARNING: no Python (python/py/python3) found; skipping PII scan. Install Python 3 to enable it." >&2
+  exit 0
+fi
+echo "pre-push: scanning pushed commits for personal information..."
+"$PY" tools/pii_scan.py --pre-push
+if [ $? -ne 0 ]; then
+  echo "pre-push: PII scan flagged candidates - push aborted. Remove the data from history, or push with --no-verify if it is a confirmed false positive." >&2
+  exit 1
+fi
+echo "pre-push: OK"
+exit 0

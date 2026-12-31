@@ -51,6 +51,26 @@ else
   echo "pre-commit: no .NET SDK on PATH; skipping format check (CI job quality-gate still enforces it)."
 fi
 
+# PII scan (stdlib-only Python). Skip gracefully when no interpreter is present.
+# Resolve a Python interpreter: python, then py (Windows launcher), then python3.
+# Skips a candidate that is the Windows Store stub (it exits non-zero on --version).
+PY=""
+for cand in python py python3; do
+  if command -v "$cand" >/dev/null 2>&1 && "$cand" --version >/dev/null 2>&1; then
+    PY="$cand"
+    break
+  fi
+done
+if [ -n "$PY" ]; then
+  echo "pre-commit: scanning staged changes for personal information..."
+  "$PY" tools/pii_scan.py --staged
+  if [ $? -ne 0 ]; then
+    echo "pre-commit: PII scan flagged candidates. Remove the data, or commit with --no-verify if it is a confirmed false positive." >&2
+    fail=1
+  fi
+else
+  echo "pre-commit: WARNING: no Python (python/py/python3) found; skipping PII scan. Install Python 3 to enable it." >&2
+fi
 if [ $fail -ne 0 ]; then
   echo "pre-commit: checks failed - commit aborted." >&2
   exit 1

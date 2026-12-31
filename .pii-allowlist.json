@@ -1,0 +1,16 @@
+﻿{
+  "_comment": "Generic, non-personal exceptions only. Owner-specific approvals go in .pii/allowlist.local.json (git-ignored). reference_images/ holds documentation screenshots rendered from tools/CaptureScreens' deliberately fake sample data.",
+  "values": [
+    {"type": "card", "value": "4111111111111111"},
+    {"type": "card", "value": "4242424242424242"},
+    {"type": "card", "value": "5555555555554444"},
+    {"type": "card", "value": "378282246309005"},
+    {"type": "ssn", "value": "000-00-0000"},
+    {"type": "ssn", "value": "123-45-6789"},
+    {"type": "email", "value": "user@gmail.com"}
+  ],
+  "skip_content_paths": [],
+  "binary_fixture_paths": [
+    "reference_images/*"
+  ]
+}

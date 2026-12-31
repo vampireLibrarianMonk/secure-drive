@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Emergency Archive commit-msg hook.
+#
+# Scans the commit message for personal data (tools/pii_scan.py --commit-msg).
+# See docs/PII-SCANNING.md. Skipped with a warning when Python is missing.
+# Bypass for a confirmed false positive only:  git commit --no-verify
+set -u
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root" || exit 1
+# Resolve a Python interpreter: python, then py (Windows launcher), then python3.
+# Skips a candidate that is the Windows Store stub (it exits non-zero on --version).
+PY=""
+for cand in python py python3; do
+  if command -v "$cand" >/dev/null 2>&1 && "$cand" --version >/dev/null 2>&1; then
+    PY="$cand"
+    break
+  fi
+done
+if [ -z "$PY" ]; then
+  echo "commit-msg: WARNING: no Python (python/py/python3) found; skipping PII scan of the message." >&2
+  exit 0
+fi
+"$PY" tools/pii_scan.py --commit-msg "$1"
+if [ $? -ne 0 ]; then
+  echo "commit-msg: PII scan flagged the message - commit aborted. Reword it, or use --no-verify for a confirmed false positive." >&2
+  exit 1
+fi
+exit 0
