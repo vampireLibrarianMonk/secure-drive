@@ -38,3 +38,10 @@ SECURE_DRIVE_BACKLOG.md
 
 # Local-only PII terms (salted hashes) and approvals for tools/pii_scan.py. Never commit.
 .pii/
+
+# Agent working artifacts. The 4 already-tracked files under .agents/ predate this
+# rule and are clean; everything new stays local. The real-load dir holds the
+# owner's REAL document paths, manifest and survivor explainer and must NEVER be
+# committed (personal data: names, address, account references).
+.agents/
+.agents/tasks/real-load/
