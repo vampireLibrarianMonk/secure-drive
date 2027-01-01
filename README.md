@@ -64,6 +64,7 @@ documented, independently recoverable open-source format.
 | [docs/RECOVERY.md](docs/RECOVERY.md) | Developers | Independent long-term recovery requirement |
 | [docs/SECURITY-OVERVIEW.md](docs/SECURITY-OVERVIEW.md) | Everyone | Plain-language security explanation with sources |
 | [docs/HARDENING.md](docs/HARDENING.md) | Developers | Hardening status, test counts and the pre-release checklist |
+| [docs/SECURITY-WHITEPAPER.md](docs/SECURITY-WHITEPAPER.md) | Everyone | Security reference: glossary, acronyms, standards, why each primitive was chosen, threats incl. quantum/AI, with a Works Cited list |
 | [docs/SECURITY-AUDIT-LOG.md](docs/SECURITY-AUDIT-LOG.md) | Developers | Dated log of dependency, secret-scan and test runs |
 | [sbom/SBOM.md](sbom/SBOM.md) | Everyone | Plain-language summary of the CycloneDX SBOM (`sbom/bom.json`) |
 | [docs/design/](docs/design/) | Developers | Password-manager research notes |

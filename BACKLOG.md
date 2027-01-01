@@ -160,6 +160,14 @@ These are recorded with full honesty in `docs/SECURITY-REVIEW.md` and
       (Source: Part C report, residual risk list.)
 - [ ] Consider de-duplicating repeated KDBX imports of the same entries
       (usability, not a security defect). (Source: Part C report.)
+- [ ] **FRB-1 - Quantum and AI future reference (review item, no code change).**
+      Re-read the single dedicated paragraph in
+      [docs/SECURITY-WHITEPAPER.md section 6](docs/SECURITY-WHITEPAPER.md#6-quantum-computing-and-ai-future-reference-backlog)
+      at each release, and act only on its listed triggers: NIST guidance to
+      change symmetric key sizes or hashes, a Cryptomator or KeePass format
+      revision with post-quantum or larger-key options, any public-key feature
+      added to the app, or a credible public result against AES-256, scrypt or
+      Argon2id. The app is classical, not post-quantum, by owner decision.
 
 ## Phase 2 — "What to gather" app follow-up (docs lead, app follows)
 Source: USER-GUIDE section "Before you add anything — what to gather" and the

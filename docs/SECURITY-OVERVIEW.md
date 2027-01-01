@@ -191,4 +191,8 @@ personal and family use rather than a certified, audited product.
 10. ChaCha20 stream cipher and its test vectors: RFC 7539 (updated by RFC 8439),
     <https://www.rfc-editor.org/rfc/rfc7539>.
 
+11. Glossary, acronyms, standards, the reason each primitive was chosen, and the
+    quantum and AI outlook, with a Works Cited list:
+    [docs/SECURITY-WHITEPAPER.md](SECURITY-WHITEPAPER.md).
+
 Content was rephrased for compliance with licensing restrictions.
