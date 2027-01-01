@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The dormant HTML credential-export page: `CredentialPageBuilder` (EmergencyArchive.Sync) and its tests, `tools/ExportCredentialPage`, the credential-page Playwright tests/config/README, and `docs/design/CREDENTIAL-PAGE.md`. It had no UI entry point and was superseded by the native password manager plus KDBX export (v0.5.0); removed to reduce on-disk attack surface. `tools/playwright/capture-releases.mjs` is kept.
 
 ### Added
+- `tests/EmergencyArchive.UI.HeadlessTests`: Avalonia headless GUI journey tests that drive the real `MainWindow` by `AutomationId` (first-run create, add documents, search, lock/unlock, password manager). Native dialogs are marked with skipped tests; see the project README.
 - CI `quality-gate` job on every push and PR to main/master: `dotnet format --verify-no-changes`, `scripts/scan-secrets.ps1`, and a vulnerable-package audit (`--include-transitive`, fails on any finding or on NU1900). Mark it as a required check in branch protection for it to block merges.
 
 ### Security

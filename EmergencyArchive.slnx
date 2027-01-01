@@ -13,6 +13,7 @@
   <Project Path="tests/EmergencyArchive.Sync.Tests/EmergencyArchive.Sync.Tests.csproj" />
   <Project Path="tests/EmergencyArchive.Integrity.Tests/EmergencyArchive.Integrity.Tests.csproj" />
   <Project Path="tests/EmergencyArchive.UI.Tests/EmergencyArchive.UI.Tests.csproj" />
+  <Project Path="tests/EmergencyArchive.UI.HeadlessTests/EmergencyArchive.UI.HeadlessTests.csproj" />
   <Project Path="tests/VaultCli.Tests/VaultCli.Tests.csproj" />
 </Solution>
 

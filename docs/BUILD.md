@@ -160,6 +160,27 @@ They run as part of the normal suite (`dotnet test EmergencyArchive.slnx`), in
 powershell -ExecutionPolicy Bypass -File scripts\test-ui.ps1 -SkipPull
 ```
 
+### GUI journey tests (real controls, by AutomationId)
+
+`tests/EmergencyArchive.UI.HeadlessTests` drives the real `MainWindow` the way a
+user does: it finds controls by `AutomationProperties.AutomationId`, clicks and
+types with real pointer and key events, and asserts the rendered text, visibility
+and list contents. Journeys: first-run create, add documents, search,
+lock/unlock, password manager. Run just them (about 40 seconds; first-run create
+uses the real scrypt cost):
+```powershell
+& "$env:LOCALAPPDATA\Microsoft\dotnet\dotnet.exe" test tests/EmergencyArchive.UI.HeadlessTests -c Release
+```
+Convention: ids are `<Screen>.<Element>` in PascalCase, ending in the control kind
+(`Browse.SearchBox`, `Setup.AddFilesButton`, `Creds.RevealToggle`). Ids are a test
+contract, so do not rename one without updating the tests. The rules and the
+screen list are in `tests/EmergencyArchive.UI.HeadlessTests/README.md`.
+Native OS dialogs (file and folder pickers, save dialogs), opening a document in
+an external program, and the Windows SmartScreen prompt cannot run headless.
+They are covered by manual testing only; skipped tests in
+`NativeDialogCoverageTests` mark each one. The F5 and F7 tests in
+`FirstRunJourneyTests` are skipped while those guide findings are open.
+
 ## Pre-commit hooks
 
 Install the shared git hooks once after cloning:
