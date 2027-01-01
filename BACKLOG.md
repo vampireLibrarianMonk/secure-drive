@@ -168,6 +168,13 @@ These are recorded with full honesty in `docs/SECURITY-REVIEW.md` and
       revision with post-quantum or larger-key options, any public-key feature
       added to the app, or a credible public result against AES-256, scrypt or
       Argon2id. The app is classical, not post-quantum, by owner decision.
+- [ ] **WP-1 - KeePass/KeePassXC round-trip test for the Argon2id export.**
+      The cited KeePass page lists Argon2d only, while KdbxCredentialMapper$nl      says KeePass and KeePassXC open the Argon2id export. Open an export in both
+      apps and record the result ([docs/SECURITY-WHITEPAPER.md section 9](docs/SECURITY-WHITEPAPER.md#9-code-versus-documentation-notes-for-the-owner), item 4).
+- [ ] **WP-2 - Owner decision: ceiling on scrypt parameters at unlock.**
+      VaultMasterkeyFile.Unlock rejects only N<2 or r<1, so an edited
+      masterkey.cryptomator can force a long or memory-heavy unlock. Decide
+      whether to add an upper bound (white paper section 9).
 
 ## Phase 2 — "What to gather" app follow-up (docs lead, app follows)
 Source: USER-GUIDE section "Before you add anything — what to gather" and the

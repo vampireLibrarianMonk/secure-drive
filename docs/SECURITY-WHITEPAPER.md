@@ -1,4 +1,4 @@
-﻿# Emergency Archive: Security Reference White Paper
+# Emergency Archive: Security Reference White Paper
 
 **Status:** living reference. **Citations last verified:** 1 Jan 2027 (log: [.whitepaper-citations-check.md](.whitepaper-citations-check.md)).
 **Audience:** anyone who wants to look up what a security term, acronym, standard or algorithm in this project means, and why it was chosen.
@@ -93,7 +93,7 @@ Each entry states what the primitive does in plain words, its standard, where th
 
 **Why deterministic.** The vault must find "report.pdf" again from its name alone, so name encryption cannot use a random nonce. A deterministic scheme is the correct tool for that job, and SIV is the published construction for it (Rogaway and Shrimpton, abstract). The price is that two identical names in the same directory give identical ciphertexts, so equality of names within a directory is visible ([THREAT-MODEL.md](THREAT-MODEL.md), [HARDENING.md](HARDENING.md)).
 
-**Directory paths** use SHA-1 of the encrypted directory ID only "to get a uniform length" ("Vault Cryptography"). SHA-1 is used there as a shortening function, not for authentication or signatures, so the well-known weaknesses of SHA-1 as a signature hash are not the relevant concern. This is the project's reading of the format, not a claim made by the format's documentation.
+**Directory paths** use SHA-1 of the encrypted directory ID only "to get a uniform length" ("Vault Cryptography"). The code also applies SHA-1 to the ciphertext name to build the `.c9s` directory used for long names (`VaultNames.cs`). SHA-1 is used in both places as a shortening function, not for authentication or signatures, so the well-known weaknesses of SHA-1 as a signature hash are not the relevant concern. This is the project's reading of the format, not a claim made by the format's documentation.
 
 ### 4.4 Argon2id, AES-256-CBC and ChaCha20 (the KeePass export)
 
@@ -157,7 +157,7 @@ A **Software Bill of Materials (SBOM)** is a formal record of the components use
 
 ## 6. Quantum computing and AI: future-reference backlog
 
-**FUTURE-REFERENCE BACKLOG item FRB-1 (tracked in [BACKLOG.md](../BACKLOG.md)).** The app uses classical primitives only and is not post-quantum. That is appropriate for a personal offline vault whose realistic attacker is a thief holding a stolen stick and guessing a weak password. Shor's algorithm breaks integer factoring and discrete logarithms on a quantum computer (Shor, abstract), so it defeats RSA (Rivest-Shamir-Adleman), Diffie-Hellman and elliptic-curve cryptography. The app's data at rest uses none of them. A search of `src/` and `tools/` finds no public-key code, and the vault and export keys come from a password and symmetric primitives, so Shor has nothing to attack. Grover's algorithm speeds up brute-force key search quadratically. In the worst case that halves the effective length of a symmetric key, so AES-256 keeps roughly 128 bits of security, a figure derived from NIST's statement that a key "up to twice as long" answers Grover (NIST, "Post-Quantum Cryptography FAQs"). NIST also judges that Grover's advantage is likely small in practice, because its steps must run in series while real attacks run in parallel, and that AES-192 and AES-256 "will still be safe for a very long time" (NIST, "Post-Quantum Cryptography FAQs"). Published resource estimates give the circuit and qubit costs of Grover against each AES key size (Grassl et al., abstract). HMAC-SHA-256 and the memory-hard KDFs are also symmetric, but this paper has not fetched a source that quantifies Grover's effect on them, so it makes no specific claim about them. For AI, machine-learning guessers such as PassGAN learn the distribution of real leaked passwords. In their authors' tests they added 51% to 73% more matches when combined with Hashcat, a conventional guessing tool (Hitaj et al., abstract). That sharpens attacks on human-chosen passwords, the weak point this paper already names. It gives no advantage against a random passphrase or an AES key, and this paper cites no published attack that uses AI to recover AES or scrypt-derived keys. A migration would apply only where public-key cryptography enters. NIST has standardised ML-KEM for key establishment (NIST, *FIPS 203*) and ML-DSA for signatures (NIST, *FIPS 204*). A September 2026 preprint, not peer reviewed, estimates that the 256-bit secp256k1 elliptic-curve discrete logarithm could be solved in about 26 days on a trapped-ion machine with roughly 20,000 physical qubits (Häner et al., abstract). The places to watch are therefore release signing and provenance, which use signatures, any future sharing or recovery feature built on public keys, and the Cryptomator format itself, not today's symmetric vault. The BouncyCastle library the app already ships lists NIST post-quantum algorithms among its supported algorithms ("About Bouncy Castle"), so a primitive swap would not need a new library. The review triggers are these: NIST guidance to change symmetric key sizes or hashes; a Cryptomator or KeePass format revision with post-quantum or larger-key options; any public-key feature in the app; or a credible public result against AES-256, scrypt or Argon2id. Until one occurs, keep the passphrase long and random, keep the cost parameters as they are, and re-read this paragraph at each release.
+**FUTURE-REFERENCE BACKLOG item FRB-1 (tracked in [BACKLOG.md](../BACKLOG.md)).** The app uses classical primitives only and is not post-quantum. That is appropriate for a personal offline vault whose realistic attacker is a thief holding a stolen stick and guessing a weak password. Shor's algorithm breaks integer factoring and discrete logarithms on a quantum computer (Shor, abstract), so it defeats RSA (Rivest-Shamir-Adleman), Diffie-Hellman and elliptic-curve cryptography. The app's data at rest uses none of them. A search of `src/` and `tools/` finds no public-key code, and the vault and export keys come from a password and symmetric primitives, so Shor has nothing to attack. Grover's algorithm speeds up brute-force key search quadratically. In the worst case that halves the effective length of a symmetric key, so AES-256 keeps roughly 128 bits of security, a figure derived from NIST's statement that a key "up to twice as long" answers Grover (NIST, "Post-Quantum Cryptography FAQs"). NIST also judges that Grover's advantage is likely small in practice, because its steps must run in series while real attacks run in parallel, and that AES-192 and AES-256 "will still be safe for a very long time" (NIST, "Post-Quantum Cryptography FAQs"). Published resource estimates give the circuit and qubit costs of Grover against each AES key size (Grassl et al., abstract). HMAC-SHA-256 and the memory-hard KDFs are also symmetric, but this paper has not fetched a source that quantifies Grover's effect on them, so it makes no specific claim about them. For AI, machine-learning guessers such as PassGAN learn the distribution of real leaked passwords. In their authors' tests they added 51% to 73% more matches when combined with Hashcat, a conventional guessing tool (Hitaj et al., abstract). That sharpens attacks on human-chosen passwords, the weak point this paper already names. It gives no advantage against a random passphrase or an AES key, and this paper cites no published attack that uses AI to recover AES or scrypt-derived keys. A migration would apply only where public-key cryptography enters. NIST has standardised ML-KEM for key establishment (NIST, *FIPS 203*) and ML-DSA for signatures (NIST, *FIPS 204*). A September 2026 preprint, not peer reviewed, estimates that the 256-bit secp256k1 elliptic-curve discrete logarithm could be solved in about 26 days on a trapped-ion machine with roughly 20,000 physical qubits (Häner et al., abstract). The places to watch are therefore build attestation and provenance, which use signatures, any future sharing or recovery feature built on public keys, and the Cryptomator format itself, not today's symmetric vault. The BouncyCastle library the app already ships lists NIST post-quantum algorithms among its supported algorithms ("About Bouncy Castle"), so a primitive swap would not need a new library. The review triggers are listed in the BACKLOG entry. Until one occurs, keep the passphrase long and random, keep the cost parameters as they are, and re-read this paragraph at each release.
 ## 7. Standards referenced
 
 | Standard | What it is | Why it matters here |
@@ -225,6 +225,9 @@ Terms are listed in alphabetical order. "Where" points to the section of this pa
 | DTD | Document Type Definition in XML, a source of XXE | 5.1 |
 | Entropy | Measure of unpredictability in bits | 3 |
 | FIPS | Federal Information Processing Standard, published by NIST | 7 |
+| FIPS-140 | FIPS 140, the NIST standard for validating cryptographic modules. OWASP names it as the case where PBKDF2 is still acceptable. This app is not FIPS 140 validated | 4.6 |
+| JSON | JavaScript Object Notation, a text data format. The vault config and `vault.cryptomator` claims use it | 4.5 |
+| XML | Extensible Markup Language. KDBX 4 stores entries as XML inside the encrypted container; the app disables DTD processing when reading it | 4.4, 5.1 |
 | FTS5 | SQLite full-text search engine. Search queries are fully quoted so user text cannot inject query syntax ([SECURITY-REVIEW.md](SECURITY-REVIEW.md)) | 5.1 |
 | GB, MB | Gigabyte, megabyte: decimal-style size units used loosely in other docs; this paper uses GiB and MiB | 4.1 |
 | GCM | See AES-GCM | 4.2 |
@@ -270,12 +273,14 @@ Terms are listed in alphabetical order. "Where" points to the section of this pa
 | Provenance | Recorded origin of an artifact | 5.3 |
 | RFC | Request for Comments, IETF standards series | 7 |
 | RSA | Rivest-Shamir-Adleman public-key cryptosystem, broken by Shor's algorithm on a large quantum computer. Not used by the app | 6 |
+| PRF | Pseudorandom function, a keyed function whose output looks random. S2V and PBKDF2 are built on one | 4.3, 4.6 |
 | S2V | String-to-vector: the PRF inside SIV | 4.3 |
 | Salt | Random non-secret per-vault value | 4.7 |
 | SBOM | Software Bill of Materials | 5.4 |
 | scrypt | Memory-hard KDF, RFC 7914 | 4.1 |
 | SDK | Software Development Kit | HARDENING.md |
-| SHA-1, SHA-256, SHA-512 | Hash functions. SHA-256 for integrity; SHA-1 only for directory-name shortening; SHA-512 in KDBX key derivation | 4.3, 4.5 |
+| SHA | Secure Hash Algorithm, the family name. See SHA-1, SHA-256, SHA-512 and SHS | 4.5 |
+| SHA-1, SHA-256, SHA-512 | Hash functions. SHA-256 for integrity; SHA-1 only for directory paths and long-name shortening; SHA-512 in KDBX key derivation | 4.3, 4.5 |
 | SHA256 | Spelling of SHA-256 used in file names such as SHA256SUMS | 5.3 |
 | SHA256SUMS | The release file listing SHA-256 digests of each package | 5.3 |
 | SHS | Secure Hash Standard, the title of FIPS 180-4 | 7 |
@@ -326,15 +331,17 @@ Cryptomator. "Vault Cryptography." *Cryptomator Documentation*, docs.cryptomator
 
 CycloneDX. "Specification Overview." *CycloneDX*, OWASP Foundation, cyclonedx.org/specification/overview/. Accessed 1 Jan. 2027.
 
+Davis, Kyzer R., et al. *Universally Unique IDentifiers (UUIDs)*. RFC 9562, Internet Engineering Task Force, 2024, www.rfc-editor.org/rfc/rfc9562. Accessed 1 Jan. 2027.
+
 Eastlake, Donald, 3rd, et al. *Randomness Requirements for Security*. RFC 4086, Internet Engineering Task Force, June 2005, www.rfc-editor.org/rfc/rfc4086. Accessed 1 Jan. 2027.
 
-Grassl, Markus, et al. "Applying Grover's Algorithm to AES: Quantum Resource Estimates." *Post-Quantum Cryptography (PQCrypto 2016)*, Springer, 2016, pp. 29-43, doi:10.1007/978-3-319-29360-8_3. Preprint: arXiv:1512.04965, arxiv.org/abs/1512.04965. Accessed 1 Jan. 2027.
+Grassl, Markus, et al. "Applying Grover's Algorithm to AES: Quantum Resource Estimates." *Post-Quantum Cryptography (PQCrypto 2016)*, Springer, 2016, pp. 29-43, https://doi.org/10.1007/978-3-319-29360-8_3. Preprint: arXiv:1512.04965, arxiv.org/abs/1512.04965. Accessed 1 Jan. 2027.
 
 Häner, Thomas, et al. "Computing 256-bit Elliptic Curve Discrete Logarithms in 26 Days on a Fault-Tolerant Trapped-Ion Quantum Computer with 20,000 Qubits." *arXiv*, 4 Sept. 2026, arxiv.org/abs/2609.05625. Preprint, not peer reviewed. Accessed 1 Jan. 2027.
 
 Harkins, Dan. *Synthetic Initialization Vector (SIV) Authenticated Encryption Using the Advanced Encryption Standard (AES)*. RFC 5297, Internet Engineering Task Force, Oct. 2008, www.rfc-editor.org/rfc/rfc5297. Accessed 1 Jan. 2027.
 
-Hitaj, Briland, et al. "PassGAN: A Deep Learning Approach for Password Guessing." *arXiv*, 2017 (v3 2019), arxiv.org/abs/1709.00440, doi:10.48550/arXiv.1709.00440. Accessed 1 Jan. 2027.
+Hitaj, Briland, et al. "PassGAN: A Deep Learning Approach for Password Guessing." *arXiv*, 2017, arxiv.org/abs/1709.00440, https://doi.org/10.48550/arXiv.1709.00440. Accessed 1 Jan. 2027.
 
 Jones, Michael B., et al. *JSON Web Token (JWT)*. RFC 7519, Internet Engineering Task Force, May 2015, www.rfc-editor.org/rfc/rfc7519. Accessed 1 Jan. 2027.
 
@@ -354,7 +361,7 @@ Moriarty, Kathleen, et al. *PKCS #5: Password-Based Cryptography Specification V
 
 National Institute of Standards and Technology. *Advanced Encryption Standard (AES)*. FIPS 197, updated 9 May 2023, csrc.nist.gov/pubs/fips/197/final. Accessed 1 Jan. 2027.
 
----. *Digital Identity Guidelines: Authentication and Authenticator Management*. SP 800-63B-4, 2025, pages.nist.gov/800-63-4/sp800-63b.html, doi:10.6028/NIST.SP.800-63B-4. Accessed 1 Jan. 2027.
+---. *Digital Identity Guidelines: Authentication and Authenticator Management*. SP 800-63B-4, 2025, pages.nist.gov/800-63-4/sp800-63b.html, https://doi.org/10.6028/NIST.SP.800-63B-4. Accessed 1 Jan. 2027.
 
 ---. *Guide to Protecting the Confidentiality of Personally Identifiable Information (PII)*. SP 800-122, Apr. 2010, csrc.nist.gov/pubs/sp/800/122/final. Accessed 1 Jan. 2027.
 
@@ -388,8 +395,6 @@ Rogaway, Phillip, and Thomas Shrimpton. "Deterministic Authenticated-Encryption:
 
 Schaad, Jim, and Russell Housley. *Advanced Encryption Standard (AES) Key Wrap Algorithm*. RFC 3394, Internet Engineering Task Force, Sept. 2002, www.rfc-editor.org/rfc/rfc3394. Accessed 1 Jan. 2027.
 
-Shor, Peter W. "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer." *SIAM Journal on Computing*, vol. 26, no. 5, 1997, pp. 1484-1509, doi:10.1137/S0097539795293172. Preprint: arXiv:quant-ph/9508027, arxiv.org/abs/quant-ph/9508027. Accessed 1 Jan. 2027.
+Shor, Peter W. "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer." *SIAM Journal on Computing*, vol. 26, no. 5, 1997, pp. 1484-1509, https://doi.org/10.1137/S0097539795293172. Preprint: arXiv:quant-ph/9508027, arxiv.org/abs/quant-ph/9508027. Accessed 1 Jan. 2027.
 
 Unicode Consortium. "Unicode Normalization Forms." *Unicode Standard Annex #15*, www.unicode.org/reports/tr15/. Accessed 1 Jan. 2027.
-
-*Universally Unique IDentifiers (UUIDs)*. RFC 9562, Internet Engineering Task Force, 2024, www.rfc-editor.org/rfc/rfc9562. Accessed 1 Jan. 2027. [*Universally Unique IDentifiers*]
