@@ -115,13 +115,13 @@ The password manager keeps credentials inside the vault. A **KDBX** file (KeePas
 
 **AES Key Wrap** (RFC 3394) encrypts key material under a **key-encryption key (KEK)** with built-in integrity checking (Schaad and Housley, sec. 1, sec. 2). The vault's two 256-bit master keys (one for encryption, one for MAC) are wrapped this way under the scrypt-derived KEK, and stored in `masterkey.cryptomator` (Cryptomator, "Security Architecture"). A wrong password yields a wrong KEK, and unwrapping then fails its integrity check.
 
-`vault.cryptomator` is a **JWT** (JSON Web Token, RFC 7519), a compact signed claims format (Jones et al., abstract, sec. 1). The vault's JWT is signed with HS256 (HMAC-SHA-256) using the 512-bit master key, and it names the format (8) and the cipher combination (Cryptomator, "Security Architecture"). The `versionMac` field is HMAC-SHA-256 of the vault version number, to prevent an undetected downgrade (Cryptomator, "Security Architecture"). **UUID**s (RFC 9562) identify the vault and each directory (*Universally Unique IDentifiers*; Cryptomator, "Vault Cryptography").
+`vault.cryptomator` is a **JWT** (JSON Web Token, RFC 7519), a compact signed claims format (Jones et al., abstract, sec. 1). The vault's JWT is signed with HS256 (HMAC-SHA-256) using the 512-bit master key, and it names the format (8) and the cipher combination (Cryptomator, "Security Architecture"). The `versionMac` field is HMAC-SHA-256 of the vault version number, to prevent an undetected downgrade (Cryptomator, "Security Architecture"). **UUID**s (RFC 9562) identify the vault and each directory (Davis et al.; Cryptomator, "Vault Cryptography").
 
 **Why.** These are the building blocks the chosen format prescribes, so using them keeps the vault readable by independent Cryptomator software, which is the project's long-term recovery requirement ([RECOVERY.md](RECOVERY.md), [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md)).
 
 ### 4.6 PBKDF2 and the PBKDF family
 
-**PBKDF** means password-based key derivation function. PBKDF2, defined in PKCS #5 and republished as RFC 8018 (which obsoletes RFC 2898), applies a pseudorandom function repeatedly; the iteration count increases the cost of brute-force and dictionary attacks by log2(c) bits of work, and NIST recommends the count be "as large as possible" within usability limits (Moriarty et al., sec. 4.2; NIST, *SP 800-132*). PBKDF2 is compute-hard but not memory-hard, so GPUs and custom hardware run it efficiently. OWASP therefore ranks Argon2id first, scrypt second, and PBKDF2 for cases where FIPS-140 validated algorithms are required (OWASP, "Password Storage"). The app does not use PBKDF2 for a user password. It appears inside scrypt, which starts and ends with one PBKDF2-HMAC-SHA-256 pass (Percival and Josefsson, sec. 6).
+**PBKDF** means password-based key derivation function. PBKDF2, first defined in PKCS #5 v2.0 as RFC 2898 (Kaliski) and republished as RFC 8018 (which obsoletes RFC 2898), applies a pseudorandom function repeatedly; the iteration count increases the cost of brute-force and dictionary attacks by log2(c) bits of work, and NIST recommends the count be "as large as possible" within usability limits (Moriarty et al., sec. 4.2; NIST, *SP 800-132*). PBKDF2 is compute-hard but not memory-hard, so GPUs and custom hardware run it efficiently. OWASP therefore ranks Argon2id first, scrypt second, and PBKDF2 for cases where FIPS-140 validated algorithms are required (OWASP, "Password Storage"). The app does not use PBKDF2 for a user password. It appears inside scrypt, which starts and ends with one PBKDF2-HMAC-SHA-256 pass (Percival and Josefsson, sec. 6).
 
 ### 4.7 Salt and pepper
 
@@ -237,6 +237,7 @@ Terms are listed in alphabetical order. "Where" points to the section of this pa
 | HMAC | Hash-based Message Authentication Code, RFC 2104 | 4.5 |
 | HMAC-SHA-256 | HMAC built on SHA-256; authenticates the vault version, KDBX header and KDBX data blocks | 4.5 |
 | HS256 / HS-256 | JWT signature algorithm: HMAC with SHA-256 | 4.5 |
+| HTTP | Hypertext Transfer Protocol; an HTTP status code (for example 403) appears in the citation-verification notes | 7 |
 | ID | Identifier, for example a directory ID | 4.3 |
 | IETF, IRTF, CFRG | Internet Engineering Task Force, Internet Research Task Force, Crypto Forum Research Group: the bodies behind the RFCs cited | 7 |
 | IR | Interagency or Internal Report, a NIST publication series (for example NIST IR 8547) | 9 |
