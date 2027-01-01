@@ -15,13 +15,6 @@ namespace EmergencyArchive.UI.HeadlessTests;
 [Collection("gui")]
 public sealed class FirstRunJourneyTests : GuiJourneyBase
 {
-    private const string F5Skip =
-        "F5 open on master: the create-success banner names 'RUN ESTATE-PLANNING SETUP', which is not a button. " +
-        "Un-skip when the banner copy is fixed.";
-
-    private const string F7Skip =
-        "F7 open on master: the static READ ONLY badge is shown while the owner can add documents in SETUP. " +
-        "Un-skip when the badge is fixed.";
 
     private static readonly Regex CapsPhrase = new(@"\b[A-Z][A-Z\-]+(?: [A-Z\-]+)*\b", RegexOptions.Compiled);
 
@@ -74,7 +67,7 @@ public sealed class FirstRunJourneyTests : GuiJourneyBase
     }
 
     /// <summary>F5: every ALL-CAPS button name the banner tells the user to click must be a real button.</summary>
-    [AvaloniaFact(Skip = F5Skip)]
+    [AvaloniaFact]
     public void CreatedBanner_OnlyNamesButtonsThatExist()
     {
         (MainWindow window, _) = ShowWindow();
@@ -107,7 +100,7 @@ public sealed class FirstRunJourneyTests : GuiJourneyBase
     }
 
     /// <summary>F7: the badge must not call the archive READ ONLY while the owner can add documents.</summary>
-    [AvaloniaFact(Skip = F7Skip)]
+    [AvaloniaFact]
     public void ReadOnlyBadge_IsNotShown_WhileTheOwnerCanAddDocuments()
     {
         (MainWindow window, _) = ShowWindow();

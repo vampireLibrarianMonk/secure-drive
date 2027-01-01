@@ -105,8 +105,8 @@ public partial class MainWindowViewModel
             LoadDocuments();
             IsUnlocked = true;
             StatusMessage =
-                "Archive created and unlocked. Click SETUP, then RUN ESTATE-PLANNING SETUP to add " +
-                "your folders and a letter for your family, then add your documents and UPDATE. " +
+                "Archive created and unlocked. Next, click SETUP: write a short letter for your family " +
+                "(card 1, then SAVE LETTER), then add your documents (card 2, ADD FILE(S)). " +
                 "Who can find this password if something happens to you? Write it in your letter.";
             _ = IndexInBackgroundAsync();
         }

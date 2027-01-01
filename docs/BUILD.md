@@ -178,8 +178,8 @@ screen list are in `tests/EmergencyArchive.UI.HeadlessTests/README.md`.
 Native OS dialogs (file and folder pickers, save dialogs), opening a document in
 an external program, and the Windows SmartScreen prompt cannot run headless.
 They are covered by manual testing only; skipped tests in
-`NativeDialogCoverageTests` mark each one. The F5 and F7 tests in
-`FirstRunJourneyTests` are skipped while those guide findings are open.
+`NativeDialogCoverageTests` mark each one. The F5 and F7 regression tests in
+`FirstRunJourneyTests` are active.
 
 ## Pre-commit hooks
 

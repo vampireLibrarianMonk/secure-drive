@@ -66,12 +66,7 @@ click handler calls with the picked file (`SetupViewModel.AddFilesFromPaths`,
 `CredentialViewModel.BeginImport` / `BeginExport`) and assert the rendered result.
 The dialog itself is not exercised.
 
-Skipped while the guide findings are open (they fail today by design of the bug):
-
-- F5: the "archive created" banner names `RUN ESTATE-PLANNING SETUP`, which is not a
-  button.
-- F7: the static READ ONLY badge shows while the owner can add documents in SETUP.
-
-Remove the `Skip` when the copy is fixed. The tests check the invariant (every
-ALL-CAPS button name in the banner is a real button; the badge does not claim
-READ ONLY), not exact wording.
+Regression guards for the former guide findings F5 and F7 (both fixed, tests active):
+- F5: the "archive created" banner may only name buttons that exist (every ALL-CAPS name must be a real button label).
+- F7: the Browse badge must not claim READ ONLY while the owner can add documents in SETUP.
+The tests check the invariant, not exact wording.

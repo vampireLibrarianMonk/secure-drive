@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- F5: the archive-created message now names only real controls (SETUP, SAVE LETTER, ADD FILE(S)) in the guide's order (letter in card 1, documents in card 2). The old text named a nonexistent "RUN ESTATE-PLANNING SETUP" button.
+- F7: the unlocked message and the Browse badge no longer say READ ONLY (the owner can add documents in SETUP). The badge now reads "BROWSING: nothing here changes your files". The F5/F7 headless regression tests are now active.
+
 ### Removed
 - The dormant HTML credential-export page: `CredentialPageBuilder` (EmergencyArchive.Sync) and its tests, `tools/ExportCredentialPage`, the credential-page Playwright tests/config/README, and `docs/design/CREDENTIAL-PAGE.md`. It had no UI entry point and was superseded by the native password manager plus KDBX export (v0.5.0); removed to reduce on-disk attack surface. `tools/playwright/capture-releases.mjs` is kept.
 

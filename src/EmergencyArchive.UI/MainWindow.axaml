@@ -139,7 +139,7 @@
                 <Border CornerRadius="4" Padding="8,3"
                         Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
                         VerticalAlignment="Center">
-                    <TextBlock AutomationProperties.AutomationId="Browse.ReadOnlyBadge" Text="READ ONLY" FontSize="11" FontWeight="SemiBold" Opacity="0.85" />
+                    <TextBlock AutomationProperties.AutomationId="Browse.ReadOnlyBadge" Text="BROWSING: nothing here changes your files" FontSize="11" FontWeight="SemiBold" Opacity="0.85" />
                 </Border>
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">

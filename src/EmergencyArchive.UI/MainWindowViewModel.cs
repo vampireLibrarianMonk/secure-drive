@@ -57,7 +57,7 @@ public partial class MainWindowViewModel : ObservableObject
     public const string UnlockingMessage = "Unlocking archive… (deriving the key takes a moment)";
     public const string WrongPasswordMessage = "Unable to unlock archive.\nCheck the password and try again.";
     public const string IntegrityMessage = "Archive integrity problem detected.\nDo not modify this USB.\nTry another archive replica or follow RECOVERY-INSTRUCTIONS.txt.";
-    public const string UnlockedMessage = "Archive unlocked — READ ONLY. Select a document, then OPEN or EXPORT / COPY.";
+    public const string UnlockedMessage = "Archive unlocked. Select a document, then OPEN or EXPORT / COPY. To add documents, use SETUP.";
     public const string NoVaultMessage = "No archive found on this drive.\nContact the archive owner or see RECOVERY-INSTRUCTIONS.txt.";
 
     // --- Password screen state ----------------------------------------------
