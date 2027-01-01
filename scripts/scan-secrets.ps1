@@ -26,12 +26,13 @@ if ([string]::IsNullOrEmpty($RepoRoot))
 
 $ErrorActionPreference = 'Continue'
 
-$excludeDirs = @('bin', 'obj', '.git', '.idea', 'artifacts', 'node_modules', 'sbom', 'tests', 'tools\CaptureScreens', '.agents')
+$excludeDirs = @('bin', 'obj', '.git', '.idea', 'artifacts', 'node_modules', 'sbom', 'tests', 'tools\CaptureScreens', '.agents', '.pii')
 
 # Allowlist notes (documented, reviewed):
 # - sbom\: SBOM serial numbers and package hashes are hex by design.
 # - tests\: synthetic passwords and known SHA-256 vectors only.
 # - tools\CaptureScreens\: screenshot tool, demo passphrase only.
+# - .pii\: gitignored local PII-vetter term hashes (hex by design); never committed.
 # - .agents\: untracked agent working notes (plans/reports quoting example secrets); never committed.
 
 $includeExtensions = @('.cs', '.axaml', '.ps1', '.md', '.json', '.yml', '.yaml', '.sh', '.txt', '.xml', '.csproj', '.props', '.slnx')

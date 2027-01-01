@@ -42,7 +42,7 @@ public sealed partial class SetupViewModel
         SetupStatus = paths.Count == 1 ? "Adding document…" : $"Adding {paths.Count} documents…";
         try
         {
-            (int added, int skipped) = await Task.Run(() => ImportFiles(paths, category));
+            (int added, IReadOnlyList<string> notAdded) = await Task.Run(() => ImportFiles(paths, category));
 
             RefreshDashboard();
             OnDocumentsChanged();
@@ -50,15 +50,11 @@ public sealed partial class SetupViewModel
             string summary = added == 1
                 ? $"Added 1 document to '{category}'."
                 : $"Added {added} documents to '{category}'.";
-            if (skipped > 0)
-            {
-                summary += $" Skipped {skipped} unreadable file(s).";
-            }
-
-            RecordActivity("Documents", summary);
+            string notAddedText = notAdded.Count > 0 ? " Not added: " + string.Join(", ", notAdded) + "." : string.Empty;
+            RecordActivity("Documents", added > 0 ? summary + notAddedText : "No documents were added." + notAddedText);
             SetupStatus = added > 0
-                ? summary + " It is searchable now."
-                : "No documents were added.";
+                ? summary + " It is searchable now." + notAddedText
+                : "No documents were added." + notAddedText;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or VaultException)
         {
@@ -72,27 +68,29 @@ public sealed partial class SetupViewModel
         }
     }
 
-    /// <summary>Writes the picked files into the vault, updates the manifest and search index. Returns (added, skipped).</summary>
-    private (int Added, int Skipped) ImportFiles(IReadOnlyList<string> paths, string category)
+    /// <summary>Writes the picked files into the vault, updates the manifest and search index. Returns the added count and one "name (reason)" entry per file not added.</summary>
+    private (int Added, IReadOnlyList<string> NotAdded) ImportFiles(IReadOnlyList<string> paths, string category)
     {
         ArchiveManifest manifest = ManifestStore.Load(session)
             ?? ArchiveManifest.Empty(session.VaultId, "not committed");
 
         var entries = new List<ManifestEntry>(manifest.Entries);
         var addedRelativePaths = new List<string>();
-        int skipped = 0;
+        var notAdded = new List<string>();
 
         foreach (string sourcePath in paths)
         {
+            string displayName = Path.GetFileName(sourcePath);
             if (!File.Exists(sourcePath))
             {
-                skipped++;
+                notAdded.Add($"{displayName} (file not found; it may have been moved or deleted)");
                 continue;
             }
 
-            if (new FileInfo(sourcePath).Length > SourceScanner.MaxScanFileBytes)
+            long length = new FileInfo(sourcePath).Length;
+            if (length > SourceScanner.MaxScanFileBytes)
             {
-                skipped++;
+                notAdded.Add($"{displayName} (larger than the 2 GB limit)");
                 continue;
             }
 
@@ -104,7 +102,10 @@ public sealed partial class SetupViewModel
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
                 AppLog.Handled($"AddFiles: skipped unreadable source file", e);
-                skipped++;
+                // A file of exactly 2 GiB passes the size check but is too long to read into memory.
+                notAdded.Add(length >= SourceScanner.MaxScanFileBytes
+                    ? $"{displayName} (larger than the 2 GB limit)"
+                    : $"{displayName} (could not be read; it may be open in another program or protected)");
                 continue;
             }
 
@@ -122,7 +123,7 @@ public sealed partial class SetupViewModel
 
         if (addedRelativePaths.Count == 0)
         {
-            return (0, skipped);
+            return (0, notAdded);
         }
 
         // Persist the manifest so the dashboard count and VERIFY stay accurate.
@@ -141,7 +142,7 @@ public sealed partial class SetupViewModel
         index.ApplyChanges(session, plan, updated);
         index.Save(session);
 
-        return (addedRelativePaths.Count, skipped);
+        return (addedRelativePaths.Count, notAdded);
     }
 
     /// <summary>Builds a vault path under the category, avoiding collisions with existing or just-added files.</summary>

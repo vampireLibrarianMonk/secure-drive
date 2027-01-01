@@ -1,3 +1,4 @@
+using EmergencyArchive.Sync;
 using Xunit;
 
 namespace EmergencyArchive.UI.Tests;
@@ -127,6 +128,77 @@ public sealed class ScenarioDocumentsTests : IDisposable
         vm.Lock();
     }
 
+    [Fact]
+    public async Task AddFiles_RejectedFilesAreNamedWithAReason_EvenWhenNothingWasAdded()
+    {
+        var vm = new MainWindowViewModel { Password = ScenarioSupport.Password };
+        await vm.UnlockCommand.ExecuteAsync(null);
+        vm.EnterSetupCommand.Execute(null);
+        var setup = vm.Setup!;
+        string dir = Path.Combine(Path.GetTempPath(), $"emergencyarchive-reject-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(dir);
+        try
+        {
+            string missing = Path.Combine(dir, "gone.txt");
+            string big = Path.Combine(dir, "Will-scan.pdf");
+            string exact = Path.Combine(dir, "Exactly-2GiB.bin");
+            await using (var fs = new FileStream(big, FileMode.Create, FileAccess.Write))
+            {
+                fs.SetLength(SourceScanner.MaxScanFileBytes + 1);
+            }
+
+            await using (var fs = new FileStream(exact, FileMode.Create, FileAccess.Write))
+            {
+                fs.SetLength(SourceScanner.MaxScanFileBytes);
+            }
+
+            await AddAndWaitAsync(setup, [missing, big, exact]);
+
+            Assert.StartsWith("No documents were added.", setup.SetupStatus, StringComparison.Ordinal);
+            Assert.Contains("Not added:", setup.SetupStatus, StringComparison.Ordinal);
+            Assert.Contains("gone.txt (file not found", setup.SetupStatus, StringComparison.Ordinal);
+            Assert.Contains("Will-scan.pdf (larger than the 2 GB limit)", setup.SetupStatus, StringComparison.Ordinal);
+            Assert.Contains("Exactly-2GiB.bin (larger than the 2 GB limit)", setup.SetupStatus, StringComparison.Ordinal);
+        }
+        finally
+        {
+            Directory.Delete(dir, recursive: true);
+            vm.Lock();
+        }
+    }
+
+    [Fact]
+    public async Task AddFiles_LockedFileIsNamedAlongsideTheSuccessMessage()
+    {
+        var vm = new MainWindowViewModel { Password = ScenarioSupport.Password };
+        await vm.UnlockCommand.ExecuteAsync(null);
+        vm.EnterSetupCommand.Execute(null);
+        var setup = vm.Setup!;
+        string locked = Path.Combine(Path.GetTempPath(), $"emergencyarchive-locked-{Guid.NewGuid():N}.txt");
+        await File.WriteAllTextAsync(locked, "held open by another program");
+        try
+        {
+            using (new FileStream(locked, FileMode.Open, FileAccess.Read, FileShare.None))
+            {
+                await AddAndWaitAsync(setup, [willFile, locked]);
+            }
+
+            Assert.Contains("Added 1 document to", setup.SetupStatus, StringComparison.Ordinal);
+            Assert.Contains("It is searchable now.", setup.SetupStatus, StringComparison.Ordinal);
+            Assert.Contains(Path.GetFileName(locked) + " (could not be read", setup.SetupStatus, StringComparison.Ordinal);
+        }
+        finally
+        {
+            File.Delete(locked);
+            vm.Lock();
+        }
+    }
+
+    private static async Task AddAndWaitAsync(SetupViewModel setup, IReadOnlyList<string> paths)
+    {
+        setup.AddFilesFromPaths(paths);
+        await ScenarioSupport.WaitAsync(() => !setup.IsBusy, TimeSpan.FromSeconds(30));
+    }
     [Fact]
     public async Task DeleteDocument_TwoStepConfirmation_RemovesItFromBrowseAndSetup()
     {

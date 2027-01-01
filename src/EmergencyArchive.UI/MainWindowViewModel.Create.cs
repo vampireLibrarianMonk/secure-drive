@@ -106,7 +106,8 @@ public partial class MainWindowViewModel
             IsUnlocked = true;
             StatusMessage =
                 "Archive created and unlocked. Click SETUP, then RUN ESTATE-PLANNING SETUP to add " +
-                "your folders and a letter for your family, then add your documents and UPDATE.";
+                "your folders and a letter for your family, then add your documents and UPDATE. " +
+                "Who can find this password if something happens to you? Write it in your letter.";
             _ = IndexInBackgroundAsync();
         }
         catch (Exception e) when (e is VaultException or IOException or UnauthorizedAccessException)

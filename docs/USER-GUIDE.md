@@ -26,8 +26,16 @@ is all five of these steps:
 1. **Plug the stick** into a Windows (or Linux) computer, ideally one you trust.
 2. **Open the stick** and double-click **`START-WINDOWS.exe`**
    (on Linux, run `./START-LINUX` in a terminal in that folder).
-3. **Type the password** and click **UNLOCK**. If you do not have it, contact
-   the person who gave you the stick — there is no reset.
+3. **Type the password** and click **UNLOCK**. If you do not have it, the app
+   cannot reset it, but the people who prepared this stick usually left a way
+   to find it. Try these in order:
+   - Read the letter that came with the stick. It should say where the
+     password is kept (a paper, or a password manager).
+   - Ask the lawyer, or the person named on the outside of the envelope.
+   - Look in the safe or safe-deposit box, or wherever the family keeps
+     important papers.
+   - Look for a sealed envelope marked "Password" (see the card in
+     [Part 8](#part-8--back-up-your-archive)).
 4. **Search** for what you need, then **OPEN** it to view or **EXPORT / COPY**
    to save a copy.
 5. **Click LOCK** (or close the window) when you are finished, before unplugging.
@@ -47,8 +55,10 @@ is for the **owner** setting the archive up.
   [Part 8](#part-8--back-up-your-archive).
 - The stick should be formatted as **exFAT** (this is the most common format and
   works on Windows, Linux, and macOS). Most new sticks already are.
-- Individual files are limited to **2 GB each** by the importer — a safety
-  limit, and far more than scanned documents or photos need.
+- Individual files must be **smaller than 2 GB** (2 GiB = 2,147,483,648 bytes)
+  — a safety limit, and far more than scanned documents or photos need. A
+  file that is that size exactly, or larger, is not added. The app tells you
+  which file was skipped and why.
 
 To check or set the format on Windows: open **This PC**, right-click the USB
 drive, choose **Format…**, set **File system** to **exFAT**, and click Start.
@@ -117,6 +127,13 @@ lives on the stick.
 > - **There is no password reset.** If the password is lost, the documents
 >   cannot be recovered. Store it somewhere safe (a password manager, or paper
 >   in a secure place) and never keep it written on or with the stick.
+> - **Write it on paper for the person who will need it.** Write the master
+>   password on paper, seal it in an envelope, and give it to the person or
+>   lawyer named in your letter. Keep it separate from the stick. Use the
+>   card in [Part 8](#part-8--back-up-your-archive) to say where it is.
+> - After you click CREATE ARCHIVE the app asks: *Who can find this password if
+>   something happens to you? Write it in your letter.* Answer it in the family
+>   letter ([Part 5](#1-write-a-letter-for-your-family-estate-planning)).
 
 ---
 
@@ -205,7 +222,11 @@ company name and policy number are worth writing down.*
 what is not needed, without searching through mail.*
 
 - Bank accounts, retirement accounts and investments, with the institution
-  name.
+  name. **For each account, record the website address, the user name and the
+  password in the password manager**
+  ([Part 5, step 3](#3-record-your-logins-password-manager)). A scanned
+  statement is a backup, not a replacement: without the login, your family has
+  a statement but no way in.
 - Loans, mortgages and credit cards.
 - Recent tax returns.
 - Bills that come out automatically, and subscriptions you would want
@@ -305,7 +326,27 @@ In the **Your documents** card you have two easy options:
 
 Your documents are searchable the moment you add them.
 
-### 3. Change or manage documents later (optional)
+### 3. Record your logins (password manager)
+Do this alongside adding documents, not after. For every account your family
+would need (bank, credit card, email, phone, insurance, utilities), record
+**three things**: the **website address**, the **user name**, and the
+**password**. A scanned statement proves the account exists. The login is what
+lets someone act on it.
+1. In **Setup**, open the **6 - PASSWORD MANAGER** card and click **OPEN PASSWORD
+   MANAGER**, then add an entry.
+2. Fill in the site, user name and password. Use one entry per account.
+3. Save the entry. It is stored encrypted inside the archive, protected by the
+   same master password.
+Worked example (made-up values only, never use these):
+| Field | Example |
+|---|---|
+| Site | https://bank.example.com |
+| User name | jane.doe@example.org |
+| Password | (the real password for that site, typed or pasted by you) |
+| Note (optional) | Joint checking. Statements are in Financial. |
+More detail, including how to bring logins in from another password manager, is
+in [Part 7](#part-7--bonus-the-built-in-password-manager).
+### 4. Change or manage documents later (optional)
 
 The **Manage documents** card lists everything in the archive. Select a document
 to **rename** it, **move** it to another category, **replace** it with a newer
@@ -375,6 +416,8 @@ guessing passwords. Enter the password carefully and wait for the countdown.
 ---
 
 ## Part 7 — Bonus: the built-in password manager
+(The basic steps are in [Part 5, step 3](#3-record-your-logins-password-manager).
+Recording logins is part of the main flow. This part covers the extras.)
 
 Setup also has a **6 · PASSWORD MANAGER** card. It keeps logins and other
 credentials **encrypted inside the archive**, protected by the same password as
@@ -496,6 +539,27 @@ password manager or on paper in a safe. Make sure at least one trusted person
 can find it in an emergency. The family letter in
 [Part 5](#1-write-a-letter-for-your-family-estate-planning) is the right place
 to say where it is kept (write where to look, not the password itself).
+**Owner step:** write the master password on paper, seal it in an envelope, and
+give it to the person or lawyer named in your letter. Keep it separate from the
+stick and from the backup copies. Then fill in and print the card below, and
+put it where your family will find it (with the letter, or in the same safe).
+#### Printable card: where the password is kept
+Copy this text into a document, fill it in, and print it. It does not contain
+the password itself.
+```
+WHERE THE EMERGENCY ARCHIVE PASSWORD IS KEPT
+--------------------------------------------
+Date written: ____________________
+The USB stick is kept: ____________________________________
+A backup copy of the stick is at: _________________________
+The password is written on paper, sealed in an envelope.
+The envelope is held by (name and phone): _________________
+    or at (safe / safe-deposit box / lawyer): _____________
+A second person who knows where it is: ____________________
+Also see the letter inside the archive (Setup, card 1).
+If the password cannot be found, do not guess. Ask the
+people named above first.
+```
 
 ### 6. What not to do
 - Don't rely on a single stick.
@@ -509,10 +573,11 @@ to say where it is kept (write where to look, not the password itself).
 |---|---|---|
 | Blue "Windows protected your PC" warning | Windows doesn't recognise the app's publisher (normal for internet downloads). | Click **More info** → **Run anyway**. |
 | The app opens to **CREATE YOUR ARCHIVE** | The stick has no archive yet (first use). | Set a password and click CREATE ARCHIVE. This is expected. |
-| *Unable to unlock archive. Check the password…* | Wrong password. | Try again carefully after the 5-second wait. There is **no** password recovery. |
+| *Unable to unlock archive. Check the password…* | Wrong password. | Try again carefully after the 5-second wait. There is **no** password recovery in the app. If the password is lost, see the steps under "In an emergency" (letter, lawyer or named person, safe). |
 | *This archive is already open on this computer. Close the other Emergency Archive window first.* | The archive is already unlocked in another Emergency Archive window on this PC — a built-in guard stops two copies from writing at the same time. | Close the other Emergency Archive window, then unlock again. This never appears when the stick is used on a different computer. |
 | *Archive integrity problem detected. Do not modify this USB.* | The archive on the stick may be damaged. | Don't write to the stick. Use your backup copy of the stick ([Part 8](#part-8--back-up-your-archive)) if you have one, or see `public\RECOVERY-INSTRUCTIONS.txt` on the drive. |
 | *Wrong password for the KeePass file.* | The password you typed is not the KeePass file's own password (it is not your archive password). | Try again. Nothing was changed. See [Part 7](#part-7--bonus-the-built-in-password-manager). |
+| *No documents were added. Not added: Will-scan.pdf (larger than the 2 GB limit).* (or *...could not be read; it may be open in another program or protected*, or *...file not found*) | The named file was skipped and the reason is shown next to its name. Files must be smaller than 2 GB. A file of exactly 2 GB is also too large. | Too large: shrink or split the file, then add it again. Could not be read: close the program that has it open, copy it to your Desktop, then add it again. Not found: pick the file again. |
 | A search finds nothing you expected | The search index may need rebuilding. | In **Setup → Maintenance**, click **REBUILD SEARCH INDEX**. Your documents are safe. |
 
 ---
