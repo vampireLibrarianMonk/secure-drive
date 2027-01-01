@@ -33,13 +33,13 @@
                            Margin="0,2,0,20" />
 
                 <TextBlock Text="New password" FontSize="13" Opacity="0.8" />
-                <TextBox PasswordChar="&#x2022;"
+                <TextBox AutomationProperties.AutomationId="Create.PasswordBox" PasswordChar="&#x2022;"
                          Text="{Binding NewArchivePassword}"
                          Watermark="At least 12 characters — a passphrase works well"
                          FontSize="15" Height="38" />
 
                 <TextBlock Text="Repeat password" FontSize="13" Opacity="0.8" Margin="0,8,0,0" />
-                <TextBox PasswordChar="&#x2022;"
+                <TextBox AutomationProperties.AutomationId="Create.ConfirmBox" PasswordChar="&#x2022;"
                          Text="{Binding ConfirmArchivePassword}"
                          Watermark="Type the same password again"
                          FontSize="15" Height="38">
@@ -48,7 +48,7 @@
                     </TextBox.KeyBindings>
                 </TextBox>
 
-                <Button Content="CREATE ARCHIVE"
+                <Button AutomationProperties.AutomationId="Create.CreateButton" Content="CREATE ARCHIVE"
                         Classes="primary"
                         Command="{Binding CreateArchiveCommand}"
                         Height="44" FontSize="16"
@@ -60,7 +60,7 @@
                            FontSize="11" Opacity="0.6" TextWrapping="Wrap" TextAlignment="Center"
                            Margin="0,10,0,0" />
 
-                <TextBlock Text="{Binding StatusMessage}"
+                <TextBlock AutomationProperties.AutomationId="Create.StatusText" Text="{Binding StatusMessage}"
                            TextWrapping="Wrap" TextAlignment="Center"
                            Opacity="0.85"
                            Margin="0,14,0,0" />
@@ -86,7 +86,7 @@
                            Margin="0,2,0,22" />
 
                 <TextBlock Text="Password" FontSize="13" Opacity="0.8" />
-                <TextBox x:Name="PasswordBox"
+                <TextBox AutomationProperties.AutomationId="Unlock.PasswordBox" x:Name="PasswordBox"
                          PasswordChar="&#x2022;"
                          Text="{Binding Password}"
                          Watermark="Enter the archive password"
@@ -97,7 +97,7 @@
                     </TextBox.KeyBindings>
                 </TextBox>
 
-                <Button Content="UNLOCK"
+                <Button AutomationProperties.AutomationId="Unlock.UnlockButton" Content="UNLOCK"
                         Classes="primary"
                         Command="{Binding UnlockCommand}"
                         Height="44" FontSize="16"
@@ -111,7 +111,7 @@
                              IsVisible="{Binding IsBusy}"
                              Height="4" Margin="0,14,0,0" />
 
-                <TextBlock Text="{Binding StatusMessage}"
+                <TextBlock AutomationProperties.AutomationId="Unlock.StatusText" Text="{Binding StatusMessage}"
                            TextWrapping="Wrap" TextAlignment="Center"
                            Opacity="0.85"
                            Margin="0,18,0,0" />
@@ -139,24 +139,24 @@
                 <Border CornerRadius="4" Padding="8,3"
                         Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
                         VerticalAlignment="Center">
-                    <TextBlock Text="READ ONLY" FontSize="11" FontWeight="SemiBold" Opacity="0.85" />
+                    <TextBlock AutomationProperties.AutomationId="Browse.ReadOnlyBadge" Text="READ ONLY" FontSize="11" FontWeight="SemiBold" Opacity="0.85" />
                 </Border>
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
-                <Button Content="SETUP" Command="{Binding EnterSetupCommand}" Padding="16,6" />
-                <Button Content="LOCK" Command="{Binding LockCommand}" Padding="24,6" FontWeight="SemiBold" />
+                <Button AutomationProperties.AutomationId="Browse.SetupButton" Content="SETUP" Command="{Binding EnterSetupCommand}" Padding="16,6" />
+                <Button AutomationProperties.AutomationId="Browse.LockButton" Content="LOCK" Command="{Binding LockCommand}" Padding="24,6" FontWeight="SemiBold" />
             </StackPanel>
         </Grid>
 
         <!-- Search: as-you-type filters by name; Enter searches inside documents -->
         <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,14,0,0">
-            <TextBox Watermark="Type to filter by name — press Enter to search inside the documents"
+            <TextBox AutomationProperties.AutomationId="Browse.SearchBox" Watermark="Type to filter by name — press Enter to search inside the documents"
                      Text="{Binding SearchText}" FontSize="14" Height="36">
                 <TextBox.KeyBindings>
                     <KeyBinding Gesture="Enter" Command="{Binding SearchCommand}" />
                 </TextBox.KeyBindings>
             </TextBox>
-            <Button Grid.Column="1" Content="SEARCH" Command="{Binding SearchCommand}"
+            <Button AutomationProperties.AutomationId="Browse.SearchButton" Grid.Column="1" Content="SEARCH" Command="{Binding SearchCommand}"
                     Margin="8,0,0,0" Padding="20,6" />
         </Grid>
 
@@ -166,7 +166,7 @@
                     BorderThickness="0,0,1,0" Margin="0,0,14,0">
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Top" Text="FOLDERS" Classes="sectionHeading" Margin="6,0,0,8" />
-                    <ListBox ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}">
+                    <ListBox AutomationProperties.AutomationId="Browse.FolderList" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="vm:CategoryItemViewModel">
                                 <TextBlock Text="{Binding DisplayName}" Margin="2,1"
@@ -178,9 +178,9 @@
             </Border>
 
             <Grid Grid.Column="1" RowDefinitions="Auto,*">
-                <TextBlock Grid.Row="0" Text="{Binding ResultsSummary}" FontSize="11" Opacity="0.65"
+                <TextBlock AutomationProperties.AutomationId="Browse.ResultsSummaryText" Grid.Row="0" Text="{Binding ResultsSummary}" FontSize="11" Opacity="0.65"
                            Margin="6,0,0,8" />
-                <ListBox Grid.Row="1"
+                <ListBox AutomationProperties.AutomationId="Browse.DocumentList" Grid.Row="1"
                          ItemsSource="{Binding FilteredDocuments}"
                          SelectedItem="{Binding SelectedDocument}"
                          DoubleTapped="OnDocumentDoubleTapped">
@@ -210,16 +210,16 @@
                        IsVisible="{Binding HasSelectedDocument}"
                        VerticalAlignment="Center" FontSize="12" Opacity="0.7"
                        TextTrimming="CharacterEllipsis" Margin="6,0,14,0" />
-            <Button Grid.Column="1" Content="OPEN" Click="OnOpenClicked"
+            <Button AutomationProperties.AutomationId="Browse.OpenButton" Grid.Column="1" Content="OPEN" Click="OnOpenClicked"
                     IsEnabled="{Binding HasSelectedDocument}" Padding="26,8" FontWeight="SemiBold" />
-            <Button Grid.Column="2" Content="EXPORT / COPY" Click="OnExportClicked"
+            <Button AutomationProperties.AutomationId="Browse.ExportButton" Grid.Column="2" Content="EXPORT / COPY" Click="OnExportClicked"
                     IsEnabled="{Binding HasSelectedDocument}" Padding="26,8" Margin="10,0,0,0" />
         </Grid>
 
         <!-- Status line + index chip -->
         <Grid Grid.Row="4" ColumnDefinitions="*,Auto" Margin="0,12,0,0">
-            <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Opacity="0.85" FontSize="12" />
-            <TextBlock Grid.Column="1" Text="{Binding IndexStatusText}" FontSize="11" Opacity="0.6"
+            <TextBlock AutomationProperties.AutomationId="Browse.StatusText" Text="{Binding StatusMessage}" TextWrapping="Wrap" Opacity="0.85" FontSize="12" />
+            <TextBlock AutomationProperties.AutomationId="Browse.IndexStatusText" Grid.Column="1" Text="{Binding IndexStatusText}" FontSize="11" Opacity="0.6"
                        VerticalAlignment="Bottom" Margin="14,0,0,0"
                        MaxWidth="430" TextTrimming="CharacterEllipsis" />
         </Grid>
@@ -252,7 +252,7 @@
                     <TextBlock Text="ARCHIVE SETUP" Classes="screenTitle" />
                     <TextBlock Text="Owner only" FontSize="12" Opacity="0.6" VerticalAlignment="Center" />
                 </StackPanel>
-                <Button Grid.Column="1" Content="DONE" Click="OnSetupDoneClicked"
+                <Button AutomationProperties.AutomationId="Setup.DoneButton" Grid.Column="1" Content="DONE" Click="OnSetupDoneClicked"
                         Padding="24,8" FontWeight="SemiBold" />
             </Grid>
         </Border>
@@ -276,7 +276,7 @@
                            TextWrapping="Wrap" FontSize="12" Opacity="0.6" />
                 <ScrollViewer IsVisible="{Binding HasActivity}"
                               Height="150" VerticalScrollBarVisibility="Auto">
-                    <ItemsControl ItemsSource="{Binding ActivityEntries}">
+                    <ItemsControl AutomationProperties.AutomationId="Setup.ActivityList" ItemsSource="{Binding ActivityEntries}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="core:OperationLogEntry">
                                 <Grid ColumnDefinitions="Auto,*" Margin="0,4">
@@ -337,7 +337,7 @@
                             <TextBlock Text="{Binding ArchiveVersion}" Classes="fieldValue" />
                         </StackPanel>
                     </Grid>
-                    <TextBlock Text="{Binding IntegrityStatus}" TextWrapping="Wrap"
+                    <TextBlock AutomationProperties.AutomationId="Setup.IntegrityStatusText" Text="{Binding IntegrityStatus}" TextWrapping="Wrap"
                                FontWeight="SemiBold" Margin="0,10,0,0" />
                 </StackPanel>
             </Border>
@@ -356,15 +356,15 @@
 
                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" RowDefinitions="Auto,Auto" RowSpacing="8">
                         <TextBlock Text="Your name" Classes="fieldLabel" VerticalAlignment="Center" />
-                        <TextBox Grid.Column="1" Text="{Binding EstateOwnerName}"
+                        <TextBox AutomationProperties.AutomationId="Setup.EstateOwnerNameBox" Grid.Column="1" Text="{Binding EstateOwnerName}"
                                  Watermark="e.g. Jane Doe (used when inserting a fresh template)" />
                         <TextBlock Grid.Row="1" Text="Contact for help" Classes="fieldLabel" VerticalAlignment="Center" />
-                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding EstateContact}"
+                        <TextBox AutomationProperties.AutomationId="Setup.EstateContactBox" Grid.Row="1" Grid.Column="1" Text="{Binding EstateContact}"
                                  Watermark="Optional: lawyer / executor name and phone or email" />
                     </Grid>
 
                     <TextBlock Text="Letter to my family (editable)" Classes="fieldLabel" />
-                    <TextBox Text="{Binding EstateLetterText}"
+                    <TextBox AutomationProperties.AutomationId="Setup.EstateLetterBox" Text="{Binding EstateLetterText}"
                              AcceptsReturn="True" AcceptsTab="False" TextWrapping="Wrap"
                              Height="240"
                              VerticalContentAlignment="Top"
@@ -373,12 +373,12 @@
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
 
                     <StackPanel Orientation="Horizontal" Spacing="10">
-                        <Button Content="SAVE LETTER" Command="{Binding SaveEstateLetterCommand}"
+                        <Button AutomationProperties.AutomationId="Setup.SaveLetterButton" Content="SAVE LETTER" Command="{Binding SaveEstateLetterCommand}"
                                 Classes="primary" HorizontalAlignment="Left" />
-                        <Button Content="INSERT FRESH TEMPLATE" Command="{Binding GenerateTemplateCommand}"
+                        <Button AutomationProperties.AutomationId="Setup.InsertTemplateButton" Content="INSERT FRESH TEMPLATE" Command="{Binding GenerateTemplateCommand}"
                                 Padding="14,6" />
                     </StackPanel>
-                    <TextBlock Text="{Binding EstateStatus}" TextWrapping="Wrap" Opacity="0.9"
+                    <TextBlock AutomationProperties.AutomationId="Setup.EstateStatusText" Text="{Binding EstateStatus}" TextWrapping="Wrap" Opacity="0.9"
                                IsVisible="{Binding HasEstateStatus}" />
                 </StackPanel>
             </Border>
@@ -395,10 +395,10 @@
                                    Text="Pick one or more files and add them straight to a category. They are indexed and searchable right away." />
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <TextBlock Text="Category" Classes="fieldLabel" VerticalAlignment="Center" />
-                            <ComboBox ItemsSource="{Binding ImportCategories}"
+                            <ComboBox AutomationProperties.AutomationId="Setup.CategoryCombo" ItemsSource="{Binding ImportCategories}"
                                       SelectedItem="{Binding SelectedImportCategory}"
                                       MinWidth="150" />
-                            <Button Content="ADD FILE(S)…" Click="OnAddFilesClicked" Padding="14,6" />
+                            <Button AutomationProperties.AutomationId="Setup.AddFilesButton" Content="ADD FILE(S)…" Click="OnAddFilesClicked" Padding="14,6" />
                         </StackPanel>
                     </StackPanel>
 
@@ -410,7 +410,7 @@
                         <TextBlock Text="Import from folders" FontWeight="SemiBold" FontSize="13" />
                         <TextBlock TextWrapping="Wrap" Opacity="0.8" FontSize="12"
                                    Text="Choose folders on this computer that hold your documents, then import. Re-run IMPORT whenever those folders change." />
-                        <ListBox ItemsSource="{Binding Sources}" SelectedItem="{Binding SelectedSource}" MaxHeight="130">
+                        <ListBox AutomationProperties.AutomationId="Setup.SourceList" ItemsSource="{Binding Sources}" SelectedItem="{Binding SelectedSource}" MaxHeight="130">
                             <ListBox.ItemTemplate>
                                 <DataTemplate x:DataType="vm:SourceItemViewModel">
                                     <StackPanel Margin="4,2">
@@ -421,16 +421,16 @@
                             </ListBox.ItemTemplate>
                         </ListBox>
                         <StackPanel Orientation="Horizontal" Spacing="10">
-                            <Button Content="ADD FOLDER…" Click="OnAddSourceClicked" Padding="14,6" />
-                            <Button Content="REMOVE SELECTED" Command="{Binding RemoveSourceCommand}" Padding="14,6" />
+                            <Button AutomationProperties.AutomationId="Setup.AddFolderButton" Content="ADD FOLDER…" Click="OnAddSourceClicked" Padding="14,6" />
+                            <Button AutomationProperties.AutomationId="Setup.RemoveSourceButton" Content="REMOVE SELECTED" Command="{Binding RemoveSourceCommand}" Padding="14,6" />
                             <TextBlock Text="{Binding SourceCount, StringFormat='{}{0} folder(s) configured'}"
                                        VerticalAlignment="Center" Opacity="0.7" />
                         </StackPanel>
-                        <Button Content="IMPORT / UPDATE ARCHIVE" Command="{Binding UpdateCommand}"
+                        <Button AutomationProperties.AutomationId="Setup.UpdateButton" Content="IMPORT / UPDATE ARCHIVE" Command="{Binding UpdateCommand}"
                                 Classes="primary" HorizontalAlignment="Left" />
                     </StackPanel>
 
-                    <TextBlock Text="{Binding SetupStatus}" TextWrapping="Wrap" Opacity="0.9"
+                    <TextBlock AutomationProperties.AutomationId="Setup.StatusText" Text="{Binding SetupStatus}" TextWrapping="Wrap" Opacity="0.9"
                                IsVisible="{Binding SetupStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                 </StackPanel>
             </Border>
@@ -445,7 +445,7 @@
                     </Grid>
                     <TextBlock TextWrapping="Wrap" Opacity="0.85" FontSize="13"
                                Text="Review what is in the archive; select a document to rename it, move it to another category, replace its contents, or delete it. Deleting is permanent — there is no undo inside the archive." />
-                    <ListBox ItemsSource="{Binding ManageableDocuments}"
+                    <ListBox AutomationProperties.AutomationId="Setup.ManageList" ItemsSource="{Binding ManageableDocuments}"
                              SelectedItem="{Binding SelectedDocumentPath}" MaxHeight="180">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="x:String">
@@ -463,21 +463,21 @@
 
                             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
                                 <TextBlock Text="Rename" Classes="fieldLabel" VerticalAlignment="Center" />
-                                <TextBox Grid.Column="1" Text="{Binding RenameText}" Watermark="New file name (with extension)" />
-                                <Button Grid.Column="2" Content="RENAME" Command="{Binding RenameDocumentCommand}" Padding="14,6" />
+                                <TextBox AutomationProperties.AutomationId="Setup.RenameBox" Grid.Column="1" Text="{Binding RenameText}" Watermark="New file name (with extension)" />
+                                <Button AutomationProperties.AutomationId="Setup.RenameButton" Grid.Column="2" Content="RENAME" Command="{Binding RenameDocumentCommand}" Padding="14,6" />
                             </Grid>
 
                             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
                                 <TextBlock Text="Move to" Classes="fieldLabel" VerticalAlignment="Center" />
-                                <ComboBox Grid.Column="1" ItemsSource="{Binding ImportCategories}"
+                                <ComboBox AutomationProperties.AutomationId="Setup.MoveCategoryCombo" Grid.Column="1" ItemsSource="{Binding ImportCategories}"
                                           SelectedItem="{Binding MoveTargetCategory}" HorizontalAlignment="Stretch" />
-                                <Button Grid.Column="2" Content="MOVE" Command="{Binding MoveDocumentCommand}" Padding="14,6" />
+                                <Button AutomationProperties.AutomationId="Setup.MoveButton" Grid.Column="2" Content="MOVE" Command="{Binding MoveDocumentCommand}" Padding="14,6" />
                             </Grid>
 
                             <StackPanel Orientation="Horizontal" Spacing="10">
-                                <Button Content="REPLACE FILE…" Click="OnReplaceDocumentClicked"
+                                <Button AutomationProperties.AutomationId="Setup.ReplaceButton" Content="REPLACE FILE…" Click="OnReplaceDocumentClicked"
                                         IsEnabled="{Binding CanReplaceDocument}" Padding="14,6" />
-                                <Button Content="{Binding DeleteButtonText}" Command="{Binding DeleteDocumentCommand}"
+                                <Button AutomationProperties.AutomationId="Setup.DeleteButton" Content="{Binding DeleteButtonText}" Command="{Binding DeleteDocumentCommand}"
                                         Padding="14,6" />
                             </StackPanel>
                         </StackPanel>
@@ -492,8 +492,8 @@
                     <TextBlock TextWrapping="Wrap" Opacity="0.85" FontSize="13"
                                Text="Check the archive is healthy and rebuild the search index if search behaves oddly." />
                     <StackPanel Orientation="Horizontal" Spacing="10">
-                        <Button Content="VERIFY ARCHIVE" Command="{Binding VerifyCommand}" Padding="16,6" />
-                        <Button Content="REBUILD SEARCH INDEX" Command="{Binding RebuildIndexCommand}" Padding="16,6" />
+                        <Button AutomationProperties.AutomationId="Setup.VerifyButton" Content="VERIFY ARCHIVE" Command="{Binding VerifyCommand}" Padding="16,6" />
+                        <Button AutomationProperties.AutomationId="Setup.RebuildIndexButton" Content="REBUILD SEARCH INDEX" Command="{Binding RebuildIndexCommand}" Padding="16,6" />
                     </StackPanel>
                 </StackPanel>
             </Border>
@@ -505,11 +505,11 @@
                     <TextBlock TextWrapping="Wrap" Opacity="0.85" FontSize="13"
                                Text="Change the archive password, or export the recovery instructions that explain how to open the archive without this app." />
                     <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="8">
-                        <TextBox PasswordChar="&#x2022;" Text="{Binding NewPassword}" Watermark="New password" />
-                        <TextBox Grid.Column="1" PasswordChar="&#x2022;" Text="{Binding ConfirmNewPassword}" Watermark="Repeat new password" />
-                        <Button Grid.Column="2" Content="CHANGE PASSWORD" Command="{Binding ChangePasswordCommand}" Padding="14,6" />
+                        <TextBox AutomationProperties.AutomationId="Setup.NewPasswordBox" PasswordChar="&#x2022;" Text="{Binding NewPassword}" Watermark="New password" />
+                        <TextBox AutomationProperties.AutomationId="Setup.ConfirmPasswordBox" Grid.Column="1" PasswordChar="&#x2022;" Text="{Binding ConfirmNewPassword}" Watermark="Repeat new password" />
+                        <Button AutomationProperties.AutomationId="Setup.ChangePasswordButton" Grid.Column="2" Content="CHANGE PASSWORD" Command="{Binding ChangePasswordCommand}" Padding="14,6" />
                     </Grid>
-                    <Button Content="EXPORT RECOVERY INSTRUCTIONS" Command="{Binding ExportRecoveryInstructionsCommand}"
+                    <Button AutomationProperties.AutomationId="Setup.ExportRecoveryButton" Content="EXPORT RECOVERY INSTRUCTIONS" Command="{Binding ExportRecoveryInstructionsCommand}"
                             Padding="14,6" HorizontalAlignment="Left" />
                 </StackPanel>
             </Border>
@@ -522,7 +522,7 @@
                     <TextBlock Text="6 · PASSWORD MANAGER" Classes="sectionHeading" />
                     <TextBlock TextWrapping="Wrap" Opacity="0.85" FontSize="13"
                                Text="Store and look up website logins inside the vault. Values stay hidden until you reveal them, and nothing is written to disk in the clear." />
-                    <Button Content="OPEN PASSWORD MANAGER"
+                    <Button AutomationProperties.AutomationId="Setup.OpenCredsButton" Content="OPEN PASSWORD MANAGER"
                             Command="{Binding $parent[Window].DataContext.OpenCredentialsCommand}"
                             x:CompileBindings="False"
                             Classes="primary" HorizontalAlignment="Left" />
@@ -557,27 +557,27 @@
                            VerticalAlignment="Center" />
               </StackPanel>
               <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
-                <Button Content="ADD" Command="{Binding AddCommand}"
+                <Button AutomationProperties.AutomationId="Creds.AddButton" Content="ADD" Command="{Binding AddCommand}"
                         Classes="primary" Padding="20,8" FontWeight="SemiBold"
                         IsVisible="{Binding !IsEditing}" />
-                <Button Content="IMPORT" Click="OnImportKdbxClicked"
+                <Button AutomationProperties.AutomationId="Creds.ImportButton" Content="IMPORT" Click="OnImportKdbxClicked"
                         Padding="16,8" FontWeight="SemiBold"
                         IsVisible="{Binding !IsEditing}" />
-                <Button Content="EXPORT" Click="OnExportKdbxClicked"
+                <Button AutomationProperties.AutomationId="Creds.ExportButton" Content="EXPORT" Click="OnExportKdbxClicked"
                         Padding="16,8" FontWeight="SemiBold"
                         IsVisible="{Binding !IsEditing}" />
-                <Button Content="CLEAR ALL" Command="{Binding ClearAllCommand}"
+                <Button AutomationProperties.AutomationId="Creds.ClearAllButton" Content="CLEAR ALL" Command="{Binding ClearAllCommand}"
                         Padding="16,8" FontWeight="SemiBold"
                         IsVisible="{Binding !IsEditing}" />
-                <Button Content="CLOSE"
+                <Button AutomationProperties.AutomationId="Creds.CloseButton" Content="CLOSE"
                         Command="{Binding $parent[Window].DataContext.CloseCredentialsCommand}"
                         Padding="24,8" FontWeight="SemiBold"
                         x:CompileBindings="False" />
               </StackPanel>
             </Grid>
-            <TextBox Text="{Binding SearchText}" IsVisible="{Binding !IsEditing}"
+            <TextBox AutomationProperties.AutomationId="Creds.SearchBox" Text="{Binding SearchText}" IsVisible="{Binding !IsEditing}"
                      Watermark="Search by website or username…" />
-            <TextBlock Text="{Binding Summary}" FontSize="12" Opacity="0.7"
+            <TextBlock AutomationProperties.AutomationId="Creds.SummaryText" Text="{Binding Summary}" FontSize="12" Opacity="0.7"
                        IsVisible="{Binding !IsEditing}" />
 
             <!-- KeePass (.kdbx) password prompt for import/export. The file is
@@ -589,23 +589,23 @@
                 <TextBlock Text="{Binding KdbxPromptTitle}" FontWeight="SemiBold" />
                 <TextBlock TextWrapping="Wrap" FontSize="12" Opacity="0.8"
                            Text="Enter the password for the KeePass file (this is separate from your archive password)." />
-                <TextBox Text="{Binding KdbxPassword}" PasswordChar="&#x25CF;"
+                <TextBox AutomationProperties.AutomationId="Creds.KdbxPasswordBox" Text="{Binding KdbxPassword}" PasswordChar="&#x25CF;"
                          Watermark="KeePass file password"
                          IsEnabled="{Binding !IsKdbxBusy}">
                   <TextBox.KeyBindings>
                     <KeyBinding Gesture="Enter" Command="{Binding ConfirmKdbxCommand}" />
                   </TextBox.KeyBindings>
                 </TextBox>
-                <TextBlock Text="{Binding KdbxError}" Foreground="#D9534F"
+                <TextBlock AutomationProperties.AutomationId="Creds.KdbxErrorText" Text="{Binding KdbxError}" Foreground="#D9534F"
                            TextWrapping="Wrap" IsVisible="{Binding HasKdbxError}" />
                 <!-- Argon2 (the KeePass KDF) is deliberately slow; show progress. -->
                 <ProgressBar IsIndeterminate="True" Height="4"
                              IsVisible="{Binding IsKdbxBusy}" />
                 <StackPanel Orientation="Horizontal" Spacing="10">
-                  <Button Content="CONTINUE" Command="{Binding ConfirmKdbxCommand}"
+                  <Button AutomationProperties.AutomationId="Creds.KdbxContinueButton" Content="CONTINUE" Command="{Binding ConfirmKdbxCommand}"
                           IsEnabled="{Binding !IsKdbxBusy}"
                           Classes="primary" Padding="20,6" FontWeight="SemiBold" />
-                  <Button Content="CANCEL" Command="{Binding CancelKdbxCommand}"
+                  <Button AutomationProperties.AutomationId="Creds.KdbxCancelButton" Content="CANCEL" Command="{Binding CancelKdbxCommand}"
                           IsEnabled="{Binding !IsKdbxBusy}" Padding="20,6" />
                 </StackPanel>
               </StackPanel>
@@ -620,9 +620,9 @@
                 <TextBlock TextWrapping="Wrap" FontSize="12" Opacity="0.85"
                            Text="This permanently removes every credential from the password manager. Your archived documents are not affected. There is no undo." />
                 <StackPanel Orientation="Horizontal" Spacing="10">
-                  <Button Content="YES, CLEAR ALL" Command="{Binding ConfirmClearAllCommand}"
+                  <Button AutomationProperties.AutomationId="Creds.ConfirmClearButton" Content="YES, CLEAR ALL" Command="{Binding ConfirmClearAllCommand}"
                           Padding="20,6" FontWeight="SemiBold" />
-                  <Button Content="CANCEL" Command="{Binding CancelClearAllCommand}"
+                  <Button AutomationProperties.AutomationId="Creds.CancelClearButton" Content="CANCEL" Command="{Binding CancelClearAllCommand}"
                           Classes="primary" Padding="20,6" />
                 </StackPanel>
               </StackPanel>
@@ -644,7 +644,7 @@
              editor share this single cell and are toggled by IsVisible, so each
              gets the full remaining width instead of collapsing to content. -->
         <Grid>
-        <ScrollViewer x:Name="CredentialsList"
+        <ScrollViewer AutomationProperties.AutomationId="Creds.List" x:Name="CredentialsList"
                       HorizontalScrollBarVisibility="Disabled"
                       VerticalScrollBarVisibility="Auto"
                       IsVisible="{Binding !IsEditing}"
@@ -656,12 +656,12 @@
                 <Border Classes="card" Margin="0,0,0,14" HorizontalAlignment="Stretch">
                   <StackPanel Spacing="10">
                     <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
-                      <TextBlock Text="{Binding Site}" FontWeight="SemiBold" FontSize="15"
+                      <TextBlock AutomationProperties.AutomationId="Creds.SiteText" Text="{Binding Site}" FontWeight="SemiBold" FontSize="15"
                                  VerticalAlignment="Center" />
-                      <Button Grid.Column="1" Content="Edit" Padding="12,4"
+                      <Button AutomationProperties.AutomationId="Creds.EditButton" Grid.Column="1" Content="Edit" Padding="12,4"
                               Command="{Binding $parent[Window].DataContext.Credentials.EditCommand}"
                               CommandParameter="{Binding}" x:CompileBindings="False" />
-                      <Button Grid.Column="2" Content="Delete" Padding="12,4"
+                      <Button AutomationProperties.AutomationId="Creds.DeleteButton" Grid.Column="2" Content="Delete" Padding="12,4"
                               Command="{Binding $parent[Window].DataContext.Credentials.DeleteCommand}"
                               CommandParameter="{Binding}" x:CompileBindings="False" />
                     </Grid>
@@ -669,22 +669,22 @@
                     <!-- Username -->
                     <Grid ColumnDefinitions="110,*,Auto">
                       <TextBlock Text="Username" Classes="fieldLabel" VerticalAlignment="Center" />
-                      <TextBlock Grid.Column="1" Text="{Binding Username}"
+                      <TextBlock AutomationProperties.AutomationId="Creds.UsernameText" Grid.Column="1" Text="{Binding Username}"
                                  VerticalAlignment="Center" TextWrapping="Wrap" />
-                      <Button Grid.Column="2" Content="Copy" Padding="10,4"
+                      <Button AutomationProperties.AutomationId="Creds.CopyUsernameButton" Grid.Column="2" Content="Copy" Padding="10,4"
                               Click="OnCopyUsernameClicked" Tag="{Binding Username}" />
                     </Grid>
 
                     <!-- Password (obfuscated) -->
                     <Grid ColumnDefinitions="110,*,Auto,Auto" ColumnSpacing="6">
                       <TextBlock Text="Password" Classes="fieldLabel" VerticalAlignment="Center" />
-                      <TextBlock Grid.Column="1" Text="{Binding Password.Display}"
+                      <TextBlock AutomationProperties.AutomationId="Creds.PasswordText" Grid.Column="1" Text="{Binding Password.Display}"
                                  FontFamily="Cascadia Mono, Consolas, monospace"
                                  VerticalAlignment="Center" TextWrapping="Wrap" />
-                      <ToggleButton Grid.Column="2" Padding="10,4"
+                      <ToggleButton AutomationProperties.AutomationId="Creds.RevealToggle" Grid.Column="2" Padding="10,4"
                                     Content="{Binding Password.RevealButtonText}"
                                     IsChecked="{Binding Password.IsRevealed}" />
-                      <Button Grid.Column="3" Content="Copy" Padding="10,4"
+                      <Button AutomationProperties.AutomationId="Creds.CopyPasswordButton" Grid.Column="3" Content="Copy" Padding="10,4"
                               Click="OnCopySecretClicked" Tag="{Binding Password}" />
                     </Grid>
 
@@ -736,22 +736,22 @@
 
                 <StackPanel Spacing="4">
                   <TextBlock Text="Website or app name" Classes="fieldLabel" />
-                  <TextBox Text="{Binding Site}" Watermark="e.g. bank.example.com" />
+                  <TextBox AutomationProperties.AutomationId="CredEdit.SiteBox" Text="{Binding Site}" Watermark="e.g. bank.example.com" />
                 </StackPanel>
 
                 <StackPanel Spacing="4">
                   <TextBlock Text="Username" Classes="fieldLabel" />
-                  <TextBox Text="{Binding Username}" Watermark="e.g. jane@example.com" />
+                  <TextBox AutomationProperties.AutomationId="CredEdit.UsernameBox" Text="{Binding Username}" Watermark="e.g. jane@example.com" />
                 </StackPanel>
 
                 <StackPanel Spacing="4">
                   <TextBlock Text="Password" Classes="fieldLabel" />
                   <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
-                    <TextBox Text="{Binding Password}"
+                    <TextBox AutomationProperties.AutomationId="CredEdit.PasswordBox" Text="{Binding Password}"
                              PasswordChar="&#x25CF;"
                              RevealPassword="{Binding IsPasswordVisible}"
                              FontFamily="Cascadia Mono, Consolas, monospace" />
-                    <ToggleButton Grid.Column="1" Padding="12,4" Content="Show"
+                    <ToggleButton AutomationProperties.AutomationId="CredEdit.ShowToggle" Grid.Column="1" Padding="12,4" Content="Show"
                                   IsChecked="{Binding IsPasswordVisible}" />
                   </Grid>
                 </StackPanel>
@@ -760,7 +760,7 @@
                 <StackPanel Spacing="6">
                   <Grid ColumnDefinitions="*,Auto">
                     <TextBlock Text="Extra fields" Classes="fieldLabel" VerticalAlignment="Center" />
-                    <Button Grid.Column="1" Content="Add field" Padding="12,4"
+                    <Button AutomationProperties.AutomationId="CredEdit.AddFieldButton" Grid.Column="1" Content="Add field" Padding="12,4"
                             Command="{Binding AddExtraCommand}" />
                   </Grid>
                   <ItemsControl ItemsSource="{Binding Extras}">
@@ -778,15 +778,15 @@
                   </ItemsControl>
                 </StackPanel>
 
-                <TextBlock Text="{Binding Error}" Foreground="#D9534F"
+                <TextBlock AutomationProperties.AutomationId="CredEdit.ErrorText" Text="{Binding Error}" Foreground="#D9534F"
                            TextWrapping="Wrap" IsVisible="{Binding HasError}" />
 
                 <StackPanel Orientation="Horizontal" Spacing="10">
-                  <Button Content="SAVE"
+                  <Button AutomationProperties.AutomationId="CredEdit.SaveButton" Content="SAVE"
                           Command="{Binding $parent[Window].DataContext.Credentials.SaveCommand}"
                           x:CompileBindings="False"
                           Classes="primary" Padding="24,8" FontWeight="SemiBold" />
-                  <Button Content="CANCEL"
+                  <Button AutomationProperties.AutomationId="CredEdit.CancelButton" Content="CANCEL"
                           Command="{Binding $parent[Window].DataContext.Credentials.CancelEditCommand}"
                           x:CompileBindings="False"
                           Padding="24,8" />
